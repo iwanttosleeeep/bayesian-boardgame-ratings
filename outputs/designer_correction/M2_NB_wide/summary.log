@@ -1,0 +1,1 @@
+{'model': 'M2_NB_wide', 'train_games': 19440, 'chains': 4, 'retained': 6000, 'max_rhat': np.float64(1.00604489277377), 'min_bulk_ess': np.float64(971.053107668296), 'min_tail_ess': np.float64(467.539202360268), 'max_mcse_over_sd': np.float64(0.033506536401410034), 'max_density_check_error': np.float64(3.539106785410695e-10)}

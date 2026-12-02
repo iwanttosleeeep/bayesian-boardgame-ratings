@@ -1,0 +1,10 @@
+{
+  "model": "M2_NB_wide",
+  "sampler_version": 1,
+  "inputs": {
+    "outputs/P3/M2_model_data.csv": "c881609354ffed5cd6ed0e9f84bfc2d358cc61ef24e2b8d81864f993562ace76",
+    "outputs/P3/M2_design.rds": "c6b6f91366cad7b88e3f201d494c2ec642f25425af5a74c86487b286f7f37b62",
+    "NB_wide_initial_center.csv": "d9a306e3b27b8455f17a89a11ffa284e60ff2a34b529af3abe6522c7733d9aa8",
+    "NB_wide_initial_cov.csv": "7bdba4bb0094223807609de1f7b371cd34d986e386d1d4d325cab1d8b0f4ee8f"
+  }
+}

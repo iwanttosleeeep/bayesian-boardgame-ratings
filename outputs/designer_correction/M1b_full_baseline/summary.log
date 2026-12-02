@@ -1,0 +1,1 @@
+{'model': 'M1b_full_baseline', 'train_games': 6489, 'chains': 4, 'retained': 6000, 'max_rhat': np.float64(1.00347037568746), 'min_bulk_ess': np.float64(3776.74193429174), 'min_tail_ess': np.float64(1660.60060291623), 'max_mcse_over_sd': np.float64(0.021361894998280447), 'max_density_check_error': np.float64(3.126388037344441e-12)}
