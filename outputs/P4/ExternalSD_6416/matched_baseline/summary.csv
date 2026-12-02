@@ -1,0 +1,2 @@
+model,train_games,chains,retained,max_rhat,min_bulk_ess,min_tail_ess,max_mcse_over_sd,max_density_check_error,holdout_games,holdout_elpd,waic,p_waic,waic_draws
+M1b_baseline,6416,4,6000,1.00212441774886,3702.37077283362,2999.21120440746,0.016394637891529746,2.6716406864579767e-12,3209,-3009.754199865613,11749.36372694682,1320.7480735352706,500

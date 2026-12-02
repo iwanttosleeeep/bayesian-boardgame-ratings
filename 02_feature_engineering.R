@@ -13,60 +13,31 @@
 ## Input   : data/processed/big_clean.rds   (from 01_data_cleaning.R)
 ## Output  : data/processed/big_features.rds
 ## Run from the project root directory, e.g.:
-##   Rscript script/02_feature_engineering.R
+##   Rscript 02_feature_engineering.R
 ##
-## HISTORY: the first delivered data_clean.csv (2026-11-21) was produced with
-##   a broken parse (default-TRE character class silently matched nothing, so
-##   brackets/quotes/whitespace leaked into the tag tokens), creating duplicate
-##   indicator columns (e.g. 'Card Game' x3) and splitting the mechanic
-##   'Bag and Pool Building'. The 2026-11-22 rerun of the full pipeline
-##   (01-04) with the fixes below produced the current clean CSV: 20 + 20
-##   deduplicated indicators, 83 variables total.
 ## ============================================================================
 
-suppressMessages(library(dplyr))
+source(file.path("code", "P1", "bgg_lists.R"))
 
 proc_dir <- file.path("data", "processed")
 big <- readRDS(file.path(proc_dir, "big_clean.rds"))
 
-## ---- Helper: split a comma-separated list field into clean tokens -------------
-## FIXED 2026-11-22: perl = TRUE is REQUIRED — with the default TRE engine the
-## character class "[\\[\\]\"']" silently matches nothing (verified on
-## R 4.5.3/Windows), which is exactly how the legacy artifact columns
-## (cat_X..Card.Game. etc.) were created. trimws() is the second fix.
-parse_list <- function(x) {
-  x <- gsub("[\\[\\]\"']", "", as.character(x), perl = TRUE)
-  trimws(unlist(strsplit(x, ",")))
+# Parse complete list entries before selecting tags or counting designers.
+for (field in c("boardgamecategory", "boardgamemechanic")) {
+  prefix <- if (field == "boardgamecategory") "cat_" else "mech_"
+  lists <- lapply(big[[field]], parse_bgg_list)
+  tags <- bgg_top_tags(lists)
+  columns <- bgg_tag_columns(tags, prefix)
+  for (i in seq_along(tags)) {
+    big[[columns[i]]] <- as.integer(vapply(lists, function(items) tags[i] %in% items,
+                                           logical(1)))
+  }
 }
 
-## ---- 1. Category indicators: top 20 categories -> cat_* -----------------------
-cat_vec <- unlist(lapply(big$boardgamecategory, parse_list))
-top_cat <- names(sort(table(cat_vec), decreasing = TRUE))[1:20]
-cat("Selected categories:", top_cat, "\n")
-for (v in top_cat) {
-  big[[paste0("cat_", make.names(v))]] <-
-    as.integer(vapply(big$boardgamecategory,
-                      function(s) v %in% parse_list(s), logical(1)))
-}
-
-## ---- 2. Mechanic indicators: top 20 mechanics -> mech_* -----------------------
-mech_vec <- unlist(lapply(big$boardgamemechanic, parse_list))
-top_mech <- names(sort(table(mech_vec), decreasing = TRUE))[1:20]
-cat("Selected mechanics:", top_mech, "\n")
-for (v in top_mech) {
-  big[[paste0("mech_", make.names(v))]] <-
-    as.integer(vapply(big$boardgamemechanic,
-                      function(s) v %in% parse_list(s), logical(1)))
-}
-
-## ---- 3. Designer identifiers ----------------------------------------------------
-big$designer_first <- vapply(big$boardgamedesigner,
-                             function(s) parse_list(s)[1], character(1))
-big$designer_id    <- factor(big$designer_first)          # grouping factor
-big$multi_designer <- as.integer(
-  vapply(big$boardgamedesigner,
-         function(s) length(parse_list(s)) > 1, logical(1))
-)
+designers <- lapply(big$boardgamedesigner, parse_bgg_list)
+big$designer_first <- vapply(designers, function(items) items[1L], character(1))
+big$designer_id <- factor(big$designer_first)
+big$multi_designer <- as.integer(lengths(designers) > 1L)
 
 ## ---- 4. Standardized continuous variables (mean 0, sd 1) ------------------------
 ## NOTE on naming: z_game_age is the standardized LOG game age

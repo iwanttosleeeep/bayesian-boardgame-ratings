@@ -1,0 +1,10 @@
+{
+  "model": "M2_Poisson",
+  "sampler_version": 1,
+  "inputs": {
+    "outputs/P3/M2_model_data.csv": "c881609354ffed5cd6ed0e9f84bfc2d358cc61ef24e2b8d81864f993562ace76",
+    "outputs/P3/M2_design.rds": "c6b6f91366cad7b88e3f201d494c2ec642f25425af5a74c86487b286f7f37b62",
+    "Poisson_initial_center.csv": "112164d889391e2e78d438ad56d0e3233639d1256652c3341f1cba50b7118279",
+    "Poisson_initial_cov.csv": "29b7b8afaf6e7d8de72284432d07219da5567788728a0eb831bc7f15b05d8314"
+  }
+}

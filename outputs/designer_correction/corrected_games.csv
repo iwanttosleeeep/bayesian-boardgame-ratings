@@ -1,0 +1,234 @@
+id,name,old_first,old_multi,new_first,new_multi,dev_subsample,comparison_sample,M1b_matched_training,M1b_matched_holdout,M2_complete
+2,Dragonmaster,G. W. Jerry D\Arcey,0,"G. W. ""Jerry"" D'Arcey",0,False,False,False,False,True
+96,Broadsides & Boarding Parties,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+97,Conquest of the Empire,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+98,Axis & Allies,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+114,Ransom,Philip ONeill,0,Philip O'Neill,0,True,False,True,False,True
+520,Axis & Allies: Europe,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+623,Swashbuckler: A Game of Swordplay and Derring-do,T. ONeill,1,T. O'Neill,1,True,False,True,False,True
+731,Escape from New York,David Zeb Cook,1,"David ""Zeb"" Cook",1,False,False,False,False,True
+766,Regatta,G. W. Jerry D\Arcey,1,"G. W. ""Jerry"" D'Arcey",1,False,False,False,False,True
+835,Election,Drakes,1,"Drakes, Jarvis, Walsh, and Gluck, Ltd.",0,False,False,False,False,True
+1150,Lionheart,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+1269,Skip-Bo,Hazel Skip Bowman,0,"Hazel ""Skip"" Bowman ",0,True,False,True,False,True
+1358,Field Command,Walter E. Johnston,1,"Walter E. Johnston, IV",0,False,False,False,False,True
+1401,Crash!,Don OBrien,0,Don O'Brien,0,False,True,False,True,True
+1405,Adventurer: A Game of Man to Man Brawling in the Far Future,T. ONeill,1,T. O'Neill,1,True,False,True,False,True
+1437,Trust Me,G. W. Jerry D\Arcey,1,"G. W. ""Jerry"" D'Arcey",1,False,False,False,False,True
+1570,Sirocco,David Zeb Cook,1,"David ""Zeb"" Cook",1,False,False,False,False,True
+1581,London Cabbie Game,Drakes,1,"Drakes, Jarvis, Walsh, and Gluck, Ltd.",0,False,False,False,False,True
+1611,Bullwinkle and Rocky Role Playing Party Game,David Zeb Cook,1,"David ""Zeb"" Cook",1,False,False,False,False,True
+1873,Babylon 5 Component Game System: Core Sets,George T. Henne,1,"George T. Henne, Jr.",1,True,False,True,False,True
+2160,Robots!,William Ferguson,1,"William Ferguson, III",1,False,False,False,False,True
+2174,Coup d'État,G. W. Jerry D\Arcey,0,"G. W. ""Jerry"" D'Arcey",0,True,False,True,False,True
+2224,Circus Imperium,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+2248,Leverage,Jack B. Slimp,1,"Jack B. Slimp, Jr.",0,True,False,True,False,True
+2307,Greyhawk Adventures: Wars,David Zeb Cook,0,"David ""Zeb"" Cook",0,False,False,False,False,True
+2343,Electronic Talking Mystery Mansion,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+2407,Sorry!,Paul T. Haskell,1,"Paul T. Haskell, Jr.",1,False,False,False,False,True
+2489,Chaos Tiles,Ed Pegg,1,"Ed Pegg, Jr.",0,False,False,False,False,False
+2520,Renegade Legion: Interceptor,L. Ross Babcock,1,"L. Ross Babcock, III",1,True,False,True,False,True
+2713,James Clavell's Noble House,L. Ross Babcock,1,"L. Ross Babcock, III",0,False,True,False,True,True
+3127,Age of Empires: Expandable Card Game,Marcus DAmelio,1,Marcus D'Amelio,1,False,False,False,False,True
+3360,Lexicon,Paul T. Haskell,1,"Paul T. Haskell, Jr.",1,False,True,False,True,True
+3393,Public Assistance,Robert Bowie Johnson,1,"Robert Bowie Johnson, Jr.",0,False,False,False,False,True
+3427,Blockhead!,G. W. Jerry D\Arcey,0,"G. W. ""Jerry"" D'Arcey",0,False,False,False,False,True
+3616,BattleForce,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+3622,eBay: The Card Game,Marcus DAmelio,0,Marcus D'Amelio,0,False,False,False,False,True
+3966,The Succession Wars,L. Ross Babcock,1,"L. Ross Babcock, III",0,False,False,False,False,True
+4613,1854,Leonhard Lonny Orgler,0,"Leonhard ""Lonny"" Orgler",0,False,True,False,True,True
+5235,Samurai Blades: The Game of Man-to-Man Combat in Feudal Japan,Peter OToole,1,Peter O'Toole,1,False,True,False,True,True
+5876,Grav-Ball,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+5882,Europe Aflame,David Zeb Cook,1,"David ""Zeb"" Cook",1,False,False,False,False,True
+6551,Crimson Skies,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+6766,Top Gun: The Game of Modern Fighter Combat,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+6768,Battlestar Galactica,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+6798,Concentration,Jim OConnor,0,Jim O'Connor,0,True,False,True,False,True
+6898,Toss Across,Harvey Hank Kramer,1,"Harvey ""Hank"" Kramer",1,True,False,True,False,True
+6923,BattleTech: CityTech,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+7811,Stranded,Philip ONeill,0,Philip O'Neill,0,False,False,False,False,True
+7823,1837: Rail Building in the Austro-Hungarian Empire,Leonhard Lonny Orgler,0,"Leonhard ""Lonny"" Orgler",0,False,False,False,False,True
+7943,BattleTech: Battletroops,L. Ross Babcock,1,"L. Ross Babcock, III",1,True,False,True,False,True
+8196,AeroTech: The BattleTech Game of Fighter Combat,L. Ross Babcock,1,"L. Ross Babcock, III",1,True,False,True,False,True
+8208,Trial of Strength: War on the Eastern Front,Dave OConnor,0,Dave O'Connor,0,False,False,False,False,True
+8484,Xena Warrior Princess: The Board Game,George T. Henne,1,"George T. Henne, Jr.",1,False,True,False,True,True
+8600,up N dn,Ed Pegg,1,"Ed Pegg, Jr.",0,False,False,False,False,True
+8637,Tears of the Dragon,John R. Phythyon,1,"John R. Phythyon, Jr.",0,False,False,False,False,True
+9110,Superpowers at War,David Zeb Cook,1,"David ""Zeb"" Cook",1,True,False,True,False,True
+9300,Clay-O-Rama,David Zeb Cook,0,"David ""Zeb"" Cook",0,True,False,True,False,True
+9569,The Last Starfighter Combat Game,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+10081,Axis & Allies: D-Day,Larry Harris,1,"Larry Harris, Jr.",1,False,False,False,False,True
+10093,Axis & Allies,Larry Harris,1,"Larry Harris, Jr.",1,False,False,False,False,True
+10432,Hercules: The Legendary Journeys,George T. Henne,1,"George T. Henne, Jr.",1,False,False,False,False,True
+10467,Renegade Legion: Leviathan,L. Ross Babcock,1,"L. Ross Babcock, III",1,False,False,False,False,True
+11126,Moscow 1941: The Enemy at the Gates,David Zeb Cook,0,"David ""Zeb"" Cook",0,False,False,False,False,True
+12870,Film Frenzy,TCT Productions,1,"TCT Productions, LLC.",0,False,True,False,True,False
+13208,Thin Ice,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+15271,Contrario,Matthieu dEpenoux,1,Matthieu d'Epenoux,1,False,False,False,False,True
+20545,Rory's Story Cubes,Rory OConnor,0,Rory O'Connor,0,False,True,False,True,True
+22062,Le Mur de Pise,Odet LHomer,0,Odet L'Homer,0,True,False,True,False,True
+22457,Axis & Allies: Battle of the Bulge,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+26768,Stixx,Odet LHomer,0,Odet L'Homer,0,True,False,True,False,False
+27227,Contrario 2,Matthieu dEpenoux,1,Matthieu d'Epenoux,1,True,False,True,False,False
+27857,Blindside,James D. Muntz,1,"James D. Muntz, Jr.",0,False,False,False,False,True
+28224,Kill the Hippies,Elegwen OMaoileoin,0,Elegwen O'Maoileoin,0,False,True,False,True,True
+29259,Axis & Allies:  Guadalcanal,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+31759,BattleTech Introductory Box Set,L. Ross Babcock,1,"L. Ross Babcock, III",1,True,False,True,False,True
+35017,Chaos Isle: Zombi Deck,John J. Perry,1,"John J. Perry, Jr.",1,True,False,True,False,True
+35052,Axis & Allies Anniversary Edition,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+35618,G.I. Joe Commando Attack,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,False
+38227,Wolsung: The Boardgame,Artur Garnek Ganszyniec,1,"Artur ""Garnek"" Ganszyniec",1,True,False,True,False,False
+41863,Axis & Allies: 1942,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+42470,Aljubarrota,Gil dOrey,0,Gil d'Orey,0,False,False,False,False,True
+55829,Axis & Allies Pacific 1940,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+61692,Axis & Allies Europe 1940,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+72131,Caravelas,Gil dOrey,0,Gil d'Orey,0,True,False,True,False,True
+72848,Kill the Overlord,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+84247,Âge de Bronze,Martin LHébreux,1,Martin L'Hébreux,1,False,False,False,False,True
+87120,Vintage,Gil dOrey,0,Gil d'Orey,0,True,False,True,False,True
+87876,The Card Game of Oz,James C. OConnor,0,James C. O'Connor,0,True,False,True,False,True
+88113,Isaac,Emiliano Wentu Venturini,0,"Emiliano ""Wentu"" Venturini",0,False,False,False,False,True
+88296,BOLSA: the board game,Gil dOrey,0,Gil d'Orey,0,False,True,False,True,True
+89409,BattleCON: War of Indines,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+89415,Rory's Story Cubes: Actions,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+102148,NOIR: Deductive Mystery Game,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+103061,Carnac,Emiliano Wentu Venturini,0,"Emiliano ""Wentu"" Venturini",0,False,False,False,False,True
+103327,Água: The Water Cycle,Gil dOrey,0,Gil d'Orey,0,False,False,False,False,True
+103328,LIXO?,Gil dOrey,0,Gil d'Orey,0,True,False,True,False,True
+108161,Aquileia,Cielo dOro,0,Cielo d'Oro,0,False,False,False,False,True
+112840,Mine Shift,John Forte,1,"John Forte, Jr.",0,False,False,False,False,True
+114863,Ragami,Gil dOrey,0,Gil d'Orey,0,True,False,True,False,True
+115233,Rory's Story Cubes: Voyages,Rory OConnor,0,Rory O'Connor,0,False,True,False,True,True
+120426,Redshirts,Jonathan Skippy Schwarz,0,"Jonathan ""Skippy"" Schwarz",0,True,False,True,False,True
+120924,Hug Me,Alessandro DAngeli,1,Alessandro D'Angeli,1,False,False,False,False,True
+121751,Colossal Cave: The Board Game,Arthur ODwyer,0,Arthur O'Dwyer,0,False,True,False,True,True
+123123,BattleCON: Devastation of Indines,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+123185,Axis & Allies 1941,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+125547,Grimoire Shuffle,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,True,False,True,True
+125548,Pixel Tactics,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+125549,Infinity Dungeon: Peril without End,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+127258,Blades of Legend,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+129971,Master Plan,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+131287,Panamax,Gil dOrey,1,Gil d'Orey,1,False,False,False,False,True
+131835,Boss Monster: The Dungeon Building Card Game,Johnny ONeal,1,Johnny O'Neal,1,True,False,True,False,True
+133956,Axis & Allies: WWI 1914,Larry Harris,1,"Larry Harris, Jr.",0,False,False,False,False,True
+135812,Knot Dice,Matthew OMalley,0,Matthew O'Malley,0,False,False,False,False,True
+137423,Pixel Tactics 2,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+140125,Fallen,Tom W. Green,1,"Tom W. Green, III",1,True,False,True,False,True
+141653,Disc Duelers,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+141829,7-Card Slugfest,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,False
+142239,Vye: The Card Game of Capture and Control,Vince DAmelio,1,Vince D'Amelio,1,True,False,True,False,True
+142556,Rory's Story Cubes: Clues,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+142557,Rory's Story Cubes: Enchanted,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+142558,Rory's Story Cubes: Prehistoria,Rory OConnor,0,Rory O'Connor,0,False,True,False,True,True
+145722,Eat Me If You Can!,Junichi Sato,0,Jun'ichi Sato,0,True,False,True,False,True
+151347,Millennium Blades,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+152899,Pixel Tactics 3,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+154890,Click & Crack,Junichi Sato,0,Jun'ichi Sato,0,False,False,False,False,True
+154902,Diner,Matthew OMalley,0,Matthew O'Malley,0,True,False,True,False,True
+157942,Teratozoic,Teel McClanahan,1,"Teel McClanahan, III",0,False,True,False,True,True
+158445,Caravelas II,Gil dOrey,0,Gil d'Orey,0,False,False,False,False,True
+158564,Billionaire Banshee,Steven Razlo Bailey,0,"Steven ""Razlo"" Bailey",0,False,False,False,False,True
+161063,Stipulations,Dustin Bluhm,1,"Dustin Bluhm, PhD",0,False,False,False,False,True
+162388,BattleCON: Fate of Indines,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+163841,18CZ,Leonhard Lonny Orgler,0,"Leonhard ""Lonny"" Orgler",0,False,False,False,False,True
+165521,Rory's Story Cubes: Medic,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+165522,Rory's Story Cubes: Intergalactic,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+165523,Rory's Story Cubes: Score,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+167698,Magic: The Gathering – Arena of the Planeswalkers,James DAloisio,1,James D'Aloisio,1,True,False,True,False,True
+168435,Between Two Cities,Matthew OMalley,1,Matthew O'Malley,1,True,False,True,False,True
+168900,D. Afonso Henriques,Gil dOrey,1,Gil d'Orey,1,False,False,False,False,True
+169274,Pixel Tactics Deluxe,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+169275,Pixel Tactics 4,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+169318,City of Spies: Estoril 1942,Gil dOrey,1,Gil d'Orey,1,False,False,False,False,True
+169459,The Princess Bride: A Battle of Wits,Matthew OMalley,0,Matthew O'Malley,0,False,False,False,False,True
+169544,Bright Future,Radomir Gadina Mirchev,0,"Radomir ""Gadina"" Mirchev",0,False,True,False,True,True
+172235,Schrödinger's Cats,Heather ONeill,1,Heather O'Neill,1,True,False,True,False,True
+172465,Tabletop Pathologic,Fuad Funt Kuliev,1,"Fuad ""Funt"" Kuliev",1,False,False,False,False,True
+172600,Dungeon Busters,榎\u3000智洋 (Tomohiro Enoki),0,榎　智洋 (Tomohiro Enoki),0,False,True,False,True,True
+172969,Pixel Tactics 5,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+174400,BattleCON: Wanderers of Indines,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+177976,Cunning Folk,Jay E. Treat,1,"Jay E. Treat, III",0,False,False,False,False,True
+180543,"Exceed: Red Horizon – Reese, Heidi, Nehtali, and Vincent",D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+182541,Rory's Story Cubes: Batman,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+182952,Rory's Story Cubes: Animalia,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+182953,Rory's Story Cubes: Fright,Rory OConnor,0,Rory O'Connor,0,False,True,False,True,True
+182954,Rory's Story Cubes: Mythic,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+182955,Rory's Story Cubes: Moomin,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+183880,Risk: Star Wars Edition,James DAloisio,1,James D'Aloisio,1,False,True,False,True,True
+185378,"Exceed: Red Horizon – Kaden, Eva, Miska, and Lily",D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+185380,"Exceed: Red Horizon – Satoshi, Mei Lien, Morathi, and Baelkhor",D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,True,False,True,True
+185381,"Exceed: Red Horizon – Alice, Zoey, Gabrek, and Ulrik",D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+192320,Rory's Story Cubes: Doctor Who,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+192321,Rory's Story Cubes: Scooby-Doo,Rory OConnor,0,Rory O'Connor,0,False,True,False,True,True
+192322,Rory's Story Cubes: Looney Tunes,Rory OConnor,0,Rory O'Connor,0,False,True,False,True,True
+192324,Rory's Story Cubes: Medieval,Rory OConnor,0,Rory O'Connor,0,False,False,False,False,True
+192355,Rory's Story Cubes: Powers,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+192696,Orphans & Ashes,Ryan Costello,1,"Ryan Costello, Jr.",0,False,False,False,False,True
+194690,Viral,Gil dOrey,1,Gil d'Orey,1,False,False,False,False,True
+195231,Merchants of Araby,Jay E. Treat,1,"Jay E. Treat, III",0,True,False,True,False,True
+195528,La Granja: No Siesta,Andreas ode. Odendahl,0,"Andreas ""ode."" Odendahl",0,False,False,False,False,True
+202896,Package!?,Chris Shep Shepperson,0,Chris 'Shep' Shepperson,0,False,False,False,False,True
+203204,Magic: The Gathering – Arena of the Planeswalkers: Shadows over Innistrad,James DAloisio,1,James D'Aloisio,1,False,False,False,False,True
+204728,BattleCON: Trials of Indines,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+206757,Glory: A Game of Knights,Dominik Lir Mucha,1,"Dominik ""Lir"" Mucha",1,False,False,False,False,True
+207203,War Titans: Invaders Must Die!,Fabio Kroovian Bottoni,1,"Fabio ""Kroovian"" Bottoni",1,False,False,False,False,False
+207378,Animal Mind,樫尾忠英\u3000(Kashio Tadahide),0,樫尾忠英　(Kashio Tadahide),0,True,False,True,False,False
+209206,Hypergrid,EULERS GAME,0,EULER'S GAME,0,False,False,False,False,True
+212580,Mega Man Pixel Tactics: Mega Man Blue,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+212581,Mega Man Pixel Tactics: Proto Man Red,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+214747,Mega Man Pixel Tactics: Bass Orange Edition,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+215308,Indulgence,G. W. Jerry D\Arcey,1,"G. W. ""Jerry"" D'Arcey",1,False,False,False,False,True
+217428,Rory's Story Cubes: Fantasia,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+223033,Approaching Dawn: The Witching Hour,Kenneth C. Shannon,1,"Kenneth C. Shannon, III",0,True,False,True,False,True
+224483,Exceed Fighting System,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+225449,Automata NOIR,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,False
+227010,Game of Trolls,Gabriel Piru Fernández,0,"Gabriel ""Piru"" Fernández",0,True,False,True,False,True
+227794,A Place in the Sun,Radomir Gadina Mirchev,0,"Radomir ""Gadina"" Mirchev",0,False,False,False,False,True
+229713,War Room,Larry Harris,1,"Larry Harris, Jr.",0,True,False,True,False,True
+232345,Cahoots,Jay E. Treat,1,"Jay E. Treat, III",0,False,False,False,False,True
+232524,Welcome to Dino World,James OConnor,0,James O'Connor,0,False,False,False,False,True
+234614,Rory's Story Cubes: Explore,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+234615,Rory's Story Cubes: Rampage,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+234616,Rory's Story Cubes: Strange,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+237079,FootClub,Michel Mad Mickey Nguyen,0,"Michel ""Mad Mickey"" Nguyen",0,True,False,True,False,True
+238992,Call to Adventure,Johnny ONeal,1,Johnny O'Neal,1,False,False,False,False,True
+240142,Dark Legacy: The Rising,Bryan Kaiser Tillman,0,"Bryan ""Kaiser"" Tillman",0,True,False,True,False,True
+240843,Maiden's Quest,Kenneth C. Shannon,1,"Kenneth C. Shannon, III",0,True,False,True,False,True
+246855,Boss Monster: Rise of the Minibosses,Johnny ONeal,1,Johnny O'Neal,1,False,True,False,True,True
+247980,Walls of York,Emiliano Wentu Venturini,0,"Emiliano ""Wentu"" Venturini",0,False,False,False,False,True
+249047,The Abandons,Michael Dmitri Blascoe,0,"Michael ""Dmitri"" Blascoe",0,False,False,False,False,True
+250621,18Lilliput,Leonhard Lonny Orgler,0,"Leonhard ""Lonny"" Orgler",0,False,False,False,False,True
+252484,Meeple Party,Heather ONeill,0,Heather O'Neill,0,False,True,False,True,True
+256742,Exceed: Seventh Cross – Church vs. Empire Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,True,False,True,True
+256778,Exceed: Seventh Cross – Guardians vs. Myths Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+256779,Exceed: Seventh Cross – Hunters vs. Demons Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+256780,Exceed: Seventh Cross – Magic vs. Monsters Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,True,False,True,True
+257006,Homebrewers,Matthew OMalley,1,Matthew O'Malley,1,False,False,False,False,True
+257063,SiegeStorm: SiegeMode,Kamil Sanex Cieśla,1,Kamil 'Sanex' Cieśla,1,True,False,True,False,True
+258036,Between Two Castles of Mad King Ludwig,Matthew OMalley,1,Matthew O'Malley,1,True,False,True,False,True
+260156,Ocean Crisis,CHEN,1,"CHEN,JHAO-RU",1,False,False,False,False,True
+263155,One Key,LAtelier,0,L'Atelier,0,False,False,False,False,True
+263360,Shy Monsters,Sandro DallAglio,0,Sandro Dall'Aglio,0,True,False,True,False,True
+265752,Exceed: Street Fighter – Ryu Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,True,False,True,True
+265754,Exceed: Street Fighter – M. Bison Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+265755,Exceed: Street Fighter – Chun-Li Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,True,False,True,True
+266993,Call to Adventure: The Stormlight Archive,Chris ONeal,1,Chris O'Neal,1,False,True,False,True,True
+269511,Cooper Island,Andreas ode. Odendahl,0,"Andreas ""ode."" Odendahl",0,False,True,False,True,True
+271528,Bees: The Secret Kingdom,Kamil Sanex Cieśla,0,Kamil 'Sanex' Cieśla,0,False,True,False,True,True
+273005,Rory's Story Cubes: Mystery,Rory OConnor,0,Rory O'Connor,0,True,False,True,False,True
+273477,Obscurio,LAtelier,0,L'Atelier,0,False,False,False,False,True
+276459,Kensington,Cielo dOro,0,Cielo d'Oro,0,False,False,False,False,False
+279537,The Search for Planet X,Matthew OMalley,1,Matthew O'Malley,1,False,False,False,False,True
+285208,World of Draghan: Sneaky Ol' Dragons,Lee DArcy,0,Lee D'Arcy,0,False,False,False,False,True
+287325,Exceed: Shovel Knight – Hope Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,False,False,False,False,True
+287326,Exceed: Shovel Knight – Shadow Box,D. Brad Talton,1,"D. Brad Talton, Jr.",0,True,False,True,False,True
+292375,The Great Wall,Kamil Sanex Cieśla,1,Kamil 'Sanex' Cieśla,1,True,False,True,False,True
+292971,Ettin,Kenneth C. Shannon,1,"Kenneth C. Shannon, III",0,True,False,True,False,True
+300127,1840: Vienna Tramways,Leonhard Lonny Orgler,0,"Leonhard ""Lonny"" Orgler",0,False,False,False,False,True
+307844,Atheneum: Mystic Library,LAtelier,0,L'Atelier,0,False,True,False,True,True
+313121,Sorry!,Paul T. Haskell,1,"Paul T. Haskell, Jr.",1,False,False,False,False,True
+317312,Kombo Klash!,Nero Ondrej Sova,0,"""Nero"" Ondrej Sova",0,False,False,False,False,True
+320960,Roll In One,Randy OConnor,0,Randy O'Connor,0,True,False,True,False,True
+325191,18Mag: Hungarian Railway History,Leonhard Lonny Orgler,0,"Leonhard ""Lonny"" Orgler",0,False,False,False,False,True
+334049,The Dragon Prince: Battlecharged,Johnny ONeal,0,Johnny O'Neal,0,False,False,False,False,True

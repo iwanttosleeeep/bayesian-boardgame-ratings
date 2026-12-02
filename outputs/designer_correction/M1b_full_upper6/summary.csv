@@ -1,0 +1,2 @@
+model,train_games,chains,retained,max_rhat,min_bulk_ess,min_tail_ess,max_mcse_over_sd,max_density_check_error
+M1b_full_upper6,6489,4,6000,1.00183854588362,3985.39335498695,3524.85758356493,0.015818520549757725,1.7053025658242404e-12

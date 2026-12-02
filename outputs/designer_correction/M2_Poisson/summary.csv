@@ -1,0 +1,2 @@
+model,train_games,chains,retained,max_rhat,min_bulk_ess,min_tail_ess,max_mcse_over_sd,max_density_check_error,waic,p_waic,waic_draws
+M2_Poisson,19440,4,6000,1.00147635651464,5309.95150041697,5051.84328704283,0.013731023769248176,2.3283064365386963e-10,50785109.233858176,608466.3479696293,6000

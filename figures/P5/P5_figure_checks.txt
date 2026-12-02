@@ -1,6 +1,5 @@
 P5 figure generation checks
-Source: [local workdir redacted]
-Input mode: original local RDS/CSV + embedded archived summaries
+Source: committed P5 tables and parameter draws
 Baseline posterior draws: 12000
 Extended posterior draws: 12000
 Development IDs and order (Baseline vs matched data): PASS

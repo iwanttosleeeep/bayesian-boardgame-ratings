@@ -1,6 +1,6 @@
-M0 comparison table
+# Analysis tables
 
-## P1 tables
+[Corrected M2 tables](P3/) include effect intervals, convergence, WAIC, DIC, sensitivity and predictive checks. The [P5 comparison index](../outputs/P5/README.md) links the rating models. M0 method and timing tables retain their original runs.
 
 | File | Content |
 | --- | --- |

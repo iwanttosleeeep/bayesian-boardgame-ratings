@@ -1,8 +1,11 @@
 """Read-only provenance and P1 input checks; no cleaning, features or sampling."""
+import ast
+from collections import Counter
 import csv
 from decimal import Decimal
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -73,3 +76,33 @@ assert zeros == {"minplayers": 44, "maxplayers": 164, "playingtime": 774, "minag
 print("PASS: pinned upstream bytes/checksums/schema; 21,631 shared game IDs; "
       "nine unchanged fields agree in full/development/holdout data; "
       "P1's documented invalid-year and zero counts agree. No pipeline executed.")
+
+# Independently decode the source lists and check all 43 released list-derived
+# fields in every cohort. Commas and punctuation can occur inside entries.
+def source_list(row, field):
+    value = row[field]
+    return [] if value in ("", "NA") else ast.literal_eval(value)
+
+
+feature_columns = {}
+for field, prefix in (("boardgamecategory", "cat_"), ("boardgamemechanic", "mech_")):
+    frequencies = Counter(tag for row in details.values() for tag in source_list(row, field))
+    selected = frequencies.most_common(21)
+    assert selected[19][1] > selected[20][1]
+    labels = {prefix + re.sub(r"[^A-Za-z0-9_.]", ".", tag.replace("'", "")): tag
+              for tag, _ in selected[:20]}
+    assert set(labels) == {key for key in clean[0] if key.startswith(prefix)}
+    feature_columns[field] = labels
+
+for filename in ("data_clean.csv", "dev_subsample.csv", "comparison_sample.csv"):
+    for row in (clean if filename == "data_clean.csv" else read(ROOT / filename)):
+        raw = details[row["id"]]
+        designers = source_list(raw, "boardgamedesigner")
+        assert row["designer_first"] == row["designer_id"] == (designers[0] if designers else "NA")
+        assert int(row["multi_designer"]) == int(len(designers) > 1), (filename, row["id"])
+        for field, labels in feature_columns.items():
+            tags = set(source_list(raw, field))
+            assert all(int(row[key]) == int(tag in tags) for key, tag in labels.items()), (filename, row["id"], field)
+
+assert source_list(details["98"], "boardgamedesigner") == ["Larry Harris, Jr."]
+print("PASS: all designer fields and all 40 category/mechanic flags match the original quoted lists in all three cohorts.")
