@@ -76,5 +76,5 @@ audit <- data.frame(
             sum(y == 30), sum(y >= 30 & y <= 39), sum(y >= 10000))
 )
 write.csv(audit, "tables/P3/M2_sample_audit.csv", row.names = FALSE)
-writeLines(capture.output(sessionInfo()), "outputs/P3/P3_session_info.txt")
+writeLines(sub("[[:blank:]]+$", "", capture.output(sessionInfo())), "outputs/P3/P3_session_info.txt")
 cat("Using", path, "\nComplete games:", length(y), "\n")

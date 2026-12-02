@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 from urllib.parse import unquote
 import numpy as np
 import pandas as pd
@@ -61,6 +62,23 @@ for family in ("NB","Poisson"):
     expected=pd.read_csv(archive/("M2_"+family)/"summary.csv").iloc[0]
     compare(count.loc[family,"waic"],expected.waic)
     assert count.loc[family,"posterior_draws"]==6000
+# Compare every physical-scale RDS draw with its chain file, preserving chain order.
+with tempfile.TemporaryDirectory() as tmp:
+    binary = Path(tmp)/"draws"
+    export = '''a<-commandArgs(TRUE); p<-readRDS(a[1])
+        stopifnot(identical(p$chain,rep(1:4,each=1500L)),p$run$kept_per_chain==1500)
+        con<-file(a[2],"wb");writeBin(as.numeric(t(p$draws)),con,endian="little");close(con)'''
+    for model in ("M2_Poisson","M2_NB","M2_NB_wide"):
+        subprocess.run(["Rscript","-e",export,str(root/"outputs/P3"/(model+"_posterior.rds")),
+                        str(binary)],check=True)
+        blocks=[]
+        for j in range(1,5):
+            with np.load(archive/model/f"chain_{j}.npz") as chain:
+                blocks.append(chain["draws"])
+        draws=np.vstack(blocks)
+        if model.startswith("M2_NB"):
+            draws[:,-1]=np.exp(draws[:,-1])
+        np.testing.assert_array_equal(np.fromfile(binary,dtype="<f8").reshape(draws.shape),draws)
 for p in [root/x for x in git("ls-files","--cached","--others","--exclude-standard","*.md").splitlines()]:
     if not p.exists() or (p.parent==root/"slides" and p.name!="README.md"):continue
     for dest in re.findall(r'\]\(([^)\n]*?)\)',p.read_text()):

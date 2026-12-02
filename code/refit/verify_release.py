@@ -15,6 +15,12 @@ def verify(name):
     assert input_record(name) == json.loads((folder/"inputs.json").read_text())
     rating = name.startswith("M1b")
     model = RatingModel(name) if rating else CountModel(name)
+    if rating:
+        continuous = {"log1p_n","log1p_age","log1p_play","minplayers","maxplayers_capped","minage"}
+        terms = model.names[1:-2]
+        expected_sd = np.array([1., *[.5 if term in continuous else .3 for term in terms]])
+        np.testing.assert_allclose(model.precision, 1/expected_sd**2)
+        np.testing.assert_array_equal(model.center, np.r_[6.4, np.zeros(len(terms))])
     chains = []
     for i in range(1, 5):
         with np.load(folder/f"chain_{i}.npz") as file:
