@@ -1,5 +1,8 @@
 # STAT6106 Project — Data Preparation
 
+**Historical release record.** This page describes the November analysis. [Current results](DESIGNER_CORRECTION_AUDIT.md)
+
+
 ## Pipeline (run in order)
 1. 01_data_cleaning.R       — read raw BGG data, recode invalid years / zeros
                               to NA, produce big_clean.rds

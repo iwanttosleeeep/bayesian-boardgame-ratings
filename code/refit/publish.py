@@ -146,6 +146,8 @@ def publish_counts(out):
     tab=out/"tables/P3"
     for file in (ROOT/"outputs/P3").iterdir():
         if file.is_file(): copy(file,p3/file.name)
+    session=p3/"P3_session_info.txt"
+    session.write_text("\n".join(line.rstrip() for line in session.read_text().splitlines())+"\n")
     copy(ROOT/"tables/P3/M2_sample_audit.csv",tab/"M2_sample_audit.csv")
     dic=[]; waic=[]; stability=[]; elpd={}; summaries={}
     dictionary=pd.read_csv(p3/"M2_parameter_dictionary.csv")

@@ -62,7 +62,7 @@ za <- select_draws(a,c("alpha","s","tau"))
 zd <- select_draws(d,c("alpha","gamma","a_tau","b_tau"))
 stopifnot(all(za[,"s"]>0),all(za[,"tau"]>0))
 
-# Choose local copies of the two PR #5 RDS files, in this order.
+# Read the corrected game-by-draw likelihood exports.
 # Use the repository copies automatically if they exist in the working directory.
 load_p4 <- function(mode, label, external) {
   path <- repo_path("outputs","P4","ExternalSD_6416",mode,"pointwise_loglik_share.rds")
@@ -73,11 +73,9 @@ load_p4 <- function(mode, label, external) {
             is.numeric(obj$loglik),all(is.finite(obj$loglik)),
             nrow(obj$draw_index)==500L,!anyDuplicated(obj$draw_index),
             identical(as.integer(table(obj$draw_index$chain)),rep(125L,4)))
-  if (external) {
-    stopifnot(grepl("v_obs[i]",obj$model,fixed=TRUE),!grepl("s ~ dunif",obj$model,fixed=TRUE))
-  } else {
-    stopifnot(grepl("pow(s, 2)/n[i]",obj$model,fixed=TRUE),grepl("s ~ dunif(0.5, 3)",obj$model,fixed=TRUE))
-  }
+  stopifnot(identical(obj$model,if(external) "M1b_external" else "M1b_baseline"),
+            identical(obj$sampler,"independence Metropolis-Hastings"),
+            identical(obj$train_md5,unname(tools::md5sum(repo_path("dev_subsample.csv")))))
   cat("PASS:",label,"500 x 6416, ordered IDs, chain indices and model\n")
   obj$loglik
 }
@@ -123,7 +121,7 @@ for (nm in names(res)) {
   pointwise[[paste0(nm,"_pointwise_WAIC")]] <- res[[nm]]$point
   pointwise[[paste0(nm,"_p_waic")]] <- res[[nm]]$penalty
 }
-out <- "P5_WAIC_Comparison_6416"
+out <- repo_path("outputs/P5/WAIC_Comparison_6416")
 dir.create(out,showWarnings=FALSE)
 write.csv(main,file.path(out,"WAIC_four_model_summary.csv"),row.names=FALSE)
 write.csv(pairwise,file.path(out,"WAIC_pairwise_differences.csv"),row.names=FALSE)

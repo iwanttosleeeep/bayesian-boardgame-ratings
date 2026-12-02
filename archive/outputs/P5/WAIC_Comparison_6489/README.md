@@ -1,14 +1,17 @@
 # P5: M0 / M1a / M1b WAIC comparison (6,489 development games)
 
+**Historical release record.** This page describes the November analysis. [Current results](../../../../docs/DESIGNER_CORRECTION_AUDIT.md)
+
+
 **Status:** Computed 2026-11-24 from the 500-draw pointwise log-likelihood files already committed by P2, P4, and P5. No models refitted, and no holdout observations used.
 
 ## Inputs and reproducibility
 
-- Script: [code/P5/10_Compare_M0_M1a_M1b_WAIC_6489.R](../../../../code/P5/10_Compare_M0_M1a_M1b_WAIC_6489.R)
-- M0 JAGS (primary): [outputs/P2/M0_loglik_jags_share.rds](../../../../outputs/P2/M0_loglik_jags_share.rds)
-- M0 Gibbs (same-model sampler verification): [outputs/P2/M0_loglik_gibbs_share.rds](../../../../outputs/P2/M0_loglik_gibbs_share.rds)
-- M1a (6,489-game Baseline refit): [archive/outputs/P5/M1a_WAIC_6489/pointwise_loglik_share.rds](../M1a_WAIC_6489/pointwise_loglik_share.rds)
-- M1b (designer-conditional): [outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds](../../../../outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds)
+- Script: [code/P5/10_Compare_M0_M1a_M1b_WAIC_6489.R](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/code/P5/10_Compare_M0_M1a_M1b_WAIC_6489.R)
+- M0 JAGS (primary): [outputs/P2/M0_loglik_jags_share.rds](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P2/M0_loglik_jags_share.rds)
+- M0 Gibbs (same-model sampler verification): [outputs/P2/M0_loglik_gibbs_share.rds](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P2/M0_loglik_gibbs_share.rds)
+- M1a (6,489-game Baseline refit): [archive/outputs/P5/M1a_WAIC_6489/pointwise_loglik_share.rds](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/archive/outputs/P5/M1a_WAIC_6489/pointwise_loglik_share.rds)
+- M1b (designer-conditional): [outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds)
 
 All matrices are 500 posterior draws × 6,489 games. IDs and column order were validated before WAIC calculations. M1a reproduces its independently calculated WAIC 17,496.14838. M0 Gibbs versus JAGS differs in WAIC by 0.01998.
 

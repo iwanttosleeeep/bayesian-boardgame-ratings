@@ -25,29 +25,9 @@ repo_check_paths(c(repo_path("outputs/P2/M0_loglik_jags_share.rds"),
   repo_path("archive/outputs/P5/M1a_WAIC_6489/pointwise_loglik_share.rds"),
   repo_path("outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds")))
 
-options(timeout=max(600, getOption("timeout", 60)))
-outdir <- file.path(dirname(.p5_cache), "P5_WAIC_Comparison_6489")
-cachedir <- file.path(outdir, "input_cache")
-dir.create(cachedir, recursive=TRUE, showWarnings=FALSE)
-raw_base <- "https://raw.githubusercontent.com/iwanttosleeeep/bayesian-boardgame-ratings/main/"
-get_input <- function(path) {
-  candidates <- c(repo_path(path), path, file.path("..", path), file.path("..", "..", path))
-  found <- candidates[file.exists(candidates)]
-  if (length(found)) return(found[1])
-  dest <- file.path(cachedir, gsub("/", "__", path, fixed=TRUE))
-  if (!file.exists(dest) || file.size(dest)==0) {
-    tmp <- paste0(dest, ".download")
-    if (file.exists(tmp)) unlink(tmp)
-    cat("Downloading:", path, "\n")
-    status <- tryCatch(utils::download.file(paste0(raw_base, path), tmp,
-                                          mode="wb", quiet=FALSE),
-                       error=function(e) stop(conditionMessage(e)))
-    if (!identical(status, 0L) || !file.exists(tmp) || file.size(tmp)==0)
-      stop("Download failed: ", path)
-    if (!file.rename(tmp, dest)) stop("Cannot save: ", dest)
-  }
-  dest
-}
+outdir <- repo_path("outputs/P5/WAIC_Comparison_6489")
+dir.create(outdir,recursive=TRUE,showWarnings=FALSE)
+get_input <- function(path) repo_existing(repo_path(path),path)
 files <- c(
   M0_JAGS="outputs/P2/M0_loglik_jags_share.rds",
   M0_Gibbs="outputs/P2/M0_loglik_gibbs_share.rds",
@@ -79,9 +59,8 @@ for (nm in names(objects)) {
 for (nm in names(id_files)) stopifnot(identical(read_ids(id_files[[nm]]), ids))
 stopifnot(identical(as.character(objects$M0_JAGS$train_md5),
                     as.character(objects$M1a$train_md5)))
-if (!is.null(objects$M1b$train_md5_git_lf))
-  stopifnot(identical(as.character(objects$M1b$train_md5_git_lf),
-                      as.character(objects$M1a$train_md5)))
+stopifnot(identical(objects$M1b$model,"M1b_full_baseline"),
+          identical(objects$M1b$train_md5,unname(tools::md5sum(repo_path("dev_subsample.csv")))))
 
 # WAIC: sum over identical games of -2*(lppd_i - var_posterior(loglik_i)).
 waic_one <- function(ll, nm) {

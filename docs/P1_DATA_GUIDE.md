@@ -1,6 +1,6 @@
 # P1 — Data and sampling guide
 
-**Documentation updated 27 Nov 2026.** The actual P1 files stay at the **repository root**; this guide indexes them without changing their contents or locations. The [original P1 notes](P1_PIPELINE_NOTES_2026-11-22.md) are preserved separately.
+**Updated 1 December 2026.** The root CSVs contain the corrected designer credits. The [original P1 notes](P1_PIPELINE_NOTES_2026-11-22.md) are preserved separately.
 
 ## Published P1 files
 
@@ -13,7 +13,7 @@
 
 The original public inputs are now committed unchanged: [details.csv](../data/raw/details.csv) (**21,631 × 23**) and [ratings.csv](../data/raw/ratings.csv) (**21,831 × 10**) from TidyTuesday 2022-01-25, pinned to upstream commit `84c6abbadd5a038b99ca01da5aa377a07c8b46a7`. Their shared ID set contains the same 21,631 games as the processed table. The [source record](../data/raw/README.md) and [provenance manifest](../data/raw/tidytuesday_2022-01-25_manifest.json) contain original URLs, upstream commit/date, byte sizes, MD5/SHA-256 and Git blob hashes. Raw files retain their upstream bytes; intermediate RDS files remain local and uncommitted.
 
-The [read-only input check](../code/tests/test_p1_raw_sources.py) confirms nine unchanged numeric fields across the existing full/development/holdout datasets, including zero differences in `average` and `users_rated`. Source counts of 302 invalid years and structural zeros agree with P1's original notes. This retrieval did not execute Scripts 01–04, regenerate features or samples, or independently verify byte-for-byte end-to-end pipeline reproduction.
+The [read-only input check](../code/tests/test_p1_raw_sources.py) confirms nine unchanged numeric fields across the existing full/development/holdout datasets, including zero differences in `average` and `users_rated`. The same test independently parses the original quoted lists and checks all 40 tag indicators and three designer fields in all three cohorts. The source has 302 invalid publication years.
 
 ## P1 scripts and reproduction
 
@@ -24,7 +24,7 @@ The [read-only input check](../code/tests/test_p1_raw_sources.py) confirms nine 
 | 3 | [`03_sampling.R`](../03_sampling.R) | Fixed random split; exports 3 CSVs to local `output/` |
 | 4 | [`04_variable_dictionary.R`](../04_variable_dictionary.R) | Generate `output/variable_dictionary.csv` |
 
-The script headers may mention `script/`, but **the committed R scripts are at the repository root**. In RStudio, set the project root as working directory. Both original raw CSVs are now in `data/raw/`, matching Script 01's existing paths. For an explicitly requested pipeline reproduction, the documented order is below; these commands were **not run** for the source retrieval:
+The script headers may mention `script/`, but **the committed R scripts are at the repository root**. In RStudio, set the project root as working directory. Both original raw CSVs are now in `data/raw/`, matching Script 01's existing paths. Run the pipeline from the root in this order:
 
 ```bash
 Rscript 01_data_cleaning.R
@@ -33,7 +33,13 @@ Rscript 03_sampling.R
 Rscript 04_variable_dictionary.R
 ```
 
-These commands generate intermediate objects under `data/processed/` and files under local `output/`; the copies currently shared on GitHub are at **root**. P1's original README reports byte-for-byte reproducibility after running the four scripts in R 4.5.3 (Windows), with seed **20261122**. This documentation did not independently rerun the pipeline.
+These commands generate intermediate objects under `data/processed/` and files under local `output/`; the copies currently shared on GitHub are at **root**. On 1 December the four scripts were run from the pinned raw inputs using R 4.5.3 on macOS. The released tables preserve the established column names, game order, split and unrelated numeric strings. Cross-platform regeneration can differ in the final digits of four log/standardized columns (observed maximum absolute difference below 4e-13).
+
+## Designer correction
+
+The BGG source stores quoted lists. Splitting on commas broke single credits such as `Larry Harris, Jr.`; deleting quotes also damaged names containing apostrophes. Complete first-listed names were restored for 233 games, and 77 single-designer games had their multiple-credit flag corrected. This leaves 5,740 games with multiple listed credits. Missing credits retain an unknown first name and a zero multiple-credit indicator. The fixed split contains 24 corrected flags in development and nine in the holdout. All 40 released tag indicators retain their original values.
+
+The active P3 and P4 outputs use corrected designer credits. Historical model outputs are available in Git history. Use commit `9a182fe` to reproduce that version, including exporters that verify the full training CSV checksum. Historical source hashes belong to that run. The [corrected M1b and M2 results](../outputs/designer_correction/README.md) include the new chains, effect estimates, model comparisons and diagnostics.
 
 ## Key field decisions
 
@@ -47,9 +53,9 @@ These commands generate intermediate objects under `data/processed/` and files u
 
 ## Sample definition: important for everyone
 
-In [`03_sampling.R`](../03_sampling.R), **3,244** holdout rows are drawn first, then **6,489** distinct development rows from the remainder. There is **zero game-ID overlap**, but **912 designer IDs** appear in both partitions. This does **not** validate performance for entirely unseen designers; P4 needs separate seen-/unseen-designer prediction handling.
+In [`03_sampling.R`](../03_sampling.R), **3,244** holdout rows are drawn first, then **6,489** distinct development rows from the remainder. There is **zero game-ID overlap**, but **912 designer labels** appear in both partitions, including missing and uncredited. On the 6,416 / 3,209 matched samples the overlap is 902 named designers (904 labels including those two categories). This does **not** validate performance for entirely unseen designers; P4 needs separate seen-/unseen-designer prediction handling.
 
-`comparison_sample.csv` is **not a trainable comparison sample**. Despite the filename, its current meaning is **holdout**. Do not train on it and then report its accuracy as held out. The [archived 6,489-game M0/M1a/M1b comparison](../archive/outputs/P5/WAIC_Comparison_6489/README.md) is complete; the current [6,416-game matched-SD WAIC](../outputs/P5/WAIC_Comparison_6416/README.md) and [3,209-game exploratory holdout](../outputs/P5/Holdout_Comparison_3209/README.md) use their documented aligned samples and predictive targets.
+`comparison_sample.csv` is **not a trainable comparison sample**. Despite the filename, its current meaning is **holdout**. Do not train on it and then report its accuracy as held out. The [supplementary 6,489-game M0/M1a/M1b comparison](../outputs/P5/WAIC_Comparison_6489/README.md) is complete; the current [6,416-game matched-SD WAIC](../outputs/P5/WAIC_Comparison_6416/README.md) and [3,209-game exploratory holdout](../outputs/P5/Holdout_Comparison_3209/README.md) use their documented aligned samples and predictive targets.
 
 P5's two shrinkage models use the same **6,416** games within development that match usable historical per-game rating SD; their exploratory holdout comparison uses **3,209** matched held-out games. P5's output and posterior draws are in [`outputs/P5`](../outputs/P5/). These development/holdout subsets are separate from the completed [21,375-game ranking handoff](../outputs/P5/P6_Full_Handoff/README.md), which reuses the fitted Extended parameters and conditions on each included game's observed rating. Neither scope is the full/current BGG catalogue.
 

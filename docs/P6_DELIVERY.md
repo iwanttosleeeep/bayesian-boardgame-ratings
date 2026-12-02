@@ -17,7 +17,7 @@ Status at **27 Nov 2026**: all core P6 analytical deliverables and group slide i
 | Figures (7) | [P6 figure index](../outputs/P6/README.md#5-figures) | done |
 | Slide material | section 3 below | done |
 | English report section | section 4 below | **draft, needs rewriting** |
-| Slide integration | [Group deck](../slides/Group_deck_draft.pptx), 15 main + 4 backup slides | done |
+| Slide integration | [Group deck](../slides/STAT6106_Presentation.pptx), 15 main + 6 backup slides | done |
 
 ## 1. Headline numbers
 
@@ -96,27 +96,6 @@ all differ. We do not claim BGG is wrong; the larger fitted benchmark m may be c
 assistance and must be rewritten in the author's own words. The course guidance allows
 AI support but expects each member to be able to explain and defend every number.
 
-## 4b. Assembled group deck — 15 main slides + 4 backups
+## Presentation history
 
-The current [group deck](../slides/Group_deck_draft.pptx) is assembled from the committed member figures. The [builder](../code/P6/04_make_group_deck.py) follows the agreed five-act narrative; the [README running order](../README.md#presentation-running-order-12-minutes-every-member-speaks-once) remains authoritative. The title slide is main slide 1.
-
-| Slides | Speaker | Content | Figure sources |
-| --- | --- | --- | --- |
-| 2–4 | P1 | Question, rating-count pattern and fitted BGG benchmark | P1 EDA, P6 benchmark |
-| 5–6 | P2 | Model map and M0 grouped variance PPC | Model table, P1 PPC |
-| 7–9 | P5 | Baseline identification, historical SD and exploratory predictive comparison | P5 fig01, fig07, fig05 |
-| 10–11 | P4 | Shrinkage by rating count and designer/covariate effects | P4 presentation figures |
-| 12 | P3 | Popularity and the wargame pattern | P3 NB effects |
-| 13–15 | P6 | Ranking uncertainty, top-ten divergence and conclusion | P6 top-ten probability, rank comparison, effective pseudo-votes |
-| B1 | Backup | Extended-model sensitivity | P5 fig04 |
-| B2 | Backup | Development WAIC and reliability caveats | P5 fig06 |
-| B3 | Backup | M0 three-method comparison | P2 interval and ELBO figures |
-| B4 | Backup | Exploratory holdout PPC | P5 fig03 |
-
-The retired standalone P6 deck and its builder have been removed; the group deck and builder linked above are the current presentation files. The second cleanup synchronised the builder and PPTX wording on main slides 8, 9, 13 and 15 and their notes, and clarified the BGG benchmark title on slide 4 and the notes for slides 4 and 14. Slide 14 also qualifies its fitted-benchmark interpretation. Geometry, styles, images, numerical results, order and speaker labels are unchanged. The deck remains 15 main slides and 4 backups; see the [reference audit](REPOSITORY_REFERENCE_AUDIT.md).
-
-## 5. Remaining work
-
-- Rewrite and review the English report section before submission; core analysis and slide integration are complete.
-- Optional analyses listed in the root README remain optional and are not marked complete.
-- Any future change to P5's fitted model or draw handoff would require a separately authorised P6 revalidation; no such rerun was performed in this documentation audit.
+The [1 December deck](../slides/README.md) is the presentation record for the pre-correction release. The [current audit](DESIGNER_CORRECTION_AUDIT.md) documents the corrected designer models. The ranking and benchmark still use the original M1a handoff.

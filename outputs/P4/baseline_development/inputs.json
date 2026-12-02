@@ -1,0 +1,9 @@
+{
+  "model": "M1b_full_baseline",
+  "sampler_version": 1,
+  "inputs": {
+    "M1b_full_train.csv": "d1e81d66787b8a94213163699f64f53fc0bda9cdf802812e42f074e914113172",
+    "M1b_full_terms.csv": "141418254863df0ba509efe630018590f52fc6b4c5be56fa1d56aaa2d1bf8511",
+    "M1b_full_designers.csv": "b6d976a61fbd3003be5724257453af5dffebffb961cc9d8c06f35fa959a0661a"
+  }
+}

@@ -1,6 +1,6 @@
 # Figure index
 
-Current presentation manifests: [P4](P4/presentation/README.md), [P5 — seven figures](P5/README.md), [P6 — seven figures](../outputs/P6/README.md#5-figures). P2's corrected three-method interval plots are committed as [PNG](M0_three_method_intervals.png) and [SVG](M0_three_method_intervals.svg).
+Final analytical figure indexes are [P4](P4/presentation/README.md), [P5](P5/README.md) and [P6](../outputs/P6/README.md).
 
 ## P1 EDA figures (05_eda.R, 23 Nov 2026)
 

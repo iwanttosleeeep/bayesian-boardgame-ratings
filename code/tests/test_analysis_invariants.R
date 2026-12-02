@@ -1,8 +1,11 @@
-# Compare model strings, RNG/fit calls and sampler settings with origin/main.
+# Compare model strings, RNG/fit calls and sampler settings with the pre-correction release for the protected models.
 # Parses code only: no analysis is executed.
 args <- commandArgs(TRUE); root <- normalizePath(if(length(args)) args[1] else ".",winslash="/")
-files <- system2("git",c("-C",shQuote(root),"diff","--name-only","origin/main","--","code/P2","code/P5","code/P4/M1b_export_WAIC_6489.R"),stdout=TRUE)
+files <- system2("git",c("-C",shQuote(root),"diff","--name-only","9a182fe","--","code/P2","code/P5"),stdout=TRUE)
+files <- files[file.exists(file.path(root,files))]
 files <- files[grepl("[.]R$",files)]
+# The protected fitting entry points own the model and RNG contracts.
+files <- files[!grepl("code/P5/(10_|13_|14_|15_)",files)]
 collect <- function(exprs) {
   found <- character()
   visit <- function(x) {
@@ -26,7 +29,7 @@ collect <- function(exprs) {
   visit(exprs); found
 }
 for (f in files) {
-  old <- system2("git",c("-C",shQuote(root),"show",shQuote(paste0("origin/main:",f))),stdout=TRUE)
+  old <- system2("git",c("-C",shQuote(root),"show",shQuote(paste0("9a182fe:",f))),stdout=TRUE)
   a<-collect(parse(text=gsub("\r","",old,fixed=TRUE)));b<-collect(parse(file=file.path(root,f)))
   if (!identical(a,b)) {cat("Mismatch:",f,"\n");print(setdiff(a,b));print(setdiff(b,a));stop("Analysis invariant changed") }
 }

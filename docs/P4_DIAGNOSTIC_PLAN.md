@@ -1,5 +1,8 @@
 # P4 diagnostic and full-development execution plan — 23 November 2026
 
+**Historical release record.** This page describes the November analysis. [Current results](DESIGNER_CORRECTION_AUDIT.md)
+
+
 Authority: P4_BASELINE.md and the user's six-point follow-up. Continue on p4/m1b
 with the existing uncommitted P4 work; preserve the original smoke directory.
 No holdout reads and no changes to other members' files.

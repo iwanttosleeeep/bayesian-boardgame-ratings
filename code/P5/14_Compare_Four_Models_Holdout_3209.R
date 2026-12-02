@@ -45,7 +45,7 @@ cov <- c(mean(a$covered95_A),mean(a$covered95_Extended),
   s$coverage_95[s$model=="matched_baseline"&s$group=="all"],
   s$coverage_95[s$model=="external_sd"&s$group=="all"])
 stopifnot(length(cov)==4L,all(is.finite(cov)))
-summary <- data.frame(model=colnames(ll),games=N,posterior_draws=c(1000,1000,16000,16000),
+summary <- data.frame(model=colnames(ll),games=N,posterior_draws=c(1000,1000,6000,6000),
   ELPD=colSums(ll),mean_log_predictive_density=colMeans(ll),coverage_95=cov)
 g <- ifelse(d$designer_group %in% c("seen_named","unseen_named"),
   paste0(d$designer_group,":",trimws(d$designer_name)),paste0("anon:",ids))
@@ -59,7 +59,7 @@ pair <- do.call(rbind,lapply(combn(1:4,2,simplify=FALSE),function(p){
     delta_ELPD_A_minus_B=delta,SE_cluster_approx=se,
     approx95_lower=delta-1.96*se,approx95_upper=delta+1.96*se,clusters=G)
 }))
-out <- file.path(dirname(.p5_cache), "P5_Holdout_Comparison_3209_reproduced")
+out <- repo_path("outputs/P5/Holdout_Comparison_3209")
 dir.create(out,showWarnings=FALSE)
 write.csv(summary,file.path(out,"holdout_four_model_summary.csv"),row.names=FALSE)
 write.csv(pair,file.path(out,"holdout_pairwise_differences.csv"),row.names=FALSE)

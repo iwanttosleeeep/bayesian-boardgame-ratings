@@ -33,10 +33,20 @@ stopifnot(!anyDuplicated(dat$id), all(y >= 30), all(is.finite(X)),
 
 model_data <- data.frame(id = dat$id, users_rated = y, z_game_age = age,
                          dat[, x_names], check.names = FALSE)
+design <- list(y = y, X = X, age = age, id = dat$id, x_names = x_names,
+               source_file = path, source_rows = length(keep))
+design_file <- "outputs/P3/M2_design.rds"
+posterior_files <- list.files("outputs/P3", pattern = "_posterior[.]rds$")
+if (length(posterior_files)) {
+  if (!file.exists(design_file))
+    stop("Saved M2 fits have no corresponding design. Prepare the new fit in a fresh output directory.")
+  old <- readRDS(design_file)
+  fields <- c("id", "x_names", "y", "X", "age")
+  if (!isTRUE(all.equal(old[fields], design[fields], tolerance = 1e-12)))
+    stop("These posteriors use a different M2 design. Prepare corrected data and fits in a separate run directory.")
+}
 write.csv(model_data, "outputs/P3/M2_model_data.csv", row.names = FALSE)
-saveRDS(list(y = y, X = X, age = age, id = dat$id, x_names = x_names,
-             source_file = path, source_rows = length(keep)),
-        "outputs/P3/M2_design.rds")
+saveRDS(design, design_file)
 
 labels <- c(z_log_play = "Log playing time (per SD)",
             z_minplayers = "Minimum players (per SD)",
