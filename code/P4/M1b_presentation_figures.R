@@ -1,4 +1,4 @@
-# Presentation-only rendering of corrected M1b summaries. No fitting or scoring.
+# Presentation-only rendering of verified PR #5 summaries. No fitting or scoring.
 root<-"outputs/P4/ExternalSD_6416";out<-"figures/P4/presentation"
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 a<-read.csv(file.path(root,"matched_baseline/balanced_latent_summary.csv"))
@@ -17,14 +17,15 @@ summary<-do.call(rbind,lapply(levels(band),function(g) {
 old<-read.csv(file.path(root,"comparison/grouped_shrinkage.csv"))
 stopifnot(sum(summary$games)/2==6416,
  abs(summary$median[1]-old$baseline_median_abs_adjustment[old$group=="n30_40"])<1e-12,
- abs(summary$median[2]-old$external_median_abs_adjustment[old$group=="n30_40"])<1e-12)
+ abs(summary$median[2]-old$external_median_abs_adjustment[old$group=="n30_40"])<1e-12,
+ round(summary$median[1],4)==.2135,round(summary$median[2],4)==.0710)
 d<-read.csv(file.path(root,"comparison/designer_effects.csv"),fileEncoding="UTF-8")
 # Deterministic selection by game count; alphabetic name resolves ties.
 d<-d[order(-d$training_games,enc2utf8(d$designer),method="radix"),][1:14,]
 stopifnot(nrow(d)==14,min(d$training_games)>=21,!anyDuplicated(d$designer),
  all(d$lower95_baseline<=d$mean_baseline&d$mean_baseline<=d$upper95_baseline),
  all(d$lower95_external<=d$mean_external&d$mean_external<=d$upper95_external),
- all(d$rhat_baseline<1.01),all(d$rhat_external<1.01))
+ all(d$pass_baseline),all(d$pass_external))
 write.csv(summary,file.path(out,"shrinkage_plot_data.csv"),row.names=FALSE)
 write.csv(d,file.path(out,"designer_plot_data.csv"),row.names=FALSE,fileEncoding="UTF-8")
 # Mirror P6's published 00_theme.R palette without its ggplot2 dependency.
@@ -63,7 +64,7 @@ fig1<-function() {
   points(x,s$median,pch=c(16,18)[k],col=col,cex=1.3)
  }
  text(650,ymax*.83,"30-40 ratings",adj=0,font=2,cex=1.1)
- text(650,ymax*.69,sprintf("Median adjustment: %.4f to %.4f",summary$median[1],summary$median[2]),adj=0,cex=1.05)
+ text(650,ymax*.69,"Median adjustment: 0.2135 to 0.0710",adj=0,cex=1.05)
 }
 fig2<-function() {
  canvas("Designer effects with uncertainty",
@@ -88,13 +89,13 @@ fig2<-function() {
 }
 for(i in 1:2) {
  stem<-c("fig1_shrinkage_by_rating_count","fig2_designer_effects")[i]
- png(file.path(out,paste0(stem,".png")),width=3200,height=1800,res=200,bg=surface)
+ png(file.path(out,paste0(stem,".png")),width=3200,height=1800,res=200,type="cairo",bg=surface)
  (if(i==1)fig1 else fig2)();dev.off()
- pdf(file.path(out,paste0(stem,".pdf")),width=16,height=9,family="sans",bg=surface)
+ cairo_pdf(file.path(out,paste0(stem,".pdf")),width=16,height=9,family="sans",bg=surface)
  (if(i==1)fig1 else fig2)();dev.off()
 }
 writeLines(c("PASS: 6416 identical IDs/order/n/raw means in both models",
- "PASS: n30-40 medians agree with corrected grouped shrinkage table",
+ "PASS: n30-40 medians agree with original verified report: 0.2135195395 / 0.0709525802",
  "PASS: IQR calculated across games; no posterior uncertainty interpretation",
  "PASS: top14 selected by descending training game count, name tie-break; minimum count 21",
  "PASS: effect intervals copied directly from full-four-chain saved 95% summaries",

@@ -1,18 +1,18 @@
 # How much should we shrink a board game rating?
 
-STAT6106 Bayesian Data Analysis · Final analysis · 2 December 2026
+STAT6106 Bayesian Data Analysis · Analysis status · 7 December 2026
 
 A game with 30 ratings and a game with 30,000 ratings can have the same observed mean. We estimate how strongly each mean should move toward a population prediction, how uncertainty affects rankings, and which game features are associated with ratings and rating counts.
 
-| Question | Final result | Evidence |
+| Question | Current evidence | Source |
 | --- | --- | --- |
 | How much shrinkage? | M1a Extended has a median effective shrinkage of **3.02 pseudo-votes** across 21,375 SD-matched games. The constant-weight approximation to BGG's benchmark gives **1,874** at target 5.5. | [M1a handoff](outputs/P5/P6_Full_Handoff/README.md) · [BGG benchmark](outputs/P6/bgg_benchmark_summary.csv) |
-| What changes with designer information? | Among 778 training games with 30–40 ratings, median absolute rating adjustments are **0.2144** with M1b Baseline and **0.0713** with historical SD. In the count model the multiple-designer pre-truncation mean ratio is **1.277**, with 95% credible interval **[1.186, 1.375]**. | [Grouped shrinkage](outputs/designer_correction/grouped_shrinkage.csv) · [Count-model effects](tables/P3/M2_NB_effects.csv) |
+| What changes with designer information in the MH cross-check? | Among 778 training games with 30–40 ratings, median absolute rating adjustments are **0.2144** with M1b Baseline and **0.0713** with historical SD. In the count model the multiple-designer pre-truncation mean ratio is **1.277**, with 95% credible interval **[1.186, 1.375]**. | [Grouped shrinkage](outputs/designer_correction/grouped_shrinkage.csv) · [Count-model effects](tables/P3/M2_NB_effects.csv) |
 | How do rankings change? | Across 21,375 games, the two top tens have zero overlap and the overall Spearman correlation is about **0.776**. | [P6 results](outputs/P6/README.md) |
 
-## Which analysis to use
+## Main analysis and appendix
 
-The root P1 datasets and the P3/P4/P5 products indexed below incorporate the corrected designer credits. Four M1b and three M2 fits use independent-proposal Metropolis–Hastings. Each contributes four chains of 1,500 retained draws. The prior-sensitivity results and all seven sets of draws are part of this release.
+The root P1 datasets include the corrected designer credits. The team's original JAGS pipelines define the main M1b and M2 analysis. See the [JAGS rerun instructions](docs/RERUN_JAGS.md) for the smoke tests and outstanding formal runs. The existing P3/P4 tables come from the [independent MH cross-check (appendix)](outputs/designer_correction/README.md) while corrected JAGS outputs are pending.
 
 | Area | Files |
 | --- | --- |

@@ -1,0 +1,3 @@
+"model","chain","adapt","burn","iterations","elapsed_seconds"
+"Poisson",1,1,1,3,95.767
+"Poisson",2,1,1,3,96.695
