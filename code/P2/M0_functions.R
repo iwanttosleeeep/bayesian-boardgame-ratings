@@ -110,6 +110,22 @@ fit_m0_gibbs <- function(y, X,
 #   dnorm(mu, tau): tau is precision of y, correct.
 # dgamma(a0, b0) in JAGS is shape/rate, matching the Gibbs code.
 # ------------------------------------------------------------
+m0_jags_model <- function() {
+  "
+  model {
+    for (i in 1:n) {
+      mu[i] <- inprod(X[i, 1:p], beta[1:p])
+      y[i]  ~ dnorm(mu[i], tau)
+    }
+    for (k in 1:p) {
+      beta[k] ~ dnorm(0, tau / v0)     # precision = tau / v0
+    }
+    tau    ~ dgamma(a0, b0)            # shape/rate
+    sigma2 <- 1 / tau
+  }
+  "
+}
+
 fit_m0_jags <- function(y, X,
                         v0 = 100, a0 = 0.01, b0 = 0.01,
                         n_chains = 4, n_iter = 12000, n_burn = 2000,
@@ -124,19 +140,7 @@ fit_m0_jags <- function(y, X,
   jags_data <- list(y = y, X = X, n = n, p = p,
                     v0 = v0, a0 = a0, b0 = b0)
 
-  model_txt <- "
-  model {
-    for (i in 1:n) {
-      mu[i] <- inprod(X[i, 1:p], beta[1:p])
-      y[i]  ~ dnorm(mu[i], tau)
-    }
-    for (k in 1:p) {
-      beta[k] ~ dnorm(0, tau / v0)     # precision = tau / v0
-    }
-    tau    ~ dgamma(a0, b0)            # shape/rate
-    sigma2 <- 1 / tau
-  }
-  "
+  model_txt <- m0_jags_model()
 
   inits <- lapply(seq_len(n_chains), function(i) {
     list(.RNG.name = "base::Mersenne-Twister",

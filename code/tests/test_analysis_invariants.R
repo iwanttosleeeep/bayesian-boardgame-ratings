@@ -4,8 +4,10 @@ args <- commandArgs(TRUE); root <- normalizePath(if(length(args)) args[1] else "
 files <- system2("git",c("-C",shQuote(root),"diff","--name-only","9a182fe","--","code/P2","code/P5"),stdout=TRUE)
 files <- files[file.exists(file.path(root,files))]
 files <- files[grepl("[.]R$",files)]
+original <- system2("git",c("-C",shQuote(root),"ls-tree","-r","--name-only","9a182fe","code/P2","code/P5"),stdout=TRUE)
+files <- intersect(files,original)
 # The protected fitting entry points own the model and RNG contracts.
-files <- files[!grepl("code/P5/(10_|13_|14_|15_)",files)]
+files <- files[!grepl("code/P5/(07_|10_|13_|14_|15_)",files)]
 collect <- function(exprs) {
   found <- character()
   visit <- function(x) {

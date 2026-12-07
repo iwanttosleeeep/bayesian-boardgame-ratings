@@ -1,0 +1,5 @@
+"scenario","beta_sd_multiplier","conditional_beta_variance","precision_shape","precision_rate","residual_prior"
+"main",1,100,0.01,0.01,"Gamma(0.01, 0.01) on precision"
+"beta_sd_x0.5",0.5,25,0.01,0.01,"Gamma(0.01, 0.01) on precision"
+"beta_sd_x2",2,400,0.01,0.01,"Gamma(0.01, 0.01) on precision"
+"sigma_scaled_inv_chi",1,100,2,1,"Scaled inverse chi (df 4, scale sqrt(0.5)) on sigma"

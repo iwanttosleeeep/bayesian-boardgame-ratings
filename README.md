@@ -20,11 +20,15 @@ The root P1 datasets include the corrected designer credits. The team's original
 | M0 matched JAGS regression | [Matched M0 results](outputs/P2/Matched_6416/) |
 | M2 truncated count models | [P3 handoff](docs/P3_HANDOFF.md) · [Tables](tables/P3/) |
 | M1b designer effects and shrinkage | [P4 results](outputs/P4/README.md) · [Seven-fit archive](outputs/designer_correction/README.md) |
-| M1a and predictive comparisons | [P5 results](outputs/P5/README.md) · [Matched WAIC](outputs/P5/WAIC_Comparison_6416/WAIC_five_model_summary.csv) · [Holdout scores](outputs/P5/Holdout_Comparison_3209/holdout_five_model_summary.csv) |
+| M1a and predictive comparisons | [P5 results](outputs/P5/README.md) · [Matched WAIC](outputs/P5/WAIC_Comparison_6416/WAIC_six_model_summary.csv) · [Holdout scores](outputs/P5/Holdout_Comparison_3209/holdout_six_model_summary.csv) |
 | Rankings and benchmark | [P6 results](outputs/P6/) · [Ranking figures](figures/P6/) |
 
 The matched rating-model comparison uses 6,416 development games and 3,209 exploratory holdout games. The game-level split allows designers to occur in both sets. M2 models rating counts on 19,440 complete cases. Its WAIC applies only to the count models.
 
-[Change and verification audit](docs/DESIGNER_CORRECTION_AUDIT.md) · [Reproduction instructions](docs/REPRODUCTION.md) · [Reference index](docs/REPOSITORY_REFERENCE_AUDIT.md) · [Pre-correction release](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec) · [1 December presentation as delivered](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/slides/STAT6106_Presentation.pptx)
+Early exploration (Models A–E) used a random 80/20 split of the full data, so no subset of games is untouched; all predictive comparisons are exploratory.
+
+[M1a constant-τ ablation](outputs/P5/M1a_ConstantTau/README.md) · [M0 prior sensitivity](outputs/P2/Sensitivity_6416/README.md) · [Prior predictive checks](figures/prior_predictive/README.md) · [Matched PSIS-LOO](outputs/P5/WAIC_Comparison_6416/PSIS_LOO_6416.csv)
+
+[Submission builder](scripts/make_submission.sh) · [Change and verification audit](docs/DESIGNER_CORRECTION_AUDIT.md) · [Reproduction instructions](docs/REPRODUCTION.md) · [Reference index](docs/REPOSITORY_REFERENCE_AUDIT.md) · [Pre-correction release](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec) · [1 December presentation as delivered](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/slides/STAT6106_Presentation.pptx)
 
 The appendix retains the [historical CAVI comparison](archive/M0_variational/code/README.md).
