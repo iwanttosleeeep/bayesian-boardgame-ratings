@@ -31,3 +31,11 @@
 "sigma_scaled_inv_chi","beta[6]",1.00079073233384,8679.013744152
 "sigma_scaled_inv_chi","beta[7]",0.999979278003682,7802.00937331576
 "sigma_scaled_inv_chi","sigma2",1.00037571399342,7977.4369363534
+"weakly_informative","beta[1]",1.00016447406161,8005.28483144488
+"weakly_informative","beta[2]",0.999951900293416,8550.3032166372
+"weakly_informative","beta[3]",1.00012130705963,7965.81403102335
+"weakly_informative","beta[4]",1.00040426447955,8000
+"weakly_informative","beta[5]",1.00008702499821,8205.14194545841
+"weakly_informative","beta[6]",1.00024062433273,8525.41965957728
+"weakly_informative","beta[7]",1.00039341705894,8000
+"weakly_informative","sigma2",1.0000538631212,8000

@@ -24,3 +24,8 @@
 "M2_NB","rating_count",19440,50,0.5,140,91,NA
 "M2_NB","rating_count",19440,50,0.75,451,778,NA
 "M2_NB","rating_count",19440,50,0.975,7679.05,55849.1000000001,NA
+"M0_weakly_informative","average_rating",6416,200,0.025,4.43,-0.538074391354575,0.164575280548628
+"M0_weakly_informative","average_rating",6416,200,0.25,5.84,4.1629188912825,0.164575280548628
+"M0_weakly_informative","average_rating",6416,200,0.5,6.45,6.24029170879195,0.164575280548628
+"M0_weakly_informative","average_rating",6416,200,0.75,7.03,8.20961915044446,0.164575280548628
+"M0_weakly_informative","average_rating",6416,200,0.975,8.15,12.4936243029315,0.164575280548628

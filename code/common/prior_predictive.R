@@ -45,6 +45,11 @@ specs <- list(
   M1b_Baseline=list(model=sd_model(FALSE), data=m1b, observed=m0$y),
   M1b_ExternalSD=list(model=sd_model(TRUE), data=external, observed=m0$y),
   M2_NB=list(observed=m2$y))
+source("code/P2/M0_weak_prior.R")
+weak_fit <- "outputs/P2/Sensitivity_6416/posterior_weakly_informative.rds"
+sigma_prior <- if (file.exists(weak_fit)) readRDS(weak_fit)$sigma_prior else "half_normal"
+specs$M0_weakly_informative <- list(model=m0_weak_prior_model(sigma_prior),
+  data=specs$M0$data[c("n","p","X")],observed=m0$y)
 args <- commandArgs(TRUE)
 smoke <- "--smoke" %in% args
 only <- setdiff(args,"--smoke")

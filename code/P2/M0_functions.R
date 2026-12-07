@@ -129,7 +129,8 @@ m0_jags_model <- function() {
 fit_m0_jags <- function(y, X,
                         v0 = 100, a0 = 0.01, b0 = 0.01,
                         n_chains = 4, n_iter = 12000, n_burn = 2000,
-                        thin = 5, seed = 42, verbose = TRUE) {
+                        thin = 5, seed = 42, verbose = TRUE,
+                        weak_prior_model = NULL) {
 
   if (!requireNamespace("rjags", quietly = TRUE)) {
     stop("Package 'rjags' (and the JAGS runtime) is required for the JAGS fit.")
@@ -140,7 +141,7 @@ fit_m0_jags <- function(y, X,
   jags_data <- list(y = y, X = X, n = n, p = p,
                     v0 = v0, a0 = a0, b0 = b0)
 
-  model_txt <- m0_jags_model()
+  model_txt <- if (is.null(weak_prior_model)) m0_jags_model() else weak_prior_model
 
   inits <- lapply(seq_len(n_chains), function(i) {
     list(.RNG.name = "base::Mersenne-Twister",
@@ -149,8 +150,19 @@ fit_m0_jags <- function(y, X,
          tau  = stats::rgamma(1, shape = 2, rate = 1))
   })
 
+  if (!is.null(weak_prior_model)) {
+    stopifnot(p >= 2L, all(X[, 1] == 1))
+    jags_data[c("v0", "a0", "b0")] <- NULL
+    inits <- lapply(inits, function(init) {
+      init$sigma <- min(4.9, 1 / sqrt(init$tau))
+      init$tau <- NULL
+      init
+    })
+  }
+
   jm <- rjags::jags.model(textConnection(model_txt), data = jags_data,
                           inits = inits, n.chains = n_chains, quiet = !verbose)
+  if (!is.null(weak_prior_model) && verbose) print(rjags::list.samplers(jm))
   stats::update(jm, n.iter = n_burn)
   rjags::coda.samples(jm, variable.names = c("beta", "sigma2"),
                       n.iter = (n_iter - n_burn), thin = thin)
