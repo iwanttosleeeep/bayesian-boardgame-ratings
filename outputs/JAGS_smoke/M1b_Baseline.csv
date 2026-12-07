@@ -1,0 +1,3 @@
+"model","chain","iterations","warmup_seconds","sample_seconds"
+"baseline",1,100,20.164,14.512
+"baseline",2,100,22.867,14.905

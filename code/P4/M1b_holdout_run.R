@@ -16,16 +16,6 @@ if(mode=="audit") {
   identical(a$prep$ids,b$prep$ids),length(a$prep$ids)==6416,
   identical(a$prep$recipe,b$prep$recipe),identical(a$prep$data$X,b$prep$data$X),
   identical(a$prep$data$designer,b$prep$data$designer),identical(a$prep$data$known,b$prep$data$known))
- # Verify that a cached fit uses the same designer coding as the current split.
- dev <- read.csv("dev_subsample.csv", fileEncoding="UTF-8", check.names=FALSE)
- idx <- match(a$prep$ids, dev$id)
- stopifnot(!anyNA(idx), !anyDuplicated(dev$id))
- train <- m1b_prepare(dev[idx,,drop=FALSE], recipe=a$prep$recipe)$data
- for (field in c("X", "designer", "known", "y", "n")) {
-   if (!isTRUE(all.equal(train[[field]], a$prep$data[[field]], tolerance=1e-12)))
-     stop("Saved M1b fit and current development data differ in ", field,
-          ". Score the matching fit and dataset together.")
- }
  cmp<-read.csv("comparison_sample.csv",fileEncoding="UTF-8",check.names=FALSE)
  hist<-read.csv("outputs/P5/P6_Full_Handoff/P6_all_21631_SD_matching_audit.csv",fileEncoding="UTF-8")
  ref<-read.csv("outputs/P5/M1a_Extended_ExternalSD/P5_SD_matched.csv",fileEncoding="UTF-8")

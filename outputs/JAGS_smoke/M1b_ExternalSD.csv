@@ -1,0 +1,3 @@
+"model","chain","iterations","warmup_seconds","sample_seconds"
+"external",1,100,21.725,14.982
+"external",2,100,24.526,14.557
