@@ -20,21 +20,47 @@ setup <- data.frame(scenario=c("main","beta_sd_x0.5","beta_sd_x2","sigma_scaled_
                     conditional_beta_variance=c(100,25,400,100),
                     precision_shape=c(.01,.01,.01,2),precision_rate=c(.01,.01,.01,1),
                     residual_prior=c(rep("Gamma(0.01, 0.01) on precision",3),"Scaled inverse chi (df 4, scale sqrt(0.5)) on sigma"))
+weak_setup <- function(sigma_prior) {
+  residual <- switch(sigma_prior, half_normal="Half-normal(0, 1) on sigma",
+                     uniform="Uniform(0, 5) on sigma", stop("Unknown residual prior"))
+  weak <- setup[NA_integer_, , drop=FALSE]
+  rownames(weak) <- nrow(setup)+1L
+  weak$scenario <- "weakly_informative"
+  weak$residual_prior <- residual
+  weak
+}
 posterior_path <- function(scenario) file.path(out,paste0("posterior_",scenario,".rds"))
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 args <- commandArgs(TRUE)
 if (length(args) && args[1]!="summarize") {
+  weak <- args[1]=="weakly_informative"
   i <- match(args[1],setup$scenario[-1])+1L
-  stopifnot(!is.na(i))
+  stopifnot(weak || !is.na(i), weak || !"--uniform-sigma" %in% args)
   path <- posterior_path(args[1])
   if (file.exists(path)) stop("Posterior file already exists: ",path)
   smoke <- "--smoke" %in% args
-  set.seed(42)
-  print(system.time(fit <- fit_m0_jags(train$y,train$X,v0=setup$conditional_beta_variance[i],
-    n_chains=if (smoke) 2L else 4L,n_iter=if (smoke) 500L else 12000L,
-    n_burn=if (smoke) 100L else 2000L,thin=5L,seed=42,
-    a0=setup$precision_shape[i],b0=setup$precision_rate[i])))
-  if (!smoke) saveRDS(list(fit=fit, inputs=inputs, setup=setup[i,]),path)
+  seed <- 42
+  set.seed(seed)
+  chains <- if (smoke) 2L else 4L
+  iterations <- if (smoke) 500L else 12000L
+  burn <- if (smoke) 100L else 2000L
+  thin <- 5L
+  if (weak) {
+    sigma_prior <- if ("--uniform-sigma" %in% args) "uniform" else "half_normal"
+    # Use the same JAGS GLM module as the team's designer-model fits.
+    source("code/P2/M0_weak_prior.R")
+    rjags::load.module("glm", quiet=TRUE)
+    print(system.time(fit <- fit_m0_jags(train$y,train$X,n_chains=chains,
+      n_iter=iterations,n_burn=burn,thin=thin,seed=seed,
+      weak_prior_model=m0_weak_prior_model(sigma_prior))))
+    if (!smoke) saveRDS(list(fit=fit,inputs=inputs,setup=weak_setup(sigma_prior),
+      sigma_prior=sigma_prior,run=list(chains=chains,iterations=iterations,burn=burn,thin=thin,seed=seed)),path)
+  } else {
+    print(system.time(fit <- fit_m0_jags(train$y,train$X,v0=setup$conditional_beta_variance[i],
+      n_chains=chains,n_iter=iterations,n_burn=burn,thin=thin,seed=seed,
+      a0=setup$precision_shape[i],b0=setup$precision_rate[i])))
+    if (!smoke) saveRDS(list(fit=fit, inputs=inputs, setup=setup[i,]),path)
+  }
 } else {
   source("code/common/pointwise_scores.R")
   fits <- list(main=readRDS(file.path(main,"posterior_jags.rds")))
@@ -49,6 +75,12 @@ if (length(args) && args[1]!="summarize") {
               identical(original_setup[names(setup)],setup[i,]))
     fits[[setup$scenario[i]]] <- stored$fit
   }
+  weak <- readRDS(posterior_path("weakly_informative"))
+  stopifnot(identical(weak$inputs,inputs),identical(weak$setup,weak_setup(weak$sigma_prior)))
+  setup <- rbind(setup,weak$setup)
+  setup$intercept_prior <- c(rep("Normal(0, v0 * sigma^2) conditional on sigma",4),"Normal(6.5, 2^2)")
+  setup$standardized_slope_prior <- c(rep("Normal(0, v0 * sigma^2) conditional on sigma",4),"Normal(0, 1)")
+  fits$weakly_informative <- weak$fit
   diagnostics <- lapply(names(fits),function(s) {
     d <- m0_diagnostics(fits[[s]])
     data.frame(scenario=s,parameter=names(d$rhat),rhat=unname(d$rhat),
