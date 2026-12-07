@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,tempfile,os
-root=Path(__file__).resolve().parents[2]; scripts=[root/p for p in ['code/P2/M0_run.R','code/P2/M0_cavi_run.R','code/P2/M0_cavi_selftest.R','code/P2/M0_make_share_loglik.R','code/P2/P2_M1b_timing.R','code/P4/M1b_export_WAIC_6489.R']]
+root=Path(__file__).resolve().parents[2]; scripts=[root/p for p in ['code/P2/M0_run.R','archive/M0_variational/code/M0_cavi_run.R','archive/M0_variational/code/M0_cavi_selftest.R','code/P2/M0_make_share_loglik.R','code/P2/P2_M1b_timing.R','code/P4/M1b_export_WAIC_6489.R']]
 scripts+=sorted((root/'code/P5').glob('*.R'))
 results=[]
 # Isolate tests from any real P5 cache in the user's launch directory.

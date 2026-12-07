@@ -45,6 +45,11 @@ N_BURN   <- 2000           # burn-in
 THIN     <- 5              # thinning
 N_CHAINS <- 4              # Proposal: 4 chains
 
+if (any(c("--matched", "--matched-smoke") %in% commandArgs(TRUE))) {
+  source(repo_path("code/P2/M0_matched.R"), local = TRUE)
+  m0_matched("--matched-smoke" %in% commandArgs(TRUE), SEED, N_CHAINS, N_ITER, N_BURN, THIN)
+} else {
+
 # Settings for MODE = "real"
 DATA_PATH <- repo_path("dev_subsample.csv")
 Y_COL     <- "average"    # outcome
@@ -196,9 +201,4 @@ if (MODE == "real") {
 
   cat("\n########## END REAL DATA ##########\n")
 }
-
-
-
-
-
-                 
+}
