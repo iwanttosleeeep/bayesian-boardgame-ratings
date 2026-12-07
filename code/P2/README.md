@@ -13,7 +13,7 @@ The matched run uses the existing Normal–inverse-Gamma M0 specification. It fi
 
 - [Matched results and convergence](../../outputs/P2/Matched_6416/)
 - [Matched JAGS and Gibbs validation](../../outputs/P2/Matched_6416/appendix/jags_vs_gibbs.csv)
-- [Five-model WAIC](../../outputs/P5/WAIC_Comparison_6416/WAIC_five_model_summary.csv)
-- [Five-model holdout ELPD and coverage](../../outputs/P5/Holdout_Comparison_3209/holdout_five_model_summary.csv)
+- [Six-model WAIC](../../outputs/P5/WAIC_Comparison_6416/WAIC_six_model_summary.csv)
+- [Six-model holdout ELPD and coverage](../../outputs/P5/Holdout_Comparison_3209/holdout_six_model_summary.csv)
 
 The default runner still reproduces the historical 6,489-game M0 fit.

@@ -71,10 +71,11 @@ Windows uses the original PowerShell entries below and the same R command for th
 Rscript code/P4/M1b_sd_compare.R
 ~~~
 
-With PR A also present in the worktree, regenerate the five-model tables and paired holdout results using the new JAGS shares. The preserved M1a files supply their scores. Run the matched M0 command only if its outputs are absent.
+With the matched M0 and ablation analysis present in the worktree, regenerate the six-model tables and paired holdout results using the new JAGS shares. The preserved M1a files supply their scores. Run the matched M0 command only if its outputs are absent.
 
 ~~~sh
 Rscript code/P2/M0_run.R --matched
+Rscript code/P5/17_M1a_ConstantTau.R
 Rscript code/P5/13_Compare_Four_Models_WAIC_6416.R
 Rscript code/P5/14_Compare_Four_Models_Holdout_3209.R
 ~~~
