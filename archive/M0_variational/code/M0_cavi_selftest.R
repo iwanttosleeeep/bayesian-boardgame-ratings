@@ -18,12 +18,12 @@ for (.start in unique(.repo_hints[nzchar(.repo_hints)])) {
 }
 if (is.null(.repo_helper)) stop("Cannot locate code/repo_paths.R; use a full checkout or set BOARDGAME_REPO_ROOT.")
 source(.repo_helper, local=TRUE)
-repo_check_paths(vapply(c("dev_subsample.csv","code/P2/M0_functions.R","code/P2/M0_prepare.R","code/P2/M0_cavi.R"), repo_path, ""))
+repo_check_paths(vapply(c("dev_subsample.csv","code/P2/M0_functions.R","code/P2/M0_prepare.R","archive/M0_variational/code/M0_cavi.R"), repo_path, ""))
 
 suppressPackageStartupMessages(library(coda))
 
 source(repo_path("code", "P2", "M0_functions.R"))
-source(repo_path("code", "P2", "M0_cavi.R"))
+source(repo_path("archive/M0_variational/code/M0_cavi.R"))
 
 set.seed(42)
 n <- 600; p <- 3

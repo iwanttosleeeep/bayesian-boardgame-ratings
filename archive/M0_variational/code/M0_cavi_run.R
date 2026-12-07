@@ -24,7 +24,7 @@ for (.start in unique(.repo_hints[nzchar(.repo_hints)])) {
 }
 if (is.null(.repo_helper)) stop("Cannot locate code/repo_paths.R; use a full checkout or set BOARDGAME_REPO_ROOT.")
 source(.repo_helper, local=TRUE)
-repo_check_paths(vapply(c("dev_subsample.csv","code/P2/M0_functions.R","code/P2/M0_prepare.R","code/P2/M0_cavi.R"), repo_path, ""))
+repo_check_paths(vapply(c("dev_subsample.csv","code/P2/M0_functions.R","code/P2/M0_prepare.R","archive/M0_variational/code/M0_cavi.R"), repo_path, ""))
 
 suppressPackageStartupMessages(library(coda))
 
@@ -32,7 +32,7 @@ suppressPackageStartupMessages(library(coda))
 cat("Repository:", .repo_root, "\n")
 
 source(repo_path("code", "P2", "M0_functions.R"))
-source(repo_path("code", "P2", "M0_cavi.R"))
+source(repo_path("archive/M0_variational/code/M0_cavi.R"))
 source(repo_path("code", "P2", "M0_prepare.R"))
 
 DATA_PATH <- repo_existing(repo_path("dev_subsample.csv"), "P1 development CSV")
@@ -44,9 +44,9 @@ THIN      <- 5
 N_CHAINS  <- 4
 
 # GitHub layout: M0 deliverables live under outputs/P2/, figures/, tables/.
-OUT_DIR <- repo_output_path("outputs", "P2")
-FIG_DIR <- repo_output_path("figures")
-TAB_DIR <- repo_output_path("tables")
+OUT_DIR <- repo_output_path("archive/M0_variational/outputs")
+FIG_DIR <- repo_output_path("archive/M0_variational/figures")
+TAB_DIR <- repo_output_path("archive/M0_variational/tables")
 for (d in c(OUT_DIR, FIG_DIR, TAB_DIR)) {
   dir.create(d, recursive = TRUE, showWarnings = FALSE)
 }

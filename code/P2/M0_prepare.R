@@ -21,9 +21,16 @@ zero_to_na <- function(x) {
 m0_prepare <- function(path,
                        y_col = "average",
                        cap_play = 600,
-                       cap_maxplayers = 36) {
+                       cap_maxplayers = 36,
+                       ids = NULL, recipe = NULL) {
 
   dat <- read.csv(path, stringsAsFactors = FALSE)
+  if (!is.null(ids)) {
+    stopifnot(!anyDuplicated(ids), !anyDuplicated(dat$id))
+    rows <- match(ids, dat$id)
+    stopifnot(!anyNA(rows))
+    dat <- dat[rows, , drop = FALSE]
+  }
   cat(sprintf("Loaded %s: %d rows, %d cols\n", path, nrow(dat), ncol(dat)))
   stopifnot(y_col %in% names(dat))
 
@@ -73,9 +80,10 @@ m0_prepare <- function(path,
   # match M1a/M1b. Zeros/out-of-range years were turned into NA above.
   # Impute each transformed covariate with its observed column mean.
   n_miss <- colSums(is.na(X_raw))
+  impute <- if (is.null(recipe)) apply(X_raw, 2, mean, na.rm = TRUE) else recipe$impute
   for (j in seq_len(ncol(X_raw))) {
     if (n_miss[j] > 0) {
-      mu <- mean(X_raw[, j], na.rm = TRUE)
+      mu <- impute[j]
       X_raw[is.na(X_raw[, j]), j] <- mu
     }
   }
@@ -101,7 +109,13 @@ m0_prepare <- function(path,
   # since y has mean ~6.4, sigma2 would inflate to about 6.4^2 = 41,
   # which is a wrong (but silently plausible-looking) result.
   # IMPORTANT: the intercept must NOT be standardized -- it stays 1.
-  X_scaled <- scale(X_raw)
+  if (is.null(recipe)) {
+    X_scaled <- scale(X_raw)
+    recipe <- list(impute = impute, center = attr(X_scaled, "scaled:center"), sd = attr(X_scaled, "scaled:scale"))
+  } else {
+    stopifnot(identical(names(recipe$center), colnames(X_raw)), all(is.finite(recipe$sd)), all(recipe$sd > 0))
+    X_scaled <- scale(X_raw, center = recipe$center, scale = recipe$sd)
+  }
   colnames(X_scaled) <- colnames(X_raw)
   attr(X_scaled, "scaled:center") <- NULL
   attr(X_scaled, "scaled:scale")  <- NULL
