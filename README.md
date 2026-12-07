@@ -12,14 +12,14 @@ A game with 30 ratings and a game with 30,000 ratings can have the same observed
 
 ## Main analysis and appendix
 
-The root P1 datasets include the corrected designer credits. The team's original JAGS pipelines define the main M1b and M2 analysis. See the [JAGS rerun instructions](docs/RERUN_JAGS.md) for the smoke tests and outstanding formal runs. The existing P3/P4 tables come from the corrected MH cross-check while corrected JAGS outputs are pending.
+The root P1 datasets include the corrected designer credits. The team's original JAGS pipelines define the main M1b and M2 analysis. See the [JAGS rerun instructions](docs/RERUN_JAGS.md) for the smoke tests and outstanding formal runs. The existing P3/P4 tables come from the [independent MH cross-check (appendix)](outputs/designer_correction/README.md) while corrected JAGS outputs are pending.
 
 | Area | Files |
 | --- | --- |
 | P1 source, cleaning, dictionary and fixed split | [Data guide](docs/P1_DATA_GUIDE.md) · [Raw sources](data/raw/README.md) |
 | M0 regression and three-method comparison | [P2 results](outputs/P2/README.md) |
 | M2 truncated count models | [P3 handoff](docs/P3_HANDOFF.md) · [Tables](tables/P3/) |
-| M1b designer effects and shrinkage | [P4 results](outputs/P4/README.md) · [independent MH cross-check (appendix)](outputs/designer_correction/README.md) |
+| M1b designer effects and shrinkage | [P4 results](outputs/P4/README.md) · [Seven-fit archive](outputs/designer_correction/README.md) |
 | M1a and predictive comparisons | [P5 results](outputs/P5/README.md) · [Matched WAIC](outputs/P5/WAIC_Comparison_6416/WAIC_four_model_summary.csv) · [Holdout scores](outputs/P5/Holdout_Comparison_3209/holdout_four_model_summary.csv) |
 | Rankings and benchmark | [P6 results](outputs/P6/) · [Ranking figures](figures/P6/) |
 
