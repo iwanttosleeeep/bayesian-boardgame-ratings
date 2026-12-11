@@ -1,0 +1,40 @@
+P3 corrected-designer original-pipeline rerun
+PASS: design has 19,440 unique games from corrected data_clean.csv
+Source commit: 9cb34066cc70d5a08115e83eea45151ec352608f
+PASS: Poisson has four chains and 4,000 retained draws
+PASS: Poisson PPC is a finite 50 x 19,440 matrix
+PASS: NB has four chains and 4,000 retained draws
+PASS: NB PPC is a finite 50 x 19,440 matrix
+PASS: NB_wide has four chains and 4,000 retained draws
+PASS: wide-prior posterior summary regenerated
+PASS: paired WAIC difference agrees with the WAIC summary
+PASS: WAIC stability compares 100 draws per chain with all 1,000 draws per chain
+Poisson diagnostics: max R-hat 1.002209; min ESS 2428.5
+NB diagnostics: max R-hat 1.014686; min ESS 287.5
+NB_wide diagnostics: max R-hat 1.016774; min ESS 402.7
+NB multiple-designer rate ratio: median 1.275244; 95% CI [1.185322, 1.370470]
+WAIC: NB 266542.561; Poisson 50802777.334
+PASS: report and presentation were regenerated from the new tables
+Pointwise log-likelihood caches are local intermediates and are not committed
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26100)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Chinese (Simplified)_China.utf8 
+[2] LC_CTYPE=Chinese (Simplified)_China.utf8   
+[3] LC_MONETARY=Chinese (Simplified)_China.utf8
+[4] LC_NUMERIC=C                               
+[5] LC_TIME=Chinese (Simplified)_China.utf8    
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.6.2
