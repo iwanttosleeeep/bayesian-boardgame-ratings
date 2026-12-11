@@ -12,7 +12,7 @@ A game with 30 ratings and a game with 30,000 ratings can have the same observed
 
 ## Main analysis and appendix
 
-The root P1 datasets include the corrected designer credits. The team's original JAGS pipelines define the main M1b and M2 analysis. See the [JAGS rerun instructions](docs/RERUN_JAGS.md) for the smoke tests and outstanding formal runs. The existing P3/P4 tables come from the [independent MH cross-check (appendix)](outputs/designer_correction/README.md) while corrected JAGS outputs are pending.
+The root P1 datasets include the corrected designer credits. The team's original pipelines define the main M1b and M2 analysis: JAGS for M1b and the P3 MALA sampler for M2. See the [rerun instructions](docs/RERUN_JAGS.md) for the commands and how to deliver the results. The existing P3/P4 tables come from the [independent MH cross-check (appendix)](outputs/designer_correction/README.md) while corrected JAGS outputs are pending.
 
 | Area | Files |
 | --- | --- |

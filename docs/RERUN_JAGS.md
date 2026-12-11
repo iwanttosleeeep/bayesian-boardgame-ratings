@@ -82,17 +82,24 @@ Rscript code/P5/14_Compare_Four_Models_Holdout_3209.R
 
 ## M2 count models and tables
 
-The existing JAGS entry point uses four chains with 1,000 adaptation, 1,000 burn-in and 4,000 sampling iterations per chain, thinned by four. It accepts the team's wide-prior specification as a separate argument.
+The original M2 posteriors came from `02b_fit_M2_source.R` (preconditioned MALA), not JAGS; see [P3_REPRODUCE.md](P3_REPRODUCE.md). Use it for the rerun. Do not use the JAGS version `02_fit_M2.R`: its smoke test projects roughly 30–40 hours per model.
 
 ~~~sh
 Rscript code/P3/01_prepare_data.R .
-Rscript code/P3/02_fit_M2.R . poisson 1000 1000 4000 4 base 4
-Rscript code/P3/02_fit_M2.R . negbin 1000 1000 4000 4 base 4
-Rscript code/P3/02_fit_M2.R . negbin 1000 1000 4000 4 wide 4
+Rscript code/P3/02b_fit_M2_source.R . poisson 2000 6000 6 4
+Rscript code/P3/02b_fit_M2_source.R . negbin 2000 6000 6 4
 Rscript code/P3/03_analyze_M2.R .
+Rscript code/P3/04_prior_sensitivity.R .
 ~~~
 
-Analysis exports the original M2 WAIC, DIC, effects and predictive checks and regenerates the figures. The wide JAGS run exports its posterior and convergence table. The historical sensitivity-table generator fits its own posterior. The JAGS-only commands leave that historical workflow out.
+Run them in this order: `04_prior_sensitivity.R` reads the new negative-binomial posterior and fits the wide-prior model. `03_analyze_M2.R` exports the M2 WAIC, DIC, effects and predictive checks and regenerates the figures.
+
+## Delivering the results
+
+1. Work on a new branch (`rerun/p3-m2` or `rerun/p4-m1b`) from the latest `main`.
+2. Commit the new `outputs/`, `tables/` and `figures/` files the scripts produce. The P4 `.gitignore` already excludes chain files; do not commit any file over 100 MB.
+3. Open a pull request with each fit's maximum R-hat and minimum ESS. If an M1b fit only passes convergence after 4,000 draws per chain, say so in the PR before running the holdout step.
+4. The six-model tables, grouped shrinkage and the MH-versus-JAGS appendix comparison are regenerated after both reruns are merged.
 
 ## Timing and release status
 
