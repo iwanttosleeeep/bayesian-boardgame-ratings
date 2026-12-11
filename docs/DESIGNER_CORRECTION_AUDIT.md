@@ -13,6 +13,20 @@ The reference release is [`9a182fe`](https://github.com/iwanttosleeeep/bayesian-
 
 The matched WAIC ordering reverses. Its ExternalSD-minus-Baseline difference is 6.87 with gamewise SE 24.62. Pointwise penalties exceed 0.4 for 844 Baseline games (13.2%) and 926 ExternalSD games (14.4%). Holdout ELPD remains the primary exploratory assessment. Its interval includes zero. The corrected negative-binomial model still overpredicts the median rating count, about 195 against an observed 140. Independent Monte Carlo draws contribute to differences between releases.
 
+## Original-pipeline P3 rerun
+
+The M2 entries above describe the independent MH cross-check. On 11 December, the current P3 outputs were rerun with the original `02b_fit_M2_source.R` preconditioned MALA pipeline on the same corrected root data. The main and wide-prior fits each have four chains and 4,000 retained draws.
+
+| Quantity | Current original-MALA P3 |
+| --- | ---: |
+| M2 negative-binomial / Poisson WAIC | 266,542.561 / 50,802,777.334 |
+| M2 negative-binomial multiple-designer mean ratio | 1.275244 [1.185322, 1.370470] |
+| Poisson maximum R-hat / minimum ESS | 1.002209 / 2,428.5 |
+| Negative-binomial maximum R-hat / minimum ESS | 1.014686 / 287.5 |
+| Wide-prior negative-binomial maximum R-hat / minimum ESS | 1.016774 / 402.7 |
+
+The independent MH fits remain available below as an appendix cross-check. The [P3 rerun record](P3_RERUN_2026-12-11.md) documents the exact commands, input hash, WAIC stability and validation. The substantive model ordering and designer-effect conclusions agree across the two implementations.
+
 ## Verification
 
 - Reconciled the original raw checksums, nine shared numeric fields, three designer fields and 40 tag indicators in all three released cohorts. Verified the historical SD joins and regenerated all fit design artifacts from the root data.
