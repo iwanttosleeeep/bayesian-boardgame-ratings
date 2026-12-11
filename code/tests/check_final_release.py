@@ -2,7 +2,6 @@
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 from urllib.parse import unquote
 import numpy as np
 import pandas as pd
@@ -57,32 +56,50 @@ for name,label in (("M1b_baseline","M1b_Baseline"),("M1b_external","M1b_External
 pairs=table("outputs/P5/Holdout_Comparison_3209/holdout_pairwise_differences.csv")
 compare(pairs.delta_ELPD_A_minus_B,pd.read_csv(archive/"holdout_pairs.csv").delta_ELPD_A_minus_B)
 compare(pairs.SE_cluster_approx,pd.read_csv(archive/"holdout_pairs.csv").cluster_SE)
+
+# The current P3 delivery uses the original MALA rerun, not the independent MH appendix.
 count=table("tables/P3/M2_WAIC.csv").set_index("model")
-for family in ("NB","Poisson"):
-    expected=pd.read_csv(archive/("M2_"+family)/"summary.csv").iloc[0]
-    compare(count.loc[family,"waic"],expected.waic)
-    assert count.loc[family,"posterior_draws"]==6000
-# Compare every physical-scale RDS draw with its chain file, preserving chain order.
-with tempfile.TemporaryDirectory() as tmp:
-    binary = Path(tmp)/"draws"
-    export = '''a<-commandArgs(TRUE); p<-readRDS(a[1])
-        stopifnot(identical(p$chain,rep(1:4,each=1500L)),p$run$kept_per_chain==1500)
-        con<-file(a[2],"wb");writeBin(as.numeric(t(p$draws)),con,endian="little");close(con)'''
-    for model in ("M2_Poisson","M2_NB","M2_NB_wide"):
-        subprocess.run(["Rscript","-e",export,str(root/"outputs/P3"/(model+"_posterior.rds")),
-                        str(binary)],check=True)
-        blocks=[]
-        for j in range(1,5):
-            with np.load(archive/model/f"chain_{j}.npz") as chain:
-                blocks.append(chain["draws"])
-        draws=np.vstack(blocks)
-        if model.startswith("M2_NB"):
-            draws[:,-1]=np.exp(draws[:,-1])
-        np.testing.assert_array_equal(np.fromfile(binary,dtype="<f8").reshape(draws.shape),draws)
+assert set(count.index)=={"NB","Poisson"}
+assert (count.posterior_draws==4000).all()
+stability=table("tables/P3/M2_WAIC_stability.csv").set_index("model")
+compare(stability.loc[count.index,"waic_4000_draws"],count.waic)
+difference=table("tables/P3/M2_WAIC_difference.csv").iloc[0]
+compare(difference.delta_waic,count.loc["NB","waic"]-count.loc["Poisson","waic"])
+model_data=pd.read_csv(root/"outputs/P3/M2_model_data.csv",usecols=["id","users_rated"])
+assert len(model_data)==19440 and model_data.id.is_unique
+r_check=r'''a<-commandArgs(TRUE); root<-a[1]
+for (model in c("Poisson","NB","NB_wide")) {
+    p<-readRDS(file.path(root,"outputs/P3",paste0("M2_",model,"_posterior.rds")))
+    stopifnot(nrow(p$draws)==4000L,identical(p$chain,rep(1:4,each=1000L)),
+              all(is.finite(p$draws)))
+    if (model!="NB_wide") {
+        stopifnot(p$run$implementation=="Preconditioned MALA",
+                  p$run$source_script=="code/P3/02b_fit_M2_source.R")
+    }
+    s<-read.csv(file.path(root,"tables/P3",paste0("M2_",model,"_posterior_summary.csv")),
+                check.names=FALSE)
+    stopifnot(identical(s$parameter,colnames(p$draws)))
+    expected<-list(posterior_mean=colMeans(p$draws),
+                   posterior_sd=apply(p$draws,2,sd),
+                   q025=apply(p$draws,2,quantile,.025),
+                   median=apply(p$draws,2,median),
+                   q975=apply(p$draws,2,quantile,.975))
+    for (name in names(expected)) {
+        stopifnot(isTRUE(all.equal(s[[name]],unname(expected[[name]]),
+                                  tolerance=1e-10,check.attributes=FALSE)))
+    }
+    conv<-read.csv(file.path(root,"tables/P3",paste0("M2_",model,"_convergence.csv")))
+    idx<-match(s$parameter,conv$parameter)
+    stopifnot(!anyNA(idx),isTRUE(all.equal(s$rhat,conv$rhat[idx],tolerance=1e-10)),
+              isTRUE(all.equal(s$ess,conv$ess[idx],tolerance=1e-10)))
+}
+cat("PASS: current P3 MALA posterior structures and summaries\n")'''
+subprocess.run(["Rscript","-e",r_check,str(root)],check=True)
+
 for p in [root/x for x in git("ls-files","--cached","--others","--exclude-standard","*.md").splitlines()]:
     if not p.exists() or (p.parent==root/"slides" and p.name!="README.md"):continue
     for dest in re.findall(r'\]\(([^)\n]*?)\)',p.read_text()):
         if "://" in dest or dest.startswith(("#","mailto:")):continue
         target=unquote(dest.split("#")[0].strip("<>"))
         assert (p.parent/target).exists(),(p.relative_to(root),target)
-print("PASS: corrected datasets, protected result blobs, P3/P4/P5 agreement and local Markdown file targets")
+print("PASS: corrected datasets, protected result blobs, current P3 MALA and P4/P5 agreement, and local Markdown targets")

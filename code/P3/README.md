@@ -20,9 +20,10 @@ log(mu) = alpha + X beta + delta * z_game_age
 - `03_analyze_M2.R`: regenerate posterior summaries, WAIC/DIC, paired WAIC SE, PPC results and figures.
 - `04_prior_sensitivity.R`: run the joint alternative-prior sensitivity analysis.
 - `05_write_report.R`: generate the report and presentation from result tables.
+- `validate_rerun.R`: independently verify posterior/PPC structures and regenerate the wide-prior summary and 400/4,000-draw WAIC stability table.
 - `run_all.R`: coordinate preparation, optional refitting, analysis and document generation.
 
-Saved posterior draws, numerical CSV tables in `tables/P3/`, and figures in `figures/P3/` are committed. Reviewers can inspect the findings without refitting.
+Saved posterior draws, numerical CSV tables in `tables/P3/`, and figures in `figures/P3/` are committed. Reviewers can inspect the findings without refitting. The current P3 posteriors are the 11 December corrected-data rerun using the original preconditioned MALA pipeline: four chains and 4,000 retained draws per fit. See the [rerun record](../../docs/P3_RERUN_2026-12-11.md); the independent 6,000-draw MH fits remain in the [appendix](../../outputs/designer_correction/README.md).
 
 The report and presentation are separate prose deliverables and are intentionally not committed. Running `05_write_report.R` generates them locally as `report/sections/P3_M2_popularity.md` and `slides/P3/P3_presentation.md`; these paths refer to generated local outputs, not missing committed files.
 
@@ -36,7 +37,7 @@ Run from the repository root with R and the `coda` package installed:
 Rscript code/P3/run_all.R . saved
 ```
 
-The default `saved` mode does not refit either model. It prepares the modelling data, uses the saved posteriors, regenerates analysis outputs, and writes the report and presentation. If the large log-likelihood caches are absent, their first regeneration requires substantial time and memory.
+The default `saved` mode does not refit either model. It prepares the modelling data, uses the saved posteriors, regenerates analysis outputs, and writes the report and presentation. If the large log-likelihood caches are absent, their first regeneration requires substantial time and memory. Run `Rscript code/P3/validate_rerun.R .` separately to regenerate the supplementary summaries and validation record.
 
 JAGS and `rjags` are required only for the optional JAGS refitting mode. See [reproduction guide](../../docs/P3_REPRODUCE.md) for all modes, overwrite behaviour and environment details.
 
