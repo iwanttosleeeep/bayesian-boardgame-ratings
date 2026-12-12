@@ -1,0 +1,30 @@
+[
+  {
+    "file": "dev_subsample.csv",
+    "rows": 6489,
+    "changed_fields_counts": {
+      "designer_first": 75,
+      "designer_id": 75,
+      "multi_designer": 24
+    },
+    "historical_commit": "dab0f291adfc0a8755f45b6b4f7194a89bbc2a7b",
+    "historical_git_blob_sha256": "aaecf99b272caf405dc034641d849b6b2a3ab5084ead22bc4a62baa706076cfd",
+    "corrected_sha256": "dfdbd53c55c108d200b1fb9b229b1bf3208161a74733c0a88ecd8ce27e967cf2",
+    "IDs_and_order_identical": true,
+    "all_non_designer_fields_identical": true
+  },
+  {
+    "file": "comparison_sample.csv",
+    "rows": 3244,
+    "changed_fields_counts": {
+      "designer_first": 32,
+      "designer_id": 32,
+      "multi_designer": 9
+    },
+    "historical_commit": "dab0f291adfc0a8755f45b6b4f7194a89bbc2a7b",
+    "historical_git_blob_sha256": "c0b8798059b91e59758853cd36b26c956998546d6d25c567e52c8ba8ef757e6b",
+    "corrected_sha256": "825be7aaf5c25bccca82ac449a6b661df772882fe7a5579de81e0a33dbe263ea",
+    "IDs_and_order_identical": true,
+    "all_non_designer_fields_identical": true
+  }
+]

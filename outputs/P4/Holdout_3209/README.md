@@ -1,47 +1,45 @@
-> Designer-credit parsing was corrected on 2 Dec. [Correction audit](../../../docs/DESIGNER_CORRECTION_AUDIT.md).
-
 # P4: exploratory holdout validation on 3,209 games
 
-Only the PR #5 same-6,416-game matched_baseline and external_sd posteriors are reused. No refitting or tuning. Original 6,489-game models, upper-6 sensitivity, training PPC and WAIC files are unchanged.
+This validation uses the newly refitted corrected-designer 6,416-game matched_baseline and external_sd JAGS posteriors. Historical PR #5 chains and corrected MH appendix chains are not substituted. No holdout fitting or tuning is performed.
 
 Sample: comparison_sample.csv order, filtered using P5's published full historical SD matching audit and its exact validation rule. P5's individual holdout cache was not uploaded; this reconstruction matches its published group counts/observed moments and rating-count-discrepancy share. See [sample checks](sample_validation.txt), [IDs](holdout_ids.csv), [metadata](holdout_metadata.csv), [matching audit](holdout_matching_audit.csv) and [source SHA256](source_manifest.csv).
 
 ## Full-posterior evaluation
 
-All 4×4,000 retained parameter draws/model are used, one chain at a time in batches of 128. No parameter thinning or subset selection. Pointwise density analytically integrates theta/new designer effects; joint replicates share each unseen named designer effect and keep anonymous effects independent.
+All four parameter chains are used: 16000 baseline and 16000 ExternalSD draws, processed in batches of 128. No parameter thinning or subset selection. Pointwise density analytically integrates theta/new designer effects; joint replicates share each unseen named designer effect and keep anonymous effects independent.
 
 | Model | Games | Holdout ELPD | 95% coverage | Mean interval width |
 |---|---:|---:|---:|---:|
-| matched_baseline | 3209 | -3009.639 | 94.36% | 2.408 |
-| external_sd | 3209 | -3024.698 | 94.36% | 2.411 |
+| matched_baseline | 3209 | -3009.477 | 94.33% | 2.407 |
+| external_sd | 3209 | -3024.213 | 94.36% | 2.409 |
 
-Paired pointwise ELPD difference (ExternalSD minus original): **-15.059**. This is holdout ELPD, not WAIC. [Per-game paired values](paired_log_predictive_density.csv) are supplied to P5; no cross-model ranking is published here.
+Paired pointwise ELPD difference (ExternalSD minus original): **-14.736**. This is holdout ELPD, not WAIC. [Per-game paired values](paired_log_predictive_density.csv) are supplied to P5; no cross-model ranking is published here.
 No inferential SE is reported: games share seen/new designers. Individual-game independence would be an insufficient uncertainty assumption. Per-chain log predictive densities are retained to inspect Monte Carlo variation; they are not independent-game uncertainty intervals.
 
 ## Designer and rating-count summaries
 
 | Model | Group | Games | ELPD | Coverage | Mean width |
 |---|---|---:|---:|---:|---:|
-| matched_baseline | designer/seen_named | 1793 | -1448.366 | 95.04% | 2.174 |
-| matched_baseline | designer/unseen_named | 1105 | -1184.969 | 93.76% | 2.683 |
-| matched_baseline | designer/missing | 88 | -128.923 | 89.77% | 2.837 |
-| matched_baseline | designer/uncredited | 223 | -247.381 | 93.72% | 2.758 |
-| matched_baseline | n/30-40 | 398 | -447.564 | 93.97% | 2.968 |
-| matched_baseline | n/41-99 | 951 | -1085.745 | 93.17% | 2.628 |
-| matched_baseline | n/100-200 | 600 | -570.609 | 93.33% | 2.322 |
-| matched_baseline | n/201-999 | 838 | -674.616 | 95.35% | 2.161 |
-| matched_baseline | n/1000-5000 | 312 | -170.956 | 97.76% | 2.019 |
-| matched_baseline | n/5000+ | 110 | -60.150 | 94.55% | 1.934 |
-| external_sd | designer/seen_named | 1793 | -1451.131 | 94.81% | 2.172 |
-| external_sd | designer/unseen_named | 1105 | -1197.113 | 93.94% | 2.703 |
-| external_sd | designer/missing | 88 | -128.220 | 90.91% | 2.777 |
-| external_sd | designer/uncredited | 223 | -248.234 | 94.17% | 2.736 |
-| external_sd | n/30-40 | 398 | -444.463 | 92.46% | 2.660 |
-| external_sd | n/41-99 | 951 | -1075.906 | 92.74% | 2.505 |
-| external_sd | n/100-200 | 600 | -567.349 | 93.50% | 2.371 |
-| external_sd | n/201-999 | 838 | -684.136 | 95.94% | 2.315 |
-| external_sd | n/1000-5000 | 312 | -187.065 | 97.76% | 2.227 |
-| external_sd | n/5000+ | 110 | -65.779 | 98.18% | 2.160 |
+| matched_baseline | designer/seen_named | 1793 | -1448.232 | 94.98% | 2.174 |
+| matched_baseline | designer/unseen_named | 1105 | -1184.958 | 93.76% | 2.682 |
+| matched_baseline | designer/missing | 88 | -128.935 | 89.77% | 2.836 |
+| matched_baseline | designer/uncredited | 223 | -247.351 | 93.72% | 2.757 |
+| matched_baseline | n/30-40 | 398 | -447.499 | 93.72% | 2.967 |
+| matched_baseline | n/41-99 | 951 | -1085.208 | 93.17% | 2.626 |
+| matched_baseline | n/100-200 | 600 | -570.535 | 93.50% | 2.322 |
+| matched_baseline | n/201-999 | 838 | -674.939 | 95.23% | 2.161 |
+| matched_baseline | n/1000-5000 | 312 | -171.070 | 97.76% | 2.019 |
+| matched_baseline | n/5000+ | 110 | -60.225 | 94.55% | 1.936 |
+| external_sd | designer/seen_named | 1793 | -1450.660 | 94.81% | 2.170 |
+| external_sd | designer/unseen_named | 1105 | -1197.114 | 94.03% | 2.703 |
+| external_sd | designer/missing | 88 | -128.229 | 90.91% | 2.775 |
+| external_sd | designer/uncredited | 223 | -248.211 | 93.72% | 2.736 |
+| external_sd | n/30-40 | 398 | -444.444 | 92.21% | 2.658 |
+| external_sd | n/41-99 | 951 | -1075.679 | 92.74% | 2.504 |
+| external_sd | n/100-200 | 600 | -567.295 | 93.50% | 2.369 |
+| external_sd | n/201-999 | 838 | -684.048 | 96.06% | 2.314 |
+| external_sd | n/1000-5000 | 312 | -187.038 | 97.76% | 2.226 |
+| external_sd | n/5000+ | 110 | -65.709 | 98.18% | 2.156 |
 
 Seen/unseen classification uses the actual 6,416-game designer map, not the 6,489-game fit. Missing and (Uncredited) are separate groups. [Unseen-name mapping](unseen_designer_mapping.csv) records repeated unseen designers.
 P5's selected count bands are 30–40, 100–200, 1000–5000 and >5000; the two added complementary bands make the count summary exhaustive.

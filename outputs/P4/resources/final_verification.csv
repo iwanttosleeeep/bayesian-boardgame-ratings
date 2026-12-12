@@ -1,0 +1,3 @@
+"run","games","chains","retained_per_chain","max_rhat","min_bulk_ess","min_tail_ess","max_mcse_mean_over_sd","all_diagnostics_pass","resource_stop","data_recipe_map_chain_state_latent_loglik_checks"
+"baseline_development",6489,4,4000,1.00250805018321,1486.53795174044,3161.95028974576,0.0259865350353079,TRUE,FALSE,TRUE
+"sensitivity_s_upper6",6489,4,4000,1.00330245893509,1292.97849300556,2582.69262435936,0.0278503347722048,TRUE,FALSE,TRUE

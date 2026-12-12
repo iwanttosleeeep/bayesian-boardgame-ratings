@@ -1,0 +1,8 @@
+The two captured ExternalSD model.bug files (formal external_sd and
+smoke_external) retain the indent-only line left when the original sd_model()
+removes the shared s prior. This is exactly the compiled model text; changing
+it after fitting would break the recorded model-byte provenance.
+
+Only these two captured model copies are excluded from the cosmetic Git
+trailing-whitespace check. All other staged files pass git diff --cached
+--check. Statistical, source-hash and posterior checks have no exemptions.

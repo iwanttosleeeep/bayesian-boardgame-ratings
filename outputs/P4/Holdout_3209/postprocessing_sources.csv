@@ -1,0 +1,2 @@
+path,sha256,note
+code/P4/M1b_holdout_integrity.py,561a694b75258fe4711027cf988ef496b178eae193f6719590f5b4f93e479a38,delivery integrity helper added after predictive execution; fit-time source manifest unchanged

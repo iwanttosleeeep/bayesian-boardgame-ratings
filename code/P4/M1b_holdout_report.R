@@ -15,14 +15,15 @@ summary<-do.call(rbind,lapply(dirs,function(d)read.csv(file.path(d,"holdout_summ
 ppc<-do.call(rbind,lapply(dirs,function(d)read.csv(file.path(d,"holdout_grouped_PPC.csv"))))
 write.csv(summary,file.path(root,"holdout_summary.csv"),row.names=FALSE)
 write.csv(ppc,file.path(root,"holdout_grouped_PPC.csv"),row.names=FALSE)
-write.csv(data.frame(metric=c("ELPD_external_minus_baseline","games","draws_each_model"),
- value=c(sum(paired$external_minus_baseline),3209,16000)),file.path(root,"paired_summary.csv"),row.names=FALSE)
+draw_counts<-vapply(dirs,function(d)nrow(read.csv(file.path(d,"draw_index.csv"))),0L)
+write.csv(data.frame(metric=c("ELPD_external_minus_baseline","games","draws_baseline","draws_external"),
+ value=c(sum(paired$external_minus_baseline),nrow(a),draw_counts)),file.path(root,"paired_summary.csv"),row.names=FALSE)
 fmt<-function(x,digits=3)formatC(x,format="f",digits=digits)
 lines<-c("# P4: exploratory holdout validation on 3,209 games","",
- "Only the PR #5 same-6,416-game matched_baseline and external_sd posteriors are reused. No refitting or tuning. Original 6,489-game models, upper-6 sensitivity, training PPC and WAIC files are unchanged.","",
+ "This validation uses the newly refitted corrected-designer 6,416-game matched_baseline and external_sd JAGS posteriors. Historical PR #5 chains and corrected MH appendix chains are not substituted. No holdout fitting or tuning is performed.","",
  "Sample: comparison_sample.csv order, filtered using P5's published full historical SD matching audit and its exact validation rule. P5's individual holdout cache was not uploaded; this reconstruction matches its published group counts/observed moments and rating-count-discrepancy share. See [sample checks](sample_validation.txt), [IDs](holdout_ids.csv), [metadata](holdout_metadata.csv), [matching audit](holdout_matching_audit.csv) and [source SHA256](source_manifest.csv).", "",
  "## Full-posterior evaluation","",
- "All 4×4,000 retained parameter draws/model are used, one chain at a time in batches of 128. No parameter thinning or subset selection. Pointwise density analytically integrates theta/new designer effects; joint replicates share each unseen named designer effect and keep anonymous effects independent.","",
+ paste0("All four parameter chains are used: ",draw_counts[1]," baseline and ",draw_counts[2]," ExternalSD draws, processed in batches of 128. No parameter thinning or subset selection. Pointwise density analytically integrates theta/new designer effects; joint replicates share each unseen named designer effect and keep anonymous effects independent."),"",
  "| Model | Games | Holdout ELPD | 95% coverage | Mean interval width |",
  "|---|---:|---:|---:|---:|")
 for(label in labels) {

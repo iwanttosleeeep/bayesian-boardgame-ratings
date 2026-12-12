@@ -1,5 +1,5 @@
 PASS: 6416 identical IDs/order/n/raw means in both models
-PASS: n30-40 medians agree with corrected grouped shrinkage table
+PASS: n30-40 medians agree with current corrected JAGS table: 0.2151894757 / 0.0699244597
 PASS: IQR calculated across games; no posterior uncertainty interpretation
 PASS: top14 selected by descending training game count, name tie-break; minimum count 21
 PASS: effect intervals copied directly from full-four-chain saved 95% summaries

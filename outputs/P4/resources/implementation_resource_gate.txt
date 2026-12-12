@@ -1,0 +1,10 @@
+IMPLEMENTATION AND RESOURCE GATE: PASS for this corrected-data execution
+Corrected quoted-name raw-source, historical SD, Gaussian and covariance checks were run before fitting.
+400-game smoke passes implementation/replay checks; short-chain convergence not claimed.
+Both corrected matched full fits meet all parameter/derived Rhat, ESS and MCSE criteria.
+The former gate with historical simulation/timing claims is not reused.
+Measured matched full-run sampled peak aggregate working set MiB: 3339.046875
+Current free physical MiB: 16056.0390625
+Full6489 has only 1.14% more rows. Run sequentially with the same four-worker glm sampler.
+Original priors/constant tau retained. Wrappers stop after a checkpoint if free physical RAM drops below 2GB.
+This evidence is from current matched full runs, not new simulation coverage or a new 2000-game pilot.

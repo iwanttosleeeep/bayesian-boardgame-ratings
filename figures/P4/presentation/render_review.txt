@@ -1,0 +1,10 @@
+PASS: both newly exported 3200 x 1800 PNGs opened and visually inspected.
+Titles, axes, legend and captions are readable and contained within the canvas.
+No overlapping designer labels or clipped intervals were observed.
+Blue baseline/orange ExternalSD are consistent across the two figures.
+Figure1 annotation is updated from actual corrected results: 0.2152 to 0.0699.
+IQR caption explicitly refers to variation across games, not credible intervals.
+Figure2 uses the same objectively selected top14 training-count designers in
+both models, actual 95% posterior intervals and a zero-effect reference.
+The paired PDF files are exported from the same plotting functions and 16:9
+viewports. No PPT, slide deck or presentation script was edited.

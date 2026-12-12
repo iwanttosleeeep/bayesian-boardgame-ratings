@@ -1,0 +1,10 @@
+path,bytes,sha256,note
+code/P4/M1b_sd_checks.R,1421,8b8010985d3a388d50d52e73f2040547172c5ccbcf4ca14662b83e79999190a4,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_sd_compare.R,8222,ef18a42c408c420455964d55ec3ea2c97605e37b3c3bb1f0bab909bce0fe7162,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_sd_inference.R,12589,8327ee8bdfa5d0db0c8d289c50b5ef86ea890269cea9fdf08f58fd45fda8bcc6,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_sd_provenance.py,3123,672410958101245305443b04ce8dfc27fc23f1cfa7a7f9b39fcfb6d3a47f07bc,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_sd_report.R,10176,f15d239ba811a9bcfa32c502fbb190d713480c8ec16871f259b1ce807ea1bbb0,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_sd_run.R,4555,1c100e6f6a2436533b2ca4f7cb0af0fd7c8138d8f0913aa1a2a2128aac6d1fa3,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_sd_validate.R,4130,877aa15169e5e7e87ea60eb85aaf2872c76b5082cfb330cbf12a4e6e69edca60,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/M1b_diagnostics.R,2409,7c4b496a51ad0ce5e0f54c9b835d071ee21c804190226c89b6dc2bf7aaf0a753,post-fit working-tree bytes; fit-time manifest remains separate
+code/P4/P4_runtime.ps1,1155,706ebcfc1d09e3606b1dcb96dc4e5b209cbe829b50167b6ff6e049781dedf233,post-fit working-tree bytes; fit-time manifest remains separate

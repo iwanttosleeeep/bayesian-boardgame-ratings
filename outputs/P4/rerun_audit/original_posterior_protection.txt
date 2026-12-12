@@ -1,0 +1,6 @@
+UTC verification: 2026-12-12T20:22:55.639423+00:00
+PASS: owner original checkout remains clean at 31cbaeebda863a7a3327f53e204a159c210c9f43
+PASS: 103 original local RDS artifacts match pre-existing SHA256 inventories; 3417643334 bytes checked
+Includes original parameter chains, preprocessing, latent/loglik draws, WAIC share and original holdout replications.
+PASS: four preserved legacy repository files match base9cb Git blob bytes (LF-normalized text, exact RDS).
+Fresh corrected JAGS work is isolated in .local/rerun-p4-m1b-20261213; no original fit was overwritten.
