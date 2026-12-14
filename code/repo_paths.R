@@ -1,4 +1,4 @@
-# Shared filesystem lookup only: no fitting, downloads, random draws or writes.
+# Shared input paths and provenance checks.
 .repo_root <- normalizePath(file.path(dirname(.repo_helper), ".."), winslash="/", mustWork=TRUE)
 repo_path <- function(...) file.path(.repo_root, ...)
 repo_output_path <- function(...) file.path(Sys.getenv("BOARDGAME_OUTPUT_ROOT", unset=.repo_root), ...)
@@ -63,4 +63,18 @@ p5_training_provenance <- function(fit, path) {
          ". Restore the ORIGINAL P5_SD_matched.csv for this fit in P5_CACHE_DIR; ",
          "do not refit, replace draws, or bypass this check. See docs/REPRODUCTION.md.", call.=FALSE)
   invisible(TRUE)
+}
+
+# Only use the LF digest when provenance explicitly records Git LF bytes.
+p5_csv_matches <- function(path, fitted_md5=NULL, git_lf_md5=NULL) {
+  observed <- unname(tools::md5sum(path))
+  if (is.na(observed)) return(FALSE)
+  if (observed %in% c(fitted_md5,git_lf_md5)) return(TRUE)
+  if (is.null(git_lf_md5)) return(FALSE)
+  contents <- rawToChar(readBin(path,"raw",n=file.size(path)))
+  if (!grepl("\r\n",contents,fixed=TRUE,useBytes=TRUE)) return(FALSE)
+  lf_copy <- tempfile()
+  on.exit(unlink(lf_copy))
+  writeBin(charToRaw(gsub("\r\n","\n",contents,fixed=TRUE,useBytes=TRUE)),lf_copy)
+  identical(unname(tools::md5sum(lf_copy)),git_lf_md5)
 }

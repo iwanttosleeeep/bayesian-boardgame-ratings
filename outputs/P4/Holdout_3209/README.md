@@ -13,7 +13,7 @@ All four parameter chains are used: 16000 baseline and 16000 ExternalSD draws, p
 | matched_baseline | 3209 | -3009.477 | 94.33% | 2.407 |
 | external_sd | 3209 | -3024.213 | 94.36% | 2.409 |
 
-Paired pointwise ELPD difference (ExternalSD minus original): **-14.736**. This is holdout ELPD, not WAIC. [Per-game paired values](paired_log_predictive_density.csv) are supplied to P5; no cross-model ranking is published here.
+Paired pointwise ELPD difference (ExternalSD minus original): **-14.736**. This is holdout ELPD, not WAIC. [Per-game paired values](paired_log_predictive_density.csv) supply the [P5 six-model comparisons](../../P5/Holdout_Comparison_3209/README.md), which also report designer-cluster intervals.
 No inferential SE is reported: games share seen/new designers. Individual-game independence would be an insufficient uncertainty assumption. Per-chain log predictive densities are retained to inspect Monte Carlo variation; they are not independent-game uncertainty intervals.
 
 ## Designer and rating-count summaries

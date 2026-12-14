@@ -13,4 +13,4 @@ M1b timings use the measured sampling segment and extrapolate that rate across t
 
 Both M2 JAGS checks produced finite draws with the expected dimensions. The short M2 runs reported incomplete adaptation, as expected for one adaptation iteration. None of the smoke trials supplies convergence evidence for a formal fit.
 
-The complete JAGS pipeline exceeds this environment's time budget. Formal PR B fits and the downstream tables and figures remain pending. The existing corrected MH results continue to supply the cross-check. [Full commands](RERUN_JAGS.md)
+This note records the earlier smoke tests. The final M1b results are in the [P4 JAGS delivery](P4_CORRECTED_JAGS_RERUN.md). The final M2 results are in the [P3 rerun record](P3_RERUN_2026-12-11.md).

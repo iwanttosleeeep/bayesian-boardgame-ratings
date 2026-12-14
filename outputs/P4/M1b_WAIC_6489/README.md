@@ -2,6 +2,11 @@
 
 # P4 → P5: M1b baseline pointwise log-likelihood (6,489 games)
 
+The live 6,489-game share is the December 2 corrected independent MH export
+used in the [P5 supplement](../../P5/WAIC_Comparison_6489/README.md). The final
+P4 JAGS shares are on [6,416 matched games](../ExternalSD_6416/). The November
+record below links to its original evidence in Git history.
+
 Exported 2026-11-24. This handoff reuses the **original-prior constant-tau baseline**;
 `s ~ Uniform(0.5,3)`. It is not the s-upper-6 sensitivity model. No model was
 refitted, no holdout was used, and no three-model WAIC or ranking was computed.
@@ -9,20 +14,20 @@ P5 is responsible for the final WAIC/Delta-WAIC aggregation and interpretation.
 
 ## Files and interface
 
-- [pointwise_loglik_share.rds](pointwise_loglik_share.rds): gzip-compressed RDS,
+- [pointwise_loglik_share.rds](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds): gzip-compressed RDS,
   **500 draws × 6,489 games**, natural logarithms. Same five core fields as the
   current P2/P5 RDS: `ids`, `draw_index`, `loglik`, `convention`, `train_md5`.
   Additional hash/provenance fields explain sources and newline differences.
-- [train_game_ids.csv](train_game_ids.csv): one `id` column in matrix column order.
-- [draw_index.csv](draw_index.csv): one row per exported matrix row.
-- [ids_alignment.csv](ids_alignment.csv): exact ordered comparison with P2 JAGS,
+- [train_game_ids.csv](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/train_game_ids.csv): one `id` column in matrix column order.
+- [draw_index.csv](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/draw_index.csv): one row per exported matrix row.
+- [ids_alignment.csv](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/ids_alignment.csv): exact ordered comparison with P2 JAGS,
   P2 Gibbs and P5 RDS IDs and their training-ID CSVs. All pass.
-- [source_checksums.csv](source_checksums.csv): full-byte hashes of the training
+- [source_checksums.csv](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/source_checksums.csv): full-byte hashes of the training
   CSV (working copy and canonical Git LF blob), saved source likelihood, fitted
   inputs and actual fitted JAGS model.
-- [numerical_spotchecks.csv](numerical_spotchecks.csv), [validation.txt](validation.txt):
+- [numerical_spotchecks.csv](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/numerical_spotchecks.csv), [validation.txt](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/validation.txt):
   independent numerical checks, dimensions/finiteness, index checks and reread.
-- [file_checksums.csv](file_checksums.csv): exported file byte sizes and SHA256;
+- [file_checksums.csv](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/file_checksums.csv): exported file byte sizes and SHA256;
   excludes itself to avoid a circular checksum. These are the exact repository
   blob bytes: binary RDS bytes are unchanged, text uses Git's canonical LF form.
   On a Windows CRLF checkout, hash `git show HEAD:path/to/file` bytes for text,

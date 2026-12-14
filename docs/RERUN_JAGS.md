@@ -71,14 +71,10 @@ Windows uses the original PowerShell entries below and the same R command for th
 Rscript code/P4/M1b_sd_compare.R
 ~~~
 
-With the matched M0 and ablation analysis present in the worktree, regenerate the six-model tables and paired holdout results using the new JAGS shares. The preserved M1a files supply their scores. Run the matched M0 command only if its outputs are absent.
-
-~~~sh
-Rscript code/P2/M0_run.R --matched
-Rscript code/P5/17_M1a_ConstantTau.R
-Rscript code/P5/13_Compare_Four_Models_WAIC_6416.R
-Rscript code/P5/14_Compare_Four_Models_Holdout_3209.R
-~~~
+The [final P4 reproduction record](P4_CORRECTED_JAGS_RERUN.md) lists the
+delivery gates, metadata export and holdout packaging used for the final
+JAGS run. To rebuild P5 using the saved final exports, follow the
+[postprocessing commands](REPRODUCTION.md#final-p5-comparisons-from-saved-results).
 
 ## M2 count models and tables
 
@@ -103,7 +99,7 @@ Run them in this order: `04_prior_sensitivity.R` reads the new negative-binomial
 1. Work on a new branch (`rerun/p3-m2` or `rerun/p4-m1b`) from the latest `main`.
 2. Commit the new `outputs/`, `tables/` and `figures/` files the scripts produce. The P4 `.gitignore` already excludes chain files; do not commit any file over 100 MB.
 3. Open a pull request with each fit's maximum R-hat, minimum bulk/tail ESS and MCSE. If an M1b fit only passes convergence after 4,000 draws per chain, say so in the PR before running the holdout step.
-4. The six-model tables, grouped shrinkage and the MH-versus-JAGS appendix comparison are regenerated after both reruns are merged.
+4. The [P5 results](../outputs/P5/README.md) and [final-versus-MH appendix](../outputs/designer_correction/README.md#final-pipeline-comparison) integrate the merged reruns from saved results.
 
 ## Timing and release status
 

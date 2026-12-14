@@ -2,7 +2,38 @@
 
 # Reproduction paths and prerequisites
 
-Updated 27 November 2026. Core deliveries are complete. The commands below distinguish read-only checks and artifact reuse from optional regeneration; no MCMC or analytical figure generation was run for this cleanup.
+The final P5 integration uses the saved P3 and P4 results. Earlier recovery and historical regeneration notes follow the current commands.
+
+## Final P5 comparisons from saved results
+
+From the repository root, install R's `loo` package and the Python packages
+`numpy`, `pandas` and `matplotlib`. Use an empty `P5_CACHE_DIR` if a local cache
+would otherwise override the committed M1a inputs. These commands update the
+P5 tables and figures and regenerate the final-versus-MH appendix tables from
+existing exports and posteriors.
+
+```sh
+Rscript code/P5/13_Compare_Four_Models_WAIC_6416.R --loo
+Rscript code/P5/14_Compare_Four_Models_Holdout_3209.R
+Rscript code/P5/15_Generate_P5_Figures.R --comparisons-only
+python3 code/P5/16_fig_measured_sd_vs_s.py
+python3 code/P5/18_Compare_Final_And_MH.py
+python3 code/tests/check_final_release.py
+```
+
+Script 13 checks each final matched JAGS share's exact fitted `train_md5` or
+recorded `train_md5_git_lf`, plus its model, ordered game IDs and retained draw
+indices. The checks for the shared root CSVs accept a CRLF checkout when the
+equivalent LF bytes match the recorded digest. The frozen M1a training file
+still has an exact-byte checksum gate.
+Script 14 reads the final P4 predictions and recomputes the archived M1a
+predictive intervals with their original seeds and draw selection. The older
+6,489-game WAIC supplement retains its corrected MH input.
+
+To reproduce the historical P1 PPC with the updated labels, use R with
+`readr`, `dplyr`, `tidyr`, and `ggplot2` and run
+`Rscript code/P1/06_grouped_ppc_m0_m1a.R`. It uses the saved Gibbs M0 and JAGS
+M1a Baseline draws and the existing 6,489 development IDs.
 
 ## Locating the checkout and original caches
 
@@ -26,7 +57,7 @@ Run these examples from the repository root; absolute script paths also work fro
 
 ```sh
 Rscript code/P2/M0_run.R --check-paths
-Rscript code/P2/M0_cavi_run.R --check-paths
+Rscript archive/M0_variational/code/M0_cavi_run.R --check-paths
 Rscript code/P2/P2_M1b_timing.R --check-paths
 Rscript code/P2/M0_make_share_loglik.R
 Rscript code/P4/M1b_export_WAIC_6489.R
@@ -40,7 +71,7 @@ Rscript code/P5/13_Compare_Four_Models_WAIC_6416.R --check-paths
 
 `--check-paths` exits **before modelling-package loading, seed setting, fitting, downloads or writes** in these R entrypoints. Status 0 means the listed paths exist; status 2 reports missing paths. It does not assert that binary contents, source hashes or every downstream dependency have been validated. P5 Scripts 01/04/11 can now locate the recovered historical source in a clean checkout; full Script 04/11 postprocessing was not rerun for this source addition.
 
-P2's exporter validates and reuses the committed [Gibbs](../outputs/P2/M0_loglik_gibbs_share.rds) and [JAGS](../outputs/P2/M0_loglik_jags_share.rds) shares. P4's exporter similarly reuses the [original-prior 6,489-game shared likelihood](../outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds). These default exporter commands write no new results when those files exist. P5 Script 08's `--validate-only` checks the original **6,416-game** latent draw/summary agreement and exits before copying a handoff; it is separate from P6's completed full-scope handoff.
+P2's exporter validates and reuses the committed [Gibbs](../outputs/P2/M0_loglik_gibbs_share.rds) and [JAGS](../outputs/P2/M0_loglik_jags_share.rds) shares. P4's exporter similarly reuses the [historical 6,489-game shared likelihood](../outputs/P4/M1b_WAIC_6489/pointwise_loglik_share.rds). These default exporter commands write no new results when those files exist. P5 Script 08's `--validate-only` checks the original **6,416-game** latent draw/summary agreement and exits before copying a handoff; it is separate from P6's completed full-scope handoff.
 
 ## Recovered original CSV and verified postprocessing
 
@@ -48,7 +79,7 @@ The original [P5_SD_matched.csv](../outputs/P5/M1a_Extended_ExternalSD/P5_SD_mat
 
 The restored MD5 is **`db47f754a7637bca215937c481411cf1`**, exactly matching the saved Baseline posterior metadata. The previous missing-final-newline copy had MD5 `713f1976d7967b275e31e5c36b991eb0`. A file-specific `-text` Git attribute prevents line-ending conversion for this provenance-sensitive input; the checksum gate itself is unchanged.
 
-Scripts **07 and 13 both completed successfully**, using committed posterior/likelihood files and the restored CSV, with all existing provenance/model/ordered-ID checks enabled. Outputs were directed to a newly created temporary run directory outside the checkout. No committed analytical result was overwritten, and no posterior file, model, seed or analysis script was changed for this restoration.
+In the November input-recovery check, Scripts **07 and 13 both completed successfully**, using committed posterior/likelihood files and the restored CSV, with all existing provenance/model/ordered-ID checks enabled. Outputs were directed to a newly created temporary run directory outside the checkout. No committed analytical result was overwritten, and no posterior file, model, seed or analysis script was changed for this restoration.
 
 | Reproduced output | Existing committed comparison | Verification |
 | --- | --- | --- |
@@ -57,29 +88,17 @@ Scripts **07 and 13 both completed successfully**, using committed posterior/lik
 | Script 07 holdout summary | Archived `holdout_summary.csv` | 12 metrics; exact parsed values |
 | Script 07 grouped holdout PPC | Archived `holdout_grouped_PPC.csv` | 8 rows; exact parsed values |
 | Script 07 shrinkage summary | Archived `shrinkage_summary.csv` | 9 metrics; exact parsed values |
-| Script 13 four-model WAIC summary | Current `WAIC_four_model_summary.csv` | 4 rows; exact parsed values |
-| Script 13 pairwise WAIC differences | Current `WAIC_pairwise_differences.csv` | 6 rows; exact parsed values |
-| Script 13 gamewise WAIC diagnostics | Current `WAIC_gamewise_diagnostics.csv` | 6,416 rows; exact parsed values |
+| Script 13 four-model WAIC summary | November `WAIC_four_model_summary.csv` | 4 rows; exact parsed values |
+| Script 13 pairwise WAIC differences | November `WAIC_pairwise_differences.csv` | 6 rows; exact parsed values |
+| Script 13 gamewise WAIC diagnostics | November `WAIC_gamewise_diagnostics.csv` | 6,416 rows; exact parsed values |
 
 Across these eight CSVs, the **maximum absolute numerical difference was 0** and all non-numeric values matched. The WAIC interpretation text also matched. Script 07's additional development-rating CSV has no committed per-game counterpart; its ordered IDs/observed averages matched the source, and its shrinkage summary matched the archived result. No byte-identical-output claim is made for files with renamed headers or different final-newline formatting.
 
-The existing results are in the [archived two-model comparison](../archive/outputs/P5/M1a_Model_Comparison/) and [current four-model WAIC folder](../outputs/P5/WAIC_Comparison_6416/). To repeat the postprocessing without overwriting them, use a new temporary run directory and empty cache:
-
-```sh
-repo=/absolute/checkout
-run=$(mktemp -d /tmp/p5-verify.XXXXXX)
-mkdir -p "$run/cache" "$run/run07" "$run/run13"
-(
-  cd "$run/run07"
-  P5_CACHE_DIR="$run/cache" Rscript "$repo/code/P5/07_Baseline_vs_Extended_comparison.R"
-)
-(
-  cd "$run/run13"
-  P5_CACHE_DIR="$run/cache" Rscript "$repo/code/P5/13_Compare_Four_Models_WAIC_6416.R"
-)
-```
-
-Script 07 writes under `$run/cache/M1a_A_vs_ExternalSD_Comparison/`; Script 13 writes under `$run/run13/P5_WAIC_Comparison_6416/`. Both are postprocessing of saved fits, not MCMC or parameter refits. Checks reject any input whose bytes do not match the recorded MD5, even when parsing gives the same data.
+The [archived two-model comparison](../archive/outputs/P5/M1a_Model_Comparison/)
+retains the original Script 07 exports. The [November release](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fe/outputs/P5/WAIC_Comparison_6416)
+retains the four-model WAIC from that verification. Current Script 13 writes the
+[six-model comparison](../outputs/P5/WAIC_Comparison_6416/README.md) and its
+four-model subset in the checkout.
 
 ## Recovered full historical SD source
 
@@ -92,7 +111,7 @@ The read-only [source test](../code/tests/test_historical_source.R) checks the c
 | Operation | Exact prerequisite and limitation |
 | --- | --- |
 | P2 new likelihood export | The exact full `M0_loglik_gibbs.rds` / `M0_loglik_jags.rds` matrices and companion training IDs from the intended saved run are required when an existing shared artifact is unavailable. The 500-draw shares do not reconstruct the original full matrices. |
-| P4 `--regenerate` | Original `inputs.rds`, `pointwise_loglik.rds`, `chain_1.rds`–`chain_4.rds` and `train_game_ids.csv` under `P4_BASELINE_DIR`, matching the committed [source checksums](../outputs/P4/M1b_WAIC_6489/source_checksums.csv). The saved 500-draw share cannot reconstruct these full source files. The exporter validates root P1 data against the recorded Git-LF checksum while retaining the original source metadata. |
+| P4 `--regenerate` | Original `inputs.rds`, `pointwise_loglik.rds`, `chain_1.rds`–`chain_4.rds` and `train_game_ids.csv` under `P4_BASELINE_DIR`, matching the committed [source checksums](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/M1b_WAIC_6489/source_checksums.csv). The saved 500-draw share cannot reconstruct these full source files. The exporter validates root P1 data against the recorded Git-LF checksum while retaining the original source metadata. |
 | Optional fits and sensitivity | Original source caches, matching installed R/JAGS packages and the recorded environment are still required. Alternative-prior/SD fitting is not a smoke test and was not run here. |
 
 ## Owner-run regeneration commands — not executed in this cleanup
@@ -135,4 +154,4 @@ python3 code/tests/test_group_deck_wording.py
 Rscript code/tests/test_analysis_invariants.R .
 ```
 
-The path smoke suite uses an empty temporary P5 cache and checks 21 entrypoints from three launch locations plus `source()` from an unrelated directory. All 84 path checks now succeed with the committed historical source. The explicit Script 01 `--rebuild-lookup --check-paths` preflight also passes without rebuilding. The source test reconciles the recovered snapshot with committed matching records. Helper tests verify committed-source fallback, original-cache and legacy flat-file precedence, 6,416-game IDs and acceptance of the recovered original CSV; a temporary copy missing its final LF is confirmed to parse identically but fail the unchanged checksum gate. The deck comparison checks 19 slides and allows text-only XML changes, preserving geometry, styles, images, visible numerical results and speakers; the additional visible 5.5 on slide 15 makes the existing benchmark assumption explicit.
+The path smoke suite uses an empty temporary P5 cache to check entrypoints from three launch locations plus `source()` from an unrelated directory. The explicit Script 01 `--rebuild-lookup --check-paths` preflight also passes without rebuilding. The source test reconciles the recovered snapshot with committed matching records. Helper tests verify committed-source fallback, original-cache and legacy flat-file precedence, 6,416-game IDs and acceptance of the recovered original CSV; a temporary copy missing its final LF is confirmed to parse identically but fail the unchanged checksum gate. The deck check verifies that the 21-slide presentation keeps its pre-correction release blob.

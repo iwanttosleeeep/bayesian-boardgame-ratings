@@ -10,7 +10,7 @@
 | 计划节点 | 完成状态 | 交付与证据 |
 |---|---|---|
 | 11月23日：模型代码及后验评分函数 | 已完成 | [JAGS 模型](../code/P4/M1b_baseline.bug)、[预处理和条件后验](../code/P4/M1b_prepare.R)、[四链拟合与评分抽样](../code/P4/M1b_inference.R)、[可移植复现入口](../code/P4/M1b_reproduce.R) |
-| 11月24日：据运行测试确定规模 | 已完成，最终规模为 6,489 款 development 游戏 | [规模信息](../outputs/P4/resources/development_information.csv)、[重复设计师信息](../outputs/P4/resources/repeat_information_summary.csv)、[资源评估](../outputs/P4/resources/resource_projection.csv)、实际全量运行见下表 |
+| 11月24日：据运行测试确定规模 | 已完成，最终规模为 6,489 款 development 游戏 | [规模信息](../outputs/P4/resources/development_information.csv)、[重复设计师信息](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/resources/repeat_information_summary.csv)、[资源评估](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/blob/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec/outputs/P4/resources/resource_projection.csv)、实际全量运行见下表 |
 | 11月26日：初步拟合及诊断 | 已完成 | [结果报告](../outputs/P4/README.md)、[最终核验](../outputs/P4/resources/final_verification.csv)、两套模型各自的 IDs、映射、配置、诊断、评分及 PPC 摘要 |
 
 ## 代码接口：输入、输出和调用

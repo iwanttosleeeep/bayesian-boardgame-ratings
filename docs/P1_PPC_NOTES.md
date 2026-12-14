@@ -1,6 +1,12 @@
 # P1 — Grouped PPC notes for M0 and M1a (updated 26 Nov 2026)
 
-Re-ran `code/P1/06_grouped_ppc_m0_m1a.R` with the **6,489-game M1a refit draws**
+The grouped checks use **M0 Gibbs** and **M1a Baseline JAGS**, each with
+500 draws on the same **6,489 development games**. The density figures display
+50 of those replications. The figure labels and CSV metadata identify these
+versions and the sample sizes. The designer-credit correction changes none of
+the PPC inputs.
+
+The script uses the **6,489-game M1a Baseline JAGS refit draws**
 (`archive/outputs/P5/M1a_WAIC_6489/parameter_draws.rds`). The earlier 6,416-game
 fallback is removed; the script now stops unless the draw file's own ID
 sequence matches the 6,489 development games in row order (verified against
