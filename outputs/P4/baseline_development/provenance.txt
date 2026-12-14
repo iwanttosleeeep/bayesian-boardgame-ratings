@@ -1,0 +1,6 @@
+Label: baseline_development
+Training rows: 6489
+Source MD5: 8f4387c3175953ac07e10842c452654e
+Model MD5: 2682b30ed989d38bdf1162326b84f5b0
+Seeds: 610801,610802,610803,610804
+Holdout read: FALSE

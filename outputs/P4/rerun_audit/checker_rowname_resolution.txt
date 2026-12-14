@@ -1,0 +1,17 @@
+Supplemental checker issue, resolved without changing model inputs or chains
+
+The initial M1b_corrected_checks.R run passed both matched fits, then stopped
+on strict X identity for the full-development baseline. Its own full-row
+ID re-indexing converted R's automatic data-frame row names to explicit names.
+The resulting X had character row dimnames, whereas the saved original X had
+NULL row dimnames. Numeric maximum absolute difference was exactly zero;
+dimensions, column names, storage type and recipe were identical.
+
+Independent investigation rebuilt the full fit directly from dev, as the
+original M1b_analysis.R does: recipe and X were both strictly identical to the
+saved inputs. The checker now reproduces this full-row construction directly
+and retains all strict identical() checks. Matched-subset construction is
+unchanged. A direct regression check passed before resuming validation.
+
+No data, fit engine, prior, posterior checkpoint or fitted parameter was changed.
+The final all-parameter validation is recorded in independent_checks.csv.

@@ -1,0 +1,6 @@
+Label: external_sd
+Training rows: 400
+Source MD5: 8f4387c3175953ac07e10842c452654e
+Model MD5: 3863cf022965e82a16d52300d552250b
+Seeds: 611101,611102,611103,611104
+Holdout read: FALSE

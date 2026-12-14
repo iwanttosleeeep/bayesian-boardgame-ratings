@@ -1,109 +1,81 @@
-> Designer-credit parsing was corrected on 2 Dec. [Correction audit](../../docs/DESIGNER_CORRECTION_AUDIT.md).
+# P4 corrected-designer JAGS rerun
 
-# P4 — M1b development fit and diagnostic evidence
+This execution uses corrected root designer credits from main 9cb34066cc70d5a08115e83eea45151ec352608f.
+It follows docs/RERUN_JAGS.md and uses the original JAGS model/priors. Existing corrected MH outputs under outputs/designer_correction are an independent appendix, not these JAGS chains.
+The owner's original checkout and complete historical posteriors were retained. Only the fresh rerun worktree's prior P4 output directory was moved to a separate backup before execution.
 
-See the [three milestone delivery checklist and clean-clone instructions](../../docs/P4_DELIVERY.md) before attempting reproduction. All RDS and source snapshots mentioned below are local-only and are not GitHub downloads.
+## Input and implementation checks
 
-Updated 23 November 2026. Baseline retains constant tau and every prior in P4_BASELINE.md.
-Sensitivity is separately labeled: only the s prior changes from U(0.5,3) to U(0.5,6).
-All 6,489 development games are used; no holdout tuning/scoring or formal cross-team model comparison was performed.
+Original quoted designer lists were independently parsed by test_p1_raw_sources.py. All three designer fields and 40 tags agree with raw inputs. IDs/order and all non-designer fields remain unchanged against the owner's original development/holdout CSVs.
+Development changed 75 first-designer names and 24 multi_designer flags; holdout changed 32 names and nine flags. See [data change audit](rerun_audit/data_change_audit.json). Training recipes and designer maps were re-estimated for corrected training rows.
+Raw source bytes/hashes, historical SD joins and Gaussian implementation tests passed. The new 400-game smoke is an implementation check; its short chains did not meet convergence thresholds and are not used as formal evidence.
 
-**Interpretation:** Numerical shrinkage and variance allocation materially depend on the baseline s upper bound. The relaxed prior is a sensitivity result, not a replacement baseline.
-Median absolute adjustment increases from 0.0555 to 0.0989 rating points (78%).
-Mean-effect directions are more robust: all 26 of 26 baseline coefficients whose 95% intervals exclude zero retain their direction. This does not assert that every interval or coefficient magnitude is unchanged.
-The same low-count mean and high-count variance PPC discrepancies remain; no pristine test-set or global-ranking claim follows.
+## Formal sampling diagnostics
 
-## Full-fit diagnostics
+Each fit uses four independent chains, 2000 adaptation and 2000 burn-in iterations, then 2000-retained-draw batches (minimum 4000, ceiling 12000). No failed convergence criterion is waived.
 
-R-hat is rank-normalized/folded split R-hat; ESS is bulk/tail ESS from posterior.
-Targets are R-hat <=1.01, both ESS >=400, and MCSE(mean)/posterior SD <=0.05 for all monitored quantities.
+| Model | Games | Retained/chain | Max R-hat | Min bulk / tail ESS | Max MCSE/SD | All pass | Seconds | Sampled peak MiB |
+|---|---:|---:|---:|---:|---:|---|---:|---:|
+| Matched baseline, original s prior | 6416 | 4000 | 1.0027 | 1386 / 2844 | 0.0269 | TRUE | 1004.6 | 3324 |
+| Matched ExternalSD, no common s | 6416 | 4000 | 1.0020 | 1322 / 3093 | 0.0275 | TRUE | 960.1 | 3339 |
+| 6489 baseline, original s prior | 6489 | 4000 | 1.0025 | 1487 / 3162 | 0.0260 | TRUE | 1050.1 | 3236 |
+| 6489 upper-6 sensitivity only | 6489 | 4000 | 1.0033 | 1293 / 2583 | 0.0279 | TRUE | 917.5 | 3233 |
 
-| Run | Draws/chain | Max R-hat | Min bulk ESS | Min tail ESS | Max MCSE/SD | All pass |
-|---|---:|---:|---:|---:|---:|---|
-| baseline_development | 4000 | 1.0012 | 1457 | 2470 | 0.0263 | TRUE |
-| sensitivity_s_upper6 | 4000 | 1.0054 | 1377 | 3006 | 0.0270 | TRUE |
+Fit times include compile/adapt/burn/sample and diagnostics; exports follow. Process memory is sampled, not an absolute bound. Convergence is a numerical check, not proof of model adequacy.
 
-## Scale posterior and sensitivity
+## Scale parameters
 
-| Run | Parameter | Mean | 95% interval | R-hat | Bulk ESS | Tail ESS | Mean MCSE |
-|---|---|---:|---|---:|---:|---:|---:|
-| baseline_development | tau | 0.4175 | [0.4014, 0.4341] | 1.0009 | 2121 | 4169 | 0.0002 |
-| baseline_development | sigma_d | 0.4403 | [0.4132, 0.4671] | 1.0007 | 1571 | 2567 | 0.0003 |
-| baseline_development | s | 2.9807 | [2.9302, 2.9995] | 1.0005 | 3955 | 4583 | 0.0003 |
-| sensitivity_s_upper6 | tau | 0.3752 | [0.3565, 0.3949] | 1.0040 | 2047 | 3986 | 0.0002 |
-| sensitivity_s_upper6 | sigma_d | 0.3957 | [0.3665, 0.4239] | 1.0035 | 1377 | 3012 | 0.0004 |
-| sensitivity_s_upper6 | s | 4.0263 | [3.7702, 4.2794] | 1.0013 | 1893 | 3385 | 0.0030 |
+| Model | Parameter | Posterior mean | 95% credible interval |
+|---|---|---:|---|
+| Matched baseline, original s prior | alpha | 6.3727 | [6.3272, 6.4181] |
+| Matched baseline, original s prior | s | 2.9809 | [2.9304, 2.9995] |
+| Matched baseline, original s prior | sigma_d | 0.4327 | [0.4052, 0.4595] |
+| Matched baseline, original s prior | tau | 0.4176 | [0.4017, 0.4344] |
+| Matched baseline, original s prior | designer_variance_fraction | 0.5177 | [0.4709, 0.5609] |
+| Matched ExternalSD, no common s | alpha | 6.3768 | [6.3307, 6.4222] |
+| Matched ExternalSD, no common s | sigma_d | 0.4647 | [0.4385, 0.4909] |
+| Matched ExternalSD, no common s | tau | 0.4729 | [0.4578, 0.4888] |
+| Matched ExternalSD, no common s | designer_variance_fraction | 0.4912 | [0.4509, 0.5299] |
+| 6489 baseline, original s prior | alpha | 6.3813 | [6.3369, 6.4255] |
+| 6489 baseline, original s prior | s | 2.9793 | [2.9239, 2.9994] |
+| 6489 baseline, original s prior | sigma_d | 0.4403 | [0.4132, 0.4666] |
+| 6489 baseline, original s prior | tau | 0.4175 | [0.4009, 0.4344] |
+| 6489 baseline, original s prior | designer_variance_fraction | 0.5264 | [0.4807, 0.5692] |
+| 6489 upper-6 sensitivity only | alpha | 6.3842 | [6.3399, 6.4285] |
+| 6489 upper-6 sensitivity only | s | 4.0256 | [3.7739, 4.2838] |
+| 6489 upper-6 sensitivity only | sigma_d | 0.3950 | [0.3648, 0.4240] |
+| 6489 upper-6 sensitivity only | tau | 0.3757 | [0.3566, 0.3956] |
+| 6489 upper-6 sensitivity only | designer_variance_fraction | 0.5249 | [0.4711, 0.5733] |
 
-![s prior and posterior sensitivity](s_prior_comparison/s_prior_and_posterior.png)
+## Matched comparison and holdout
 
-## Shrinkage and within-development ranking sensitivity
+The primary contrast remains the two 6416-game fits with identical IDs, X, recipe and designer maps. Original prior s~U(.5,3) is retained for baseline; s~U(.5,6) is a separately labelled 6489-game sensitivity.
+[Matched coefficient/designer/shrinkage/PPC tables](ExternalSD_6416/comparison/) come from fresh chains. Their 500-draw shared loglik files select 125 real retained rows per chain. Theta is integrated, named designer effects conditioned, anonymous effects independently integrated. These remain development likelihoods, not holdout ELPD.
 
-Median absolute latent-mean change: 0.0419 rating points.
-Largest absolute change: 0.8644 rating points.
-Within-sample Spearman rank correlation: 0.9937 ; Top 50 posterior-mean overlap: 42 /50.
-Mean coefficient signs agree: 53 / 56 .
+Corrected training maps and frozen training preprocessing are reused on the same 3209 SD-matched held-out games. Observed averages are used only for scoring, not prediction inputs or conditional theta.
 
-| Group | Games | Median absolute theta change | Baseline median absolute adjustment | Upper-6 median absolute adjustment |
+| Model | Games | ELPD | 95% predictive coverage | Mean interval width |
 |---|---:|---:|---:|---:|
-| all | 6489 | 0.0419 | 0.0555 | 0.0989 |
-| n30_100 | 2843 | 0.0849 | 0.1541 | 0.2401 |
-| n101_1000 | 2763 | 0.0327 | 0.0348 | 0.0675 |
-| n1000plus | 883 | 0.0033 | 0.0029 | 0.0062 |
-| named | 5866 | 0.0387 | 0.0508 | 0.0912 |
-| anonymous | 623 | 0.0772 | 0.1099 | 0.1935 |
+| matched_baseline | 3209 | -3009.4773 | 0.9433 | 2.4074 |
+| external_sd | 3209 | -3024.2131 | 0.9436 | 2.4091 |
 
-![Latent sensitivity](s_prior_comparison/latent_sensitivity.png)
+[Per-game/paired scores and joint grouped PPC](Holdout_3209/) retain real chain indices and unseen named-designer sharing; anonymous effects remain independent. No independent-game inferential SE is claimed.
 
-These are within-development comparisons; they are not out-of-sample model selection, global BGG ranks, or causal effects.
-Small per-game mean/rank differences retain Monte Carlo error from the 1,000 selected parameter draws.
+## Original-s-prior sensitivity (6489 games only)
 
-## Main standardized covariates
+These are separately labelled training-summary comparisons, not a new baseline or a holdout-driven choice. Monte Carlo variation remains in the saved latent summaries.
 
-| Term | Baseline mean [95% interval] | Upper-6 mean [95% interval] |
-|---|---|---|
-| log1p_n | 0.2204 [0.2029, 0.2377] | 0.2262 [0.2090, 0.2430] |
-| log1p_age | -0.3890 [-0.4084, -0.3699] | -0.3881 [-0.4074, -0.3689] |
-| log1p_play | 0.1616 [0.1389, 0.1844] | 0.1630 [0.1402, 0.1857] |
-| minplayers | -0.0093 [-0.0279, 0.0091] | -0.0060 [-0.0244, 0.0125] |
-| maxplayers_capped | -0.0208 [-0.0379, -0.0034] | -0.0224 [-0.0395, -0.0052] |
-| minage | 0.0570 [0.0364, 0.0775] | 0.0570 [0.0365, 0.0773] |
+| Metric | Value |
+|---|---:|
+| median_absolute_theta_change | 0.0419 |
+| max_absolute_theta_change | 0.8616 |
+| rank_spearman | 0.9937 |
+| top50_overlap | 42.0000 |
 
-## Development posterior predictive checks
+## Limits and storage
 
-These checks condition on training data and named designer effects; they are not holdout validation.
-
-| Run | Rating-count group | Mean in 95% predictive interval | Variance in 95% predictive interval |
-|---|---|---|---|
-| baseline_development | n30_40 | FALSE | FALSE |
-| baseline_development | n100_200 | TRUE | TRUE |
-| baseline_development | n1000_5000 | TRUE | TRUE |
-| baseline_development | n5000plus | TRUE | FALSE |
-| sensitivity_s_upper6 | n30_40 | FALSE | TRUE |
-| sensitivity_s_upper6 | n100_200 | TRUE | TRUE |
-| sensitivity_s_upper6 | n1000_5000 | TRUE | TRUE |
-| sensitivity_s_upper6 | n5000plus | TRUE | FALSE |
-
-Baseline already shows low-count mean and high-count variance discrepancies; MCMC convergence is not model adequacy.
-
-## Actual full-run resources
-
-| Run | Monitored elapsed seconds | Peak aggregate working set MB | Max sum of process peaks MB | Minimum available RAM MB |
-|---|---:|---:|---:|---:|
-| baseline_development | 1276.8 | 3248 | 4148 | 5361 |
-| sensitivity_s_upper6 | 1300.9 | 3243 | 4152 | 5575 |
-
-Elapsed includes compile/adaptation/burn-in, sampling and batch diagnostics; latent export occurs afterward.
-Working set is sampled every two seconds. Sum of individual process peaks is a conservative sum, not a simultaneous peak.
-
-## Implementation evidence and limitations
-
-- Original [400-game smoke record](smoke_record_README.md) and all original smoke files are retained.
-- [Extended 400-game diagnostics](extended_400/diagnostics.csv) meet targets at 8,000 new draws/chain; restart semantics are documented.
-- [Two full-structure simulations](simulation/recovery_overview.csv) recover scales/slopes/designer effects reasonably and reduce latent RMSE, but theta interval coverage is only 84–88% versus 95% oracle conditioning. Passing MCMC diagnostics does not resolve this calibration limitation.
-- Development has 901 repeated named designer groups (3,546 games), 2,320 singleton designers and 623 anonymous games. About half of all same-designer pairs come from the ten largest groups.
-- Shared s and constant tau are model assumptions; s-upper-6 is an explicitly relaxed boundary stress test, not a replacement baseline or a claim that all allowed SD values are physically plausible.
-- Numeric preprocessing is re-estimated and saved on each actual training sample; fixed P1 tag columns retain their documented full-table selection caveat.
-- Each formal directory contains training IDs, mapping, recipe, model, run settings, source snapshot/hashes, per-chain parameter/RNG state RDS, diagnostics, scale plots, latent draws and theta-integrated/designer-conditional log likelihood. Binary files remain local and Git-ignored.
-- The posterior overwrite guard protects samples. The delivery wrapper now refuses existing formal runs before opening logs; use a new directory via M1b_reproduce.R.
-
-See [baseline decisions](../../docs/P4_BASELINE.md), [diagnostic notes](../../docs/P4_DIAGNOSTIC_NOTES.md), [commands](../../code/P4/README.md), and [final artifact verification](resources/final_verification.csv).
+Historical SD remains a fixed plug-in of unverified snapshot date. First-listed designer grouping, prior sensitivity, feature-selection caveats, simulation undercoverage and PPC discrepancies remain; no causal designer-ability interpretation is warranted. All holdout comparisons are exploratory after earlier team consultation.
+Local-only ignored files include complete chain/RNG checkpoints, inputs, recipes, full latent/likelihood draws and joint holdout predictions. Only explicitly named 500-draw development likelihood shares are eligible binary uploads. Preserve source/execution hashes and source models alongside each output.
+The previously delivered M1b_WAIC_6489 directory and historical smoke_record_README.md are retained byte-for-byte as historical records. Their dates, source hashes and chain references describe the earlier execution, not the corrected JAGS fits in this report. Do not substitute that 6489 share for the new matched 6416 shares.
+Some evidence paths in those retained historical notes are absent from this fresh worktree. Consult the [historical release](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fe/outputs/P4) or the owner's preserved local archive; ignored complete posterior files were never repository downloads.
+Coordinated six-model comparisons and MH-versus-JAGS appendix updates follow the repository's post-merge process; other owners' fits are not rerun here. Reproduction commands and the corrected-data authority are in ../../docs/RERUN_JAGS.md.

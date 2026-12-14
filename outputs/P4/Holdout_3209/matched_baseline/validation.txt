@@ -1,0 +1,4 @@
+PASS: 16000 real draw indices; 3209 ordered finite predictions; CSV/RDS reread verified
+Independent scalar Normal log-density maximum error 7.7715611723761e-16
+All four chains and all retained draws used; no posterior fitting; no holdout-conditioned theta
+Total prediction/export elapsed seconds 17.93

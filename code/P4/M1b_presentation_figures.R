@@ -1,4 +1,4 @@
-# Presentation-only rendering of verified PR #5 summaries. No fitting or scoring.
+# Render validated corrected-designer JAGS summaries. No fitting or scoring.
 root<-"outputs/P4/ExternalSD_6416";out<-"figures/P4/presentation"
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 a<-read.csv(file.path(root,"matched_baseline/balanced_latent_summary.csv"))
@@ -17,12 +17,11 @@ summary<-do.call(rbind,lapply(levels(band),function(g) {
 old<-read.csv(file.path(root,"comparison/grouped_shrinkage.csv"))
 stopifnot(sum(summary$games)/2==6416,
  abs(summary$median[1]-old$baseline_median_abs_adjustment[old$group=="n30_40"])<1e-12,
- abs(summary$median[2]-old$external_median_abs_adjustment[old$group=="n30_40"])<1e-12,
- round(summary$median[1],4)==.2135,round(summary$median[2],4)==.0710)
+ abs(summary$median[2]-old$external_median_abs_adjustment[old$group=="n30_40"])<1e-12)
 d<-read.csv(file.path(root,"comparison/designer_effects.csv"),fileEncoding="UTF-8")
 # Deterministic selection by game count; alphabetic name resolves ties.
 d<-d[order(-d$training_games,enc2utf8(d$designer),method="radix"),][1:14,]
-stopifnot(nrow(d)==14,min(d$training_games)>=21,!anyDuplicated(d$designer),
+stopifnot(nrow(d)==14,min(d$training_games)>0,!anyDuplicated(d$designer),
  all(d$lower95_baseline<=d$mean_baseline&d$mean_baseline<=d$upper95_baseline),
  all(d$lower95_external<=d$mean_external&d$mean_external<=d$upper95_external),
  all(d$pass_baseline),all(d$pass_external))
@@ -64,7 +63,7 @@ fig1<-function() {
   points(x,s$median,pch=c(16,18)[k],col=col,cex=1.3)
  }
  text(650,ymax*.83,"30-40 ratings",adj=0,font=2,cex=1.1)
- text(650,ymax*.69,"Median adjustment: 0.2135 to 0.0710",adj=0,cex=1.05)
+ text(650,ymax*.69,sprintf("Median adjustment: %.4f to %.4f",summary$median[1],summary$median[2]),adj=0,cex=1.05)
 }
 fig2<-function() {
  canvas("Designer effects with uncertainty",
@@ -95,9 +94,9 @@ for(i in 1:2) {
  (if(i==1)fig1 else fig2)();dev.off()
 }
 writeLines(c("PASS: 6416 identical IDs/order/n/raw means in both models",
- "PASS: n30-40 medians agree with original verified report: 0.2135195395 / 0.0709525802",
+ sprintf("PASS: n30-40 medians agree with current corrected JAGS table: %.10f / %.10f",summary$median[1],summary$median[2]),
  "PASS: IQR calculated across games; no posterior uncertainty interpretation",
- "PASS: top14 selected by descending training game count, name tie-break; minimum count 21",
+ paste("PASS: top14 selected by descending training game count, name tie-break; minimum count",min(d$training_games)),
  "PASS: effect intervals copied directly from full-four-chain saved 95% summaries",
  "Rendering only: no fitting, holdout scoring, source-result overwrite or deck edits"),file.path(out,"validation.txt"))
 cat("PASS: two presentation figures exported as 3200x1800 PNG and 16x9-inch vector PDF\n")
