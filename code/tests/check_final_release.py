@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 from urllib.parse import unquote
 import numpy as np
 import pandas as pd
@@ -59,42 +60,66 @@ compare(pairs.SE_cluster_approx,pd.read_csv(archive/"holdout_pairs.csv").cluster
 
 # The current P3 delivery uses the original MALA rerun, not the independent MH appendix.
 count=table("tables/P3/M2_WAIC.csv").set_index("model")
-assert set(count.index)=={"NB","Poisson"}
-assert (count.posterior_draws==4000).all()
+expected_draws={"Poisson":4000,"NB":8000}
+assert set(count.index)==set(expected_draws)
+assert count.posterior_draws.to_dict()==expected_draws
 stability=table("tables/P3/M2_WAIC_stability.csv").set_index("model")
-compare(stability.loc[count.index,"waic_4000_draws"],count.waic)
+compare(stability.loc[count.index,"waic_full_draws"],count.waic)
+compare(stability.loc[count.index,"p_waic_full_draws"],count.p_waic)
+compare(stability.loc[count.index,"posterior_draws"],count.posterior_draws)
 difference=table("tables/P3/M2_WAIC_difference.csv").iloc[0]
 compare(difference.delta_waic,count.loc["NB","waic"]-count.loc["Poisson","waic"])
 model_data=pd.read_csv(root/"outputs/P3/M2_model_data.csv",usecols=["id","users_rated"])
 assert len(model_data)==19440 and model_data.id.is_unique
 r_check=r'''a<-commandArgs(TRUE); root<-a[1]
+source(file.path(root,"code/P3/posterior_diagnostics.R"))
+stopifnot(is.function(posterior_diagnostics))
+expected<-c(Poisson=1000L,NB=2000L,NB_wide=2000L)
 for (model in c("Poisson","NB","NB_wide")) {
     p<-readRDS(file.path(root,"outputs/P3",paste0("M2_",model,"_posterior.rds")))
-    stopifnot(nrow(p$draws)==4000L,identical(p$chain,rep(1:4,each=1000L)),
+    n_saved<-expected[[model]]
+    stopifnot(nrow(p$draws)==4L*n_saved,identical(p$chain,rep(1:4,each=n_saved)),
               all(is.finite(p$draws)))
     if (model!="NB_wide") {
         stopifnot(p$run$implementation=="Preconditioned MALA",
                   p$run$source_script=="code/P3/02b_fit_M2_source.R")
     }
+    if (model=="Poisson") stopifnot(p$run$n_iter_per_chain==6000L)
+    if (model=="NB") stopifnot(p$run$n_iter_per_chain==12000L)
     s<-read.csv(file.path(root,"tables/P3",paste0("M2_",model,"_posterior_summary.csv")),
                 check.names=FALSE)
     stopifnot(identical(s$parameter,colnames(p$draws)))
-    expected<-list(posterior_mean=colMeans(p$draws),
+    expected_summary<-list(posterior_mean=colMeans(p$draws),
                    posterior_sd=apply(p$draws,2,sd),
                    q025=apply(p$draws,2,quantile,.025),
                    median=apply(p$draws,2,median),
                    q975=apply(p$draws,2,quantile,.975))
-    for (name in names(expected)) {
-        stopifnot(isTRUE(all.equal(s[[name]],unname(expected[[name]]),
+    for (name in names(expected_summary)) {
+        stopifnot(isTRUE(all.equal(s[[name]],unname(expected_summary[[name]]),
                                   tolerance=1e-10,check.attributes=FALSE)))
     }
     conv<-read.csv(file.path(root,"tables/P3",paste0("M2_",model,"_convergence.csv")))
     idx<-match(s$parameter,conv$parameter)
     stopifnot(!anyNA(idx),isTRUE(all.equal(s$rhat,conv$rhat[idx],tolerance=1e-10)),
-              isTRUE(all.equal(s$ess,conv$ess[idx],tolerance=1e-10)))
+              isTRUE(all.equal(s$ess,conv$ess[idx],tolerance=1e-10)),
+              isTRUE(all.equal(s$bulk_ess,conv$bulk_ess[idx],tolerance=1e-10)),
+              isTRUE(all.equal(s$tail_ess,conv$tail_ess[idx],tolerance=1e-10)),
+              isTRUE(all.equal(s$mcse_mean,conv$mcse_mean[idx],tolerance=1e-10)),
+              all(c("mcse_sd") %in% names(conv)),
+              all(is.finite(conv$rhat)),all(is.finite(conv$bulk_ess)),
+              all(is.finite(conv$tail_ess)),all(is.finite(conv$mcse_mean)))
 }
-cat("PASS: current P3 MALA posterior structures and summaries\n")'''
-subprocess.run(["Rscript","-e",r_check,str(root)],check=True)
+cat("PASS: current P3 MALA posterior structures, summaries and posterior diagnostics\n")'''
+with tempfile.TemporaryDirectory() as tmp:
+    script=Path(tmp)/"check_saved.R"
+    script.write_text(r_check,encoding="utf-8")
+    subprocess.run(["Rscript",str(script),str(root)],check=True)
+
+report=root/"report/sections/P3_M2_popularity.md"
+if report.exists():
+    text=report.read_text(encoding="utf-8")
+    assert "8,000" in text and "4,000" in text
+    assert "pre-truncation mean parameter" in text
 
 for p in [root/x for x in git("ls-files","--cached","--others","--exclude-standard","*.md").splitlines()]:
     if not p.exists() or (p.parent==root/"slides" and p.name!="README.md"):continue
