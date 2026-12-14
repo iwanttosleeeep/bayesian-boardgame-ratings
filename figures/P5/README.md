@@ -1,9 +1,9 @@
 # P5 analytical figures
 
-Figures 1–4 describe the preserved M1a fits. Figures 5–7 use corrected M1b scores, WAIC and shared rating SD.
+Figures 1–4 describe the preserved M1a fits. The comparisons below use the final P4 JAGS outputs. The four-model figures show subsets of the same scores.
 
-- [Holdout](fig05_four_model_holdout.png)
-- [WAIC](fig06_four_model_waic.png)
-- [Rating SD](fig07_measured_sd_vs_s.png)
-- [Seven corrected fits and sampling details](../../outputs/designer_correction/README.md)
+- [Six-model exploratory holdout](fig05_six_model_holdout.png) · [Four-model subset](fig05_four_model_holdout.png)
+- [Six-model development WAIC and warning counts](fig06_six_model_waic.png) · [Four-model subset](fig06_four_model_waic.png)
+- [Measured rating SD and fitted M1a/M1b scale](fig07_measured_sd_vs_s.png)
+- [M1b holdout differences by designer group](fig08_m1b_holdout_by_designer.png)
 - [Reproduction instructions](../../docs/REPRODUCTION.md)

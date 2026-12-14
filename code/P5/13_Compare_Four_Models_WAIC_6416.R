@@ -79,18 +79,20 @@ load_p4 <- function(mode, label, external) {
             is.numeric(obj$loglik),all(is.finite(obj$loglik)),
             nrow(obj$draw_index)==500L,!anyDuplicated(obj$draw_index),
             identical(as.integer(table(obj$draw_index$chain)),rep(125L,4)))
-  stopifnot(identical(obj$train_md5,unname(tools::md5sum(repo_path("dev_subsample.csv")))))
-  if (identical(obj$sampler,"independence Metropolis-Hastings")) {
-    stopifnot(identical(obj$model,if(external) "M1b_external" else "M1b_baseline"))
-  } else {
-    baseline <- paste(readLines(repo_path("code/P4/M1b_baseline.bug")),collapse="\n")
-    expected <- if (external) sub("s ~ dunif(0.5, 3)","",
-      sub("pow(s, 2)/n[i]","v_obs[i]",baseline,fixed=TRUE),fixed=TRUE) else baseline
-    stopifnot(identical(obj$model,expected))
-  }
-  cat("PASS:",label,"500 x 6416, ordered IDs, chain indices and model\n")
-  list(loglik = obj$loglik,
-       sampler = if (identical(obj$sampler,"independence Metropolis-Hastings")) "independence MH" else "JAGS")
+  if (!p5_csv_matches(repo_path("dev_subsample.csv"),obj$train_md5,obj$train_md5_git_lf))
+    stop("P4 training CSV MD5 does not match the fitted file or its Git LF blob: ", path)
+  baseline <- paste(readLines(repo_path("code/P4/M1b_baseline.bug")),collapse="\n")
+  expected <- if (external) sub("s ~ dunif(0.5, 3)","",
+    sub("pow(s, 2)/n[i]","v_obs[i]",baseline,fixed=TRUE),fixed=TRUE) else baseline
+  retained <- read.csv(repo_path("outputs","P4","ExternalSD_6416",mode,"chain_configuration.csv"))
+  expected_indices <- unlist(lapply(retained$retained,function(n)
+    as.integer(round(seq(1,n,length.out=125)))))
+  stopifnot(identical(obj$sampler,"JAGS"), identical(obj$provenance$model_label,mode),
+            identical(obj$model,expected),
+            identical(obj$draw_index$chain,rep(retained$chain,each=125)),
+            identical(obj$draw_index$iteration,expected_indices))
+  cat("PASS:",label,"500 x 6416, ordered IDs, chain indices, training hash and JAGS model\n")
+  obj
 }
 
 waic_one <- function(ll,model) {
@@ -112,7 +114,7 @@ m0_inputs <- readRDS(repo_path("outputs/P2/Matched_6416/inputs.rds"))
 m0_train <- m0_prepare(repo_path("dev_subsample.csv"), ids=m0_inputs$training_ids)
 stopifnot(identical(as.character(m0_train$ids),ids), identical(m0_train$y,y),
           identical(m0_train$recipe,m0_inputs$recipe),
-          identical(m0_inputs$md5[["training"]],unname(tools::md5sum(repo_path("dev_subsample.csv")))))
+          p5_csv_matches(repo_path("dev_subsample.csv"),git_lf_md5=m0_inputs$md5[["training"]]))
 ll_m0 <- m0_pointwise_loglik(m0_balanced_draws(m0,125L),m0_train$y,m0_train$X)
 # Use the same observed-rating likelihood for the Extended and constant-tau rows.
 m1a_loglik <- function(draws, family) {
@@ -124,15 +126,16 @@ m1a_loglik <- function(draws, family) {
 zc <- select_draws(constant,c("alpha","gamma","a_tau","b_tau"))
 matched_ll <- list(M0=ll_m0, M1a_Baseline=m1a_loglik(za,"A"),
                    M1a_Extended=m1a_loglik(zd,"D"), M1a_ConstantTau=m1a_loglik(zc,"D"))
-res <- Map(waic_one,matched_ll,names(matched_ll))
+chain_ids <- setNames(rep(list(rep(1:4,each=125)),length(matched_ll)),names(matched_ll))
 for (variant in c("matched_baseline","external_sd")) {
   external <- variant=="external_sd"
   label <- if (external) "M1b_ExternalSD" else "M1b_Baseline"
   p4 <- load_p4(variant,label,external)
-  res[[label]] <- waic_one(p4$loglik,label)
-  res[[label]]$tab$sampler <- p4$sampler
+  matched_ll[[label]] <- p4$loglik
+  chain_ids[[label]] <- p4$draw_index$chain
 }
-for (name in names(matched_ll)) res[[name]]$tab$sampler <- "JAGS"
+res <- Map(waic_one,matched_ll,names(matched_ll))
+for (name in names(res)) res[[name]]$tab$sampler <- "JAGS"
 
 main <- do.call(rbind,lapply(res,`[[`,"tab"))
 main$delta_WAIC <- main$WAIC-min(main$WAIC)
@@ -153,24 +156,36 @@ dir.create(out,showWarnings=FALSE)
 write.csv(main,file.path(out,"WAIC_six_model_summary.csv"),row.names=FALSE)
 write.csv(pairwise,file.path(out,"WAIC_six_model_pairwise.csv"),row.names=FALSE)
 write.csv(pointwise,file.path(out,"WAIC_six_model_gamewise.csv"),row.names=FALSE)
-writeLines(c(
+four_models <- setdiff(names(res),c("M0","M1a_ConstantTau"))
+four <- subset(main,model %in% four_models,select=-sampler)
+four$delta_WAIC <- four$WAIC-min(four$WAIC)
+write.csv(four,file.path(out,"WAIC_four_model_summary.csv"),row.names=FALSE)
+write.csv(subset(pairwise,model_A %in% four_models & model_B %in% four_models),
+          file.path(out,"WAIC_pairwise_differences.csv"),row.names=FALSE)
+write.csv(pointwise[c("id",grep(paste(four_models,collapse="|"),names(pointwise),value=TRUE))],
+          file.path(out,"WAIC_gamewise_diagnostics.csv"),row.names=FALSE)
+checks <- c(
   "Same 6416 development games; 500 retained draws/model, 125 per chain.",
   "M1a draw selection assumes the original 4 x 3000 chain-concatenated saved matrices.",
   "M1a Extended saved RDS has no ID vector; original local input and training center checked, not an independent RDS-to-ID provenance verification.",
   "All models score the observed game-average rating, integrating game theta.",
   "M1b conditions on learned named-designer effects and integrates independent anonymous effects.",
+  "Matched M1b likelihoods are from the final corrected JAGS fits.",
   "Conditional WAIC may be unreliable, especially for singleton designers; not unseen-designer prediction.",
   "p_waic_i > 0.4 is a warning; report counts and proportions, not a definitive ranking.",
   "Gamewise SE assumes independent units and does not account for shared designers; descriptive only.",
   "Do not compare numerical WAIC with the 6489-game table or the count-model WAIC.",
   "Use aligned exploratory holdout results as the primary predictive comparison.",
   "Historical SD timing is unverified and plug-in uncertainty is not propagated."
-),file.path(out,"WAIC_six_model_checks.txt"))
+)
+writeLines(checks,file.path(out,"WAIC_six_model_checks.txt"))
+writeLines(c("Four-model subset of the current six-model comparison.",checks),
+           file.path(out,"WAIC_interpretation_and_checks.txt"))
 if ("--loo" %in% commandArgs(TRUE)) {
   if (!requireNamespace("loo",quietly=TRUE)) stop("Install the loo R package for --loo")
   results <- lapply(names(matched_ll),function(label) {
     ll <- matched_ll[[label]]
-    chain <- rep(1:4,each=125)
+    chain <- chain_ids[[label]]
     # Relative efficiency uses likelihoods rescaled by a fixed constant per game.
     r_eff <- loo::relative_eff(exp(sweep(ll,2,apply(ll,2,max),"-")),chain_id=chain,cores=1)
     fit <- loo::loo(ll,r_eff=r_eff,cores=1)

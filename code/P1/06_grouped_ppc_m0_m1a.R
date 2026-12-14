@@ -25,7 +25,8 @@ theme_set(theme_minimal(base_size = 11))
 BLUE <- "#2a78d6"; ORANGE <- "#eb6834"
 
 set.seed(20261125)
-N_DRAWS <- 500          
+N_DRAWS <- 500
+MODEL_VERSION <- c(M0 = "M0 Gibbs", M1a = "M1a Baseline JAGS")
 source(file.path(REPO_ROOT, "code", "P2", "M0_prepare.R"))
 prep <- m0_prepare(file.path(REPO_ROOT, "dev_subsample.csv"))
 y  <- prep$y
@@ -111,7 +112,9 @@ summarise_group <- function(y_obs, yrep, idx, model, grouping, gname) {
   t_rep <- rbind(mean = rowMeans(yrep[, idx, drop = FALSE]),
                  var  = apply(yrep[, idx, drop = FALSE], 1, var))
   data.frame(
-    model = model, grouping = grouping, group = gname, games = length(idx),
+    model = model, model_version = unname(MODEL_VERSION[model]),
+    development_games = length(y_obs), posterior_draws = nrow(yrep),
+    grouping = grouping, group = gname, games = length(idx),
     observed_mean       = t_obs["mean"],
     pred_mean_median    = median(t_rep["mean", ]),
     pred_mean_low       = quantile(t_rep["mean", ], 0.025),
@@ -143,9 +146,10 @@ plot_grouped <- function(tbl, model_name, grouping_name, file, w = 8, h = 4.8) {
     geom_point(aes(y = observed_mean, color = "observed"), size = 2.5) +
     scale_color_manual(values = c(predictive = BLUE, observed = ORANGE),
                        name = NULL) +
-    labs(title = sprintf("%s grouped PPC: mean rating by %s", model_name,
+    labs(title = sprintf("%s: mean rating by %s", MODEL_VERSION[[model_name]],
                          gsub("_", " ", grouping_name)),
-         subtitle = "Points = group statistic; bars = 95% posterior predictive interval",
+         subtitle = sprintf("%s development games; %d draws. Bars show 95%% predictive intervals.",
+                            format(length(ids), big.mark = ","), N_DRAWS),
          x = NULL, y = "Group mean of average rating") +
     theme(legend.position = "top",
           axis.text.x = element_text(angle = 30, hjust = 1))
@@ -161,8 +165,9 @@ plot_density <- function(yrep, model_name, file) {
     geom_density() +
     scale_color_manual(values = c(y_rep = BLUE, y_obs = ORANGE), name = NULL) +
     scale_linewidth_manual(values = c(y_rep = 0.4, y_obs = 1.1), guide = "none") +
-    labs(title = sprintf("%s posterior predictive density vs observed", model_name),
-         subtitle = "50 replicated datasets vs observed development ratings",
+    labs(title = sprintf("%s: posterior predictive density vs observed", MODEL_VERSION[[model_name]]),
+         subtitle = sprintf("50 of %d replicates vs %s observed development ratings",
+                            N_DRAWS, format(length(ids), big.mark = ",")),
          x = "Average rating (1-10)", y = "Density") +
     theme(legend.position = "top")
   ggsave(file.path(FIG_DIR, file), p, width = 8, height = 4.8, dpi = 200, bg = "white")
@@ -192,10 +197,10 @@ plot_variance_comparison <- function(tbl, file, w = 8, h = 5) {
                     position = pd, size = 0.5) +
     geom_point(data = obs, aes(y = observed_variance),
                color = "black", shape = 18, size = 3.5, position = pd) +
-    scale_color_manual(values = c(M0 = BLUE, M1a = ORANGE), name = NULL) +
-    labs(title = "Variance PPC by rating-count band: M0 vs M1a",
-         subtitle = paste0("Bars = 95% posterior predictive intervals for group variance; black diamonds = observed.\n",
-                           "M0's constant variance under-predicts low-count spread and over-predicts high-count spread."),
+    scale_color_manual(values = c(M0 = BLUE, M1a = ORANGE), labels = MODEL_VERSION, name = NULL) +
+    labs(title = "Grouped PPC: variance by rating-count band",
+         subtitle = sprintf("%s development games; %d draws per model. Black diamonds show observed variance.\nBars show 95%% posterior predictive intervals.",
+                            format(length(ids), big.mark = ","), N_DRAWS),
          x = "Ratings per game", y = "Group variance of average rating") +
     theme(legend.position = "top",
           axis.text.x = element_text(angle = 30, hjust = 1))

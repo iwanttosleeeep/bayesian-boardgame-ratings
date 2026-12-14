@@ -40,8 +40,7 @@ is retained and never presented as formal convergence.
 The 6,489 baseline and upper-6 sensitivity remain separate, supplementary runs.
 Do not use the upper-6 sensitivity for the matched comparison or holdout. This
 PR does not rerun other members' models or publish new six-model rankings.
-Coordinated comparisons and the MH-versus-JAGS appendix follow after merging
-both owners' reruns, as specified by the team.
+The [P5 comparisons](../outputs/P5/README.md) and [independent MH cross-check](../outputs/designer_correction/README.md) now use these saved results.
 
 ## Reproduction
 
@@ -142,14 +141,11 @@ Uploaded: model copies, scripts, IDs, preprocessing CSVs, designer maps,
 diagnostics/progress, memory measurements, source/artifact hashes, comparison
 tables, holdout predictions and the explicitly allowed two 500 x 6,416
 likelihood RDS shares. Each share selects 125 deterministic, evenly spaced
-retained rows per chain and records the real indices. No final WAIC ranking
-is computed here.
+retained rows per chain and records the real indices. P5 scores these shares in the [matched WAIC table](../outputs/P5/WAIC_Comparison_6416/README.md).
 
 The shared RDS keeps `train_md5` for the actual fitted working CSV and adds
 `train_md5_git_lf` plus both SHA256 values. They differ only by CRLF/LF, verified
-against the complete Git blob. P5's current comparison script checks only the
-raw MD5; when consuming on an LF checkout, its owner should check the LF field
-as well. Other members' source files are not modified here. A portable check is:
+against the complete Git blob. P5 script 13 accepts the exact fitted CSV hash or the Git LF hash:
 
 ```r
 stopifnot(unname(tools::md5sum("dev_subsample.csv")) %in%

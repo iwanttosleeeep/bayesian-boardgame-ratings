@@ -9,5 +9,5 @@ The active analysis and its input contract are indexed here. November planning a
 - [M1b](../outputs/P4/README.md)
 - [M1a and comparisons](../outputs/P5/README.md)
 - [Rankings](../outputs/P6/README.md)
-- [Seven corrected fits and sampling details](../outputs/designer_correction/README.md)
+- [Final P3/P4 versus independent MH](../outputs/designer_correction/README.md#final-pipeline-comparison)
 - [Reproduction instructions](REPRODUCTION.md)

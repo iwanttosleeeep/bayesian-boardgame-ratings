@@ -2,7 +2,18 @@
 
 [Changed games](corrected_games.csv) lists the previous and corrected first credit and multiple-credit flag, keyed by game ID, against release `9a182fe`. Of 21,631 games, 233 have a corrected first credit, and 77 of those change from multiple designers to a single designer. The released development and holdout tables contain 75 and 32 corrected names and 24 and 9 corrected flags respectively. The 19,440-game count-model sample contains 72 corrected flags. The row order, sample membership, outcomes and 40 category/mechanic indicators agree with the preceding release. The four root CSVs and [data guide](../../docs/P1_DATA_GUIDE.md) describe the correction. The full CSV here is a snapshot of the data used for this run.
 
-## Using the results
+## Final pipeline comparison
+
+The December 2 independent MH chains and their outputs below are the preserved cross-check. The current comparison uses the final P4 JAGS fits, the P3 preconditioned MALA main fits and the P3 random-walk Metropolis wide-prior sensitivity fit.
+
+- [Seven-fit diagnostics and available WAIC](final_vs_mh_models.csv)
+- [Population coefficients, scale parameters and 95% posterior intervals](final_vs_mh_parameters.csv)
+- [Matched holdout ELPD and coverage, overall and by designer group](final_vs_mh_holdout.csv)
+- [Matched shrinkage by rating count](final_vs_mh_shrinkage.csv)
+
+The P5 script [18_Compare_Final_And_MH.py](../../code/P5/18_Compare_Final_And_MH.py) rebuilds these tables from saved results. Designer maps are compared by name because fitted integer indices can vary with sorting. P3 coefficients use the log pre-truncation mean scale. P3 WAIC uses the draw counts reported for each fit, and Poisson WAIC is sensitive to extreme observations. Matched M1b WAIC uses 500 draws per fit. The holdout uses 16,000 final JAGS draws and 6,000 MH draws. MH coverage is calculated from the saved predictive CDF. The old MH holdout export omits interval widths. The supplementary fits lack a paired final-versus-MH WAIC export.
+
+## December 2 MH outputs
 
 - [Model diagnostics and scores](model_comparison.csv) covers all seven fits. Each model directory contains four chain files, its input fingerprints, parameter summaries with equal-tailed 95% credible intervals, and convergence diagnostics. The `u[j]` rows map to [matched](M1b_designers.csv) or [full-development](M1b_full_designers.csv) designer indices.
 - [Matched M1b shrinkage by rating count](grouped_shrinkage.csv) gives the median absolute adjustment and mean weight on the observed average. Each M1b directory also includes per-game latent ratings. Conditional means and weights average over all 6,000 draws, and the interval endpoints use 500 balanced joint draws of the latent ratings.

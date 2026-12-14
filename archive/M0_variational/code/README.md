@@ -4,7 +4,7 @@
 
 P2 的 M0 全部代码：JAGS + 手写 Gibbs + mean-field CAVI，以及三方法结果对比和运行时间对照。
 正式拟合使用 `dev_subsample.csv` 全部 6,489 款 development 游戏（协变量缺失均值插补，不删行）。
-所有活动入口现在从执行/被 source 的脚本定位仓库，使用根目录 `dev_subsample.csv` 和绝对输入路径；不再依赖 `code/P2_m0/` 或启动工作目录。原始本地 likelihood 缓存仍受支持；具体见[复现说明](../../docs/REPRODUCTION.md)。
+所有活动入口现在从执行/被 source 的脚本定位仓库，使用根目录 `dev_subsample.csv` 和绝对输入路径；不再依赖 `code/P2_m0/` 或启动工作目录。原始本地 likelihood 缓存仍受支持；具体见[复现说明](../../../docs/REPRODUCTION.md)。
 
 ## 依赖（在你自己的 R 上装）
 
@@ -57,9 +57,9 @@ Gibbs 后验均值应该很接近它们，且真值都落在 95% 区间内。
 
 | 产物 | 用途 |
 | --- | --- |
-| `outputs/P2/M0_gibbs_draws.rds` | 本地后验；仓库交付在 [outputs/P2/M0_gibbs_draws.rds](../../outputs/P2/M0_gibbs_draws.rds) |
-| `outputs/P2/M0_loglik_gibbs.rds` | 本地完整 likelihood 缓存，未提交；WAIC 共享文件为 [outputs/P2/M0_loglik_gibbs_share.rds](../../outputs/P2/M0_loglik_gibbs_share.rds) |
-| `outputs/P2/M0_jags_draws.rds` | 本地 JAGS 后验；仓库交付在 [outputs/P2/M0_jags_draws.rds](../../outputs/P2/M0_jags_draws.rds) |
+| `outputs/P2/M0_gibbs_draws.rds` | 本地后验；仓库交付在 [outputs/P2/M0_gibbs_draws.rds](../../../outputs/P2/M0_gibbs_draws.rds) |
+| `outputs/P2/M0_loglik_gibbs.rds` | 本地完整 likelihood 缓存，未提交；WAIC 共享文件为 [outputs/P2/M0_loglik_gibbs_share.rds](../../../outputs/P2/M0_loglik_gibbs_share.rds) |
+| `outputs/P2/M0_jags_draws.rds` | 本地 JAGS 后验；仓库交付在 [outputs/P2/M0_jags_draws.rds](../../../outputs/P2/M0_jags_draws.rds) |
 | `tables/M0_method_comparison.csv` | JAGS vs Gibbs 对比表（已提交；脚本使用 TAB_DIR） |
 | `figures/M0_trace_gibbs.png` | 收敛 trace 图（300 dpi） |
 
@@ -118,4 +118,4 @@ M1b 运行时间（proposal 原定 24 Nov 的 P2 任务）：
   `Rscript code/P2/P2_M1b_timing.R`（约 80 秒）；也支持从其他目录通过脚本绝对路径启动。两个命令都会拟合/计时，本次未执行。
 - 按课程 AI 规则：提交前请自己读懂并跑通 `M0_cavi.R` 的变分更新与 ELBO 公式，确保能讲清楚每一步。
 
-路径与缓存回归测试见 [code/tests](../tests/)。完整 likelihood 缓存不是新的欠交付项；已提交的两个 500-draw shares 可直接复用。
+路径与缓存回归测试见 [code/tests](../../../code/tests/)。完整 likelihood 缓存不是新的欠交付项；已提交的两个 500-draw shares 可直接复用。

@@ -24,7 +24,10 @@ if (is.null(.repo_helper)) stop("Cannot locate code/repo_paths.R; use a full che
 source(.repo_helper, local=TRUE)
 repo_check_paths(c(p5_input("train", required=FALSE),
   p5_input("a_draws", required=FALSE),
-  p5_input("d_draws", required=FALSE)))
+  p5_input("d_draws", required=FALSE),
+  repo_path("outputs/P5/Holdout_Comparison_3209",c("holdout_six_model_summary.csv",
+    "holdout_six_model_pairs.csv","holdout_six_model_pairs_by_designer.csv")),
+  repo_path("outputs/P5/WAIC_Comparison_6416/WAIC_six_model_summary.csv")))
 
 options(stringsAsFactors=FALSE)
 root <- .repo_root
@@ -45,9 +48,10 @@ sh <- rd("../../archive/outputs/P5/M1a_Model_Comparison/shrinkage_summary.csv")
 pp <- rd("../../archive/outputs/P5/M1a_Model_Comparison/holdout_grouped_PPC.csv")
 ss <- rd("Sensitivity_Analysis/External_SD/SD_sensitivity_summary.csv")
 ps <- rd("Sensitivity_Analysis/Priors/prior_sensitivity_summary.csv")
-hs <- rd("Holdout_Comparison_3209/holdout_four_model_summary.csv")
-hp <- rd("Holdout_Comparison_3209/holdout_pairwise_differences.csv")
-ws <- rd("WAIC_Comparison_6416/WAIC_four_model_summary.csv")
+hs <- rd("Holdout_Comparison_3209/holdout_six_model_summary.csv")
+hp <- rd("Holdout_Comparison_3209/holdout_six_model_pairs.csv")
+hd <- rd("Holdout_Comparison_3209/holdout_six_model_pairs_by_designer.csv")
+ws <- rd("WAIC_Comparison_6416/WAIC_six_model_summary.csv")
 stopifnot(nrow(tr)==6416L,!anyDuplicated(tr$id),
           identical(as.character(A$ids),as.character(tr$id)),
           isTRUE(all.equal(as.numeric(D$x_center),mean(log(tr$n_2022)),tolerance=1e-9)),
@@ -82,11 +86,11 @@ stopifnot(abs(ma-get_sh("Baseline_median_abs_adjustment"))<1e-8,
 # P6-inspired palette; all data-derived values are read or calculated above.
 ink <- "#1a1a19"; muted <- "#52514e"; grid <- "#e5e4e0"; bg <- "#fcfcfb"
 blue <- "#2a78d6"; orange <- "#eb6834"; aqua <- "#1baf7a"; gray <- "#777777"
-model_names <- c("M1a_Baseline","M1a_Extended","M1b_Baseline","M1b_ExternalSD")
-model_labels <- c("M1a Baseline","M1a Extended","M1b Baseline","M1b External SD")
-model_colors <- c(orange,blue,orange,blue)
-hs <- hs[match(model_names,hs$model),]; ws <- ws[match(model_names,ws$model),]
-stopifnot(!anyNA(hs$model),!anyNA(ws$model))
+model_names <- c("M0","M1a_Baseline","M1a_Extended","M1a_ConstantTau","M1b_Baseline","M1b_ExternalSD")
+model_labels <- setNames(c("M0","M1a Baseline","M1a Extended","M1a Constant Tau",
+                          "M1b Baseline","M1b External SD"),model_names)
+model_colors <- setNames(c(gray,orange,blue,aqua,orange,blue),model_names)
+stopifnot(setequal(model_names,hs$model),setequal(model_names,ws$model))
 fmt <- function(z,d=2) formatC(z,digits=d,format="f",big.mark=",")
 openfig <- function(name,w=10.5,h=5.8,panels=c(1,2),mar=c(4.7,4.7,2.4,1.2)) {
   png(file.path(out,name),width=w,height=h,units="in",res=240,bg=bg,pointsize=13)
@@ -191,39 +195,66 @@ closefig("Small adjustments persist across the tested assumptions",
 # 5. ELPD absolute values and within-family paired changes, with cluster SE.
 p <- hp[match(c("M1a_Extended M1a_Baseline","M1b_ExternalSD M1b_Baseline"),paste(hp$model_A,hp$model_B)),]
 stopifnot(nrow(p)==2L,!anyNA(p$delta_ELPD_A_minus_B))
-openfig("fig05_four_model_holdout.png",w=11.4,h=5.8,mar=c(4.6,7.5,2.4,1.5))
-yy <- 4:1
-plot(hs$ELPD,yy,pch=16,col=model_colors,cex=1.35,yaxt="n",ylim=c(.5,4.5),
-     xlim=c(min(hs$ELPD)-200,max(hs$ELPD)+430),xlab="Holdout ELPD (higher is better)",ylab="",main="Four-model comparison")
-axis(2,at=yy,labels=model_labels,las=1,cex.axis=.85)
-abline(v=axTicks(1),col=grid);points(hs$ELPD,yy,pch=16,col=model_colors,cex=1.35)
-text(hs$ELPD,yy,labels=fmt(hs$ELPD),pos=4,cex=.83)
-par(mar=c(4.6,5.6,2.4,1.3))
-plot(p$delta_ELPD_A_minus_B,2:1,type="n",yaxt="n",ylim=c(.45,2.55),
-     xlim=range(0,p$approx95_lower,p$approx95_upper)+c(-30,30),
-     xlab="Change in ELPD (Extended - Baseline)",ylab="",main="Paired within-family differences")
-axis(2,at=2:1,labels=c("M1a","M1b"),las=1);abline(v=0,lty=2,col=gray,lwd=1.5)
-arrows(p$approx95_lower,2:1,p$approx95_upper,2:1,angle=90,code=3,length=.06,col=blue,lwd=2)
-points(p$delta_ELPD_A_minus_B,2:1,pch=17,col=blue,cex=1.25)
-text(p$delta_ELPD_A_minus_B,2:1,labels=fmt(p$delta_ELPD_A_minus_B),pos=3,cex=.85)
-closefig("M1b Baseline has the highest exploratory holdout ELPD",
-         "Same 3,209 games | Paired intervals: +/- 1.96 designer-cluster SE (descriptive) | M1a 1,000 draws; M1b 6,000 draws.")
-# 6. Matched WAIC and warning fractions; no claims of definitive predictive ranking.
-openfig("fig06_four_model_waic.png",w=11.4,h=5.8,mar=c(4.6,7.5,2.4,1.5))
-plot(ws$WAIC,yy,pch=16,col=model_colors,cex=1.35,yaxt="n",ylim=c(.5,4.5),
-     xlim=c(min(ws$WAIC)-650,max(ws$WAIC)+2000),xlab="Development WAIC (lower is better)",ylab="",main="Same-sample WAIC")
-axis(2,at=yy,labels=model_labels,las=1,cex.axis=.85);abline(v=axTicks(1),col=grid)
-points(ws$WAIC,yy,pch=16,col=model_colors,cex=1.35);text(ws$WAIC,yy,labels=fmt(ws$WAIC,1),pos=4,cex=.83)
-par(mar=c(4.6,7.5,2.4,1.6))
-pct <- 100*ws$fraction_pointwise_p_waic_gt_0_4
-plot(pct,yy,type="n",yaxt="n",ylim=c(.5,4.5),xlim=c(0,max(pct)*1.55),
-     xlab="Games with pointwise p-WAIC > 0.4 (%)",ylab="",main="WAIC reliability warnings")
-axis(2,at=yy,labels=model_labels,las=1,cex.axis=.8)
-abline(v=axTicks(1),col=grid)
-segments(0,yy,pct,yy,col=model_colors,lwd=5);points(pct,yy,pch=16,col=model_colors)
-text(pct,yy,labels=paste0(fmt(pct,2),"% (",ws$n_pointwise_p_waic_gt_0_4,")"),pos=4,cex=.8)
-closefig("M1b has lower numerical WAIC, but many reliability warnings",
-         "Same 6,416 development games | 500 draws/model | M1b conditions on learned named-designer effects; prioritize holdout.")
+plot_comparison <- function(models, prefix) {
+  hs <- hs[match(models,hs$model),]
+  ws <- ws[match(models,ws$model),]
+  yy <- rev(seq_along(models))
+  labels <- model_labels[models]
+  colors <- model_colors[models]
+  rows <- c(.5,length(yy)+.5)
+  openfig(paste0("fig05_",prefix,"_model_holdout.png"),w=12.5,h=5.8,mar=c(4.6,8.0,2.4,1.5))
+  plot(hs$ELPD,yy,pch=16,col=colors,cex=1.35,yaxt="n",ylim=rows,
+       xlim=c(min(hs$ELPD)-200,max(hs$ELPD)+430),xlab="Holdout ELPD (higher is better)",ylab="",main="Overall ELPD")
+  axis(2,at=yy,labels=labels,las=1,cex.axis=.85)
+  abline(v=axTicks(1),col=grid);points(hs$ELPD,yy,pch=16,col=colors,cex=1.35)
+  text(hs$ELPD,yy,labels=fmt(hs$ELPD),pos=4,cex=.83)
+  par(mar=c(4.6,5.6,2.4,1.3))
+  plot(p$delta_ELPD_A_minus_B,2:1,type="n",yaxt="n",ylim=c(.45,2.55),
+       xlim=range(0,p$approx95_lower,p$approx95_upper)+c(-30,30),
+       xlab="Change in ELPD (Extended - Baseline)",ylab="",main="Paired within-family differences")
+  axis(2,at=2:1,labels=c("M1a","M1b"),las=1);abline(v=0,lty=2,col=gray,lwd=1.5)
+  arrows(p$approx95_lower,2:1,p$approx95_upper,2:1,angle=90,code=3,length=.06,col=blue,lwd=2)
+  points(p$delta_ELPD_A_minus_B,2:1,pch=17,col=blue,cex=1.25)
+  text(p$delta_ELPD_A_minus_B,2:1,labels=fmt(p$delta_ELPD_A_minus_B),pos=3,cex=.85)
+  draw_caption <- paste0(if ("M0" %in% models) "M0 and " else "",
+                          "M1a: 1,000 draws; M1b: 16,000 draws.")
+  closefig("Exploratory holdout performance",
+           paste("3,209 games | Paired intervals: +/- 1.96 designer-cluster SE |",draw_caption))
+  # 6. Matched WAIC and warning fractions; no claims of definitive predictive ranking.
+  openfig(paste0("fig06_",prefix,"_model_waic.png"),w=12.5,h=5.8,mar=c(4.6,8.0,2.4,1.5))
+  plot(ws$WAIC,yy,pch=16,col=colors,cex=1.35,yaxt="n",ylim=rows,
+       xlim=c(min(ws$WAIC)-650,max(ws$WAIC)+2000),xlab="Development WAIC (lower is better)",ylab="",main="Same-sample WAIC")
+  axis(2,at=yy,labels=labels,las=1,cex.axis=.85);abline(v=axTicks(1),col=grid)
+  points(ws$WAIC,yy,pch=16,col=colors,cex=1.35);text(ws$WAIC,yy,labels=fmt(ws$WAIC,1),pos=4,cex=.83)
+  par(mar=c(4.6,8.0,2.4,1.6))
+  pct <- 100*ws$fraction_pointwise_p_waic_gt_0_4
+  plot(pct,yy,type="n",yaxt="n",ylim=rows,xlim=c(0,max(pct)*1.55),
+       xlab="Games with pointwise p-WAIC > 0.4 (%)",ylab="",main="WAIC reliability warnings")
+  axis(2,at=yy,labels=labels,las=1,cex.axis=.8)
+  abline(v=axTicks(1),col=grid)
+  segments(0,yy,pct,yy,col=colors,lwd=5);points(pct,yy,pch=16,col=colors)
+  text(pct,yy,labels=paste0(fmt(pct,2),"% (",ws$n_pointwise_p_waic_gt_0_4,")"),pos=4,cex=.8)
+  closefig("Development WAIC and pointwise warnings",
+           "Same 6,416 development games | 500 draws/model | M1b conditions on learned named-designer effects; prioritize holdout.")
+}
+plot_comparison(setdiff(model_names,c("M0","M1a_ConstantTau")),"four")
+plot_comparison(model_names,"six")
+
+contrast <- subset(hd,model_A=="M1b_ExternalSD" & model_B=="M1b_Baseline")
+groups <- c(seen_named="Seen named",unseen_named="Unseen named",missing="Missing",uncredited="Uncredited")
+contrast <- contrast[match(names(groups),contrast$designer_group),]
+stopifnot(!anyNA(contrast$games))
+yy <- rev(seq_len(nrow(contrast)))
+openfig("fig08_m1b_holdout_by_designer.png",w=9.4,h=5.1,panels=c(1,1),mar=c(4.6,10,2.4,2))
+plot(contrast$delta_ELPD_A_minus_B,yy,type="n",yaxt="n",ylim=c(.5,4.5),
+     xlim=range(0,contrast$approx95_lower,contrast$approx95_upper),
+     xlab="Change in ELPD (External SD - Baseline)",ylab="")
+axis(2,at=yy,labels=paste0(groups," (",contrast$games,")"),las=1,cex.axis=.88)
+abline(v=0,lty=2,col=gray)
+arrows(contrast$approx95_lower,yy,contrast$approx95_upper,yy,angle=90,code=3,length=.06,col=blue,lwd=2)
+points(contrast$delta_ELPD_A_minus_B,yy,pch=17,col=blue)
+closefig("M1b exploratory holdout by designer group",
+         "Labels show games per group | Intervals: +/- 1.96 designer-cluster SE | Final P4 JAGS predictions.")
 checks <- c("P5 figure generation checks",
   "Source: committed P5 tables and parameter draws",paste("Baseline posterior draws:",nrow(za)),
   paste("Extended posterior draws:",nrow(zd)),
@@ -232,8 +263,8 @@ checks <- c("P5 figure generation checks",
   paste("Script 07 shrinkage recomputation, Baseline median:",format(ma,digits=16)),
   paste("Script 07 shrinkage recomputation, Extended median:",format(md,digits=16)),
   "Both match archived shrinkage summary within 1e-8: PASS",
-  "Four-model holdout and WAIC sample sizes: PASS",
+  "Six-model holdout and WAIC sample sizes: PASS",
   "No model fitted; inputs not changed.",
-  "Figures: fig01_prior_posterior_s.png, fig02_rating_shrinkage.png, fig03_grouped_holdout_ppc.png, fig04_sensitivity.png, fig05_four_model_holdout.png, fig06_four_model_waic.png")
+  "Figures: fig01_prior_posterior_s.png, fig02_rating_shrinkage.png, fig03_grouped_holdout_ppc.png, fig04_sensitivity.png, fig05_four_model_holdout.png, fig06_four_model_waic.png, fig05_six_model_holdout.png, fig06_six_model_waic.png, fig08_m1b_holdout_by_designer.png")
 writeLines(checks,file.path(out,"P5_figure_checks.txt"))
 cat(paste(checks,collapse="\n"),"\n\nDONE:",out,"\n")

@@ -35,11 +35,13 @@ Rscript 04_variable_dictionary.R
 
 These commands generate intermediate objects under `data/processed/` and files under local `output/`; the copies currently shared on GitHub are at **root**. On 1 December the four scripts were run from the pinned raw inputs using R 4.5.3 on macOS. The released tables preserve the established column names, game order, split and unrelated numeric strings. Cross-platform regeneration can differ in the final digits of four log/standardized columns (observed maximum absolute difference below 4e-13).
 
+The designer-credit correction leaves every input to [Script 05](../code/P1/05_eda.R) unchanged. Its descriptive table and ten EDA figures are preserved. The grouped PPC labels identify the historical Gibbs M0 and JAGS M1a Baseline, each on 6,489 development games. See [PPC notes](P1_PPC_NOTES.md).
+
 ## Designer correction
 
 The BGG source stores quoted lists. Splitting on commas broke single credits such as `Larry Harris, Jr.`; deleting quotes also damaged names containing apostrophes. Complete first-listed names were restored for 233 games, and 77 single-designer games had their multiple-credit flag corrected. This leaves 5,740 games with multiple listed credits. Missing credits retain an unknown first name and a zero multiple-credit indicator. The fixed split contains 24 corrected flags in development and nine in the holdout. All 40 released tag indicators retain their original values.
 
-The active P3 and P4 outputs use corrected designer credits. Historical model outputs are available in Git history. Use commit `9a182fe` to reproduce that version, including exporters that verify the full training CSV checksum. Historical source hashes belong to that run. The [corrected M1b and M2 results](../outputs/designer_correction/README.md) include the new chains, effect estimates, model comparisons and diagnostics.
+The active P3 and P4 outputs use corrected designer credits. Historical model outputs are available in Git history. Use commit `9a182fe` to reproduce that version, including exporters that verify the full training CSV checksum. Historical source hashes belong to that run. See the final [M1b JAGS](../outputs/P4/README.md) and [M2 count model](../outputs/P3/README.md) results and the [independent MH cross-check](../outputs/designer_correction/README.md).
 
 ## Key field decisions
 

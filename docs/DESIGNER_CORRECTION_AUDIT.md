@@ -2,6 +2,8 @@
 
 The reference release is [`9a182fe`](https://github.com/iwanttosleeeep/bayesian-boardgame-ratings/tree/9a182fea3f7edaa13c4718eaee9fabe18c4ec4ec). Quoted BGG lists now preserve commas, apostrophes and escaped quotation marks within a credit. On 21,631 games, 233 first-listed names changed and 77 false multiple-designer flags were cleared. The matched training and holdout samples contain 24 and 9 corrected flags, and the complete count-model sample contains 72. The release includes a [row-level change ledger](../outputs/designer_correction/corrected_games.csv).
 
+The table records the November release and December 2 MH cross-check. The final analyses are indexed in [P5](../outputs/P5/README.md) and [P3](../outputs/P3/README.md). The [final-versus-MH appendix](../outputs/designer_correction/README.md#final-pipeline-comparison) compares the saved corrected-data runs.
+
 | Quantity | November release | Independent MH cross-check |
 | --- | ---: | ---: |
 | 6,416-game WAIC, M1b Baseline / ExternalSD | 11,766.70 / 11,758.52 | 11,749.36 / 11,756.23 |
@@ -11,13 +13,13 @@ The reference release is [`9a182fe`](https://github.com/iwanttosleeeep/bayesian-
 | M2 negative-binomial / Poisson WAIC | 266,545 / 50,805,323 | 266,541 / 50,785,109 |
 | M2 negative-binomial multiple-designer pre-truncation mean ratio | 1.264 [1.174, 1.359] | 1.277 [1.186, 1.375] |
 
-The matched WAIC ordering reverses. Its ExternalSD-minus-Baseline difference is 6.87 with gamewise SE 24.62. Pointwise penalties exceed 0.4 for 844 Baseline games (13.2%) and 926 ExternalSD games (14.4%). Holdout ELPD remains the primary exploratory assessment. Its interval includes zero. The corrected negative-binomial model still overpredicts the median rating count, about 195 against an observed 140. Independent Monte Carlo draws contribute to differences between releases.
+Between those two historical releases, the matched WAIC ordering reverses. Its ExternalSD-minus-Baseline difference is 6.87 with gamewise SE 24.62. Pointwise penalties exceed 0.4 for 844 Baseline games (13.2%) and 926 ExternalSD games (14.4%). Holdout ELPD remains the primary exploratory assessment. Its interval includes zero. The corrected negative-binomial model still overpredicts the median rating count, about 195 against an observed 140. Independent Monte Carlo draws contribute to differences between releases.
 
 ## Original-pipeline P3 rerun
 
-The M2 entries above describe the independent MH cross-check. The current P3 outputs use the original `02b_fit_M2_source.R` preconditioned MALA pipeline on the same corrected root data. Following the PR #21 convergence review, the Poisson posterior remains unchanged at 4,000 draws, the NB main fit retains 8,000 draws, and the wide-prior sensitivity fit also retains 8,000 draws after a diagnostics-driven extension.
+The M2 entries above describe the independent MH cross-check. The current P3 outputs use the original `02b_fit_M2_source.R` preconditioned MALA pipeline on the same corrected root data. Following the PR #21 convergence review, the Poisson posterior remains unchanged at 4,000 draws, the NB main fit retains 8,000 draws, and the wide-prior random-walk Metropolis sensitivity fit also retains 8,000 draws after a diagnostics-driven extension.
 
-| Quantity | Current original-MALA P3 |
+| Quantity | Final P3 |
 | --- | ---: |
 | M2 negative-binomial WAIC, 8,000 draws | 266,541.342 |
 | M2 Poisson WAIC, unchanged 4,000 draws | 50,802,777.334 |

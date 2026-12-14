@@ -6,7 +6,7 @@ The current P3 posteriors use the original `code/P3/02b_fit_M2_source.R` precond
 - The NB main model was rerun with 12,000 sampling iterations per chain and retains 8,000 draws (2,000 per chain).
 - The wide-prior NB sensitivity model was extended from 24,000 to 48,000 iterations per chain after its initial maximum rank-normalized split R-hat was 1.01243, and retains 8,000 draws (2,000 per chain).
 
-The two main fits record the MALA source and settings in their `run` metadata; the wide-prior fit uses the random-walk Metropolis sensitivity script.
+The [independent MH cross-check](../designer_correction/README.md#final-pipeline-comparison) compares these saved fits with the December 2 appendix runs. The two main fits record the MALA source and settings in their `run` metadata; the wide-prior fit uses the random-walk Metropolis sensitivity script.
 
 - [Rerun inputs, commands, results and diagnostics](../../docs/P3_RERUN_2026-12-11.md)
 - [Validation record](P3_rerun_validation.txt)

@@ -51,6 +51,20 @@ stopifnot(identical(read.csv(truncated),train),
           identical(unname(tools::md5sum(truncated)),"713f1976d7967b275e31e5c36b991eb0"))
 provenance <- try(e$p5_training_provenance(a,truncated),silent=TRUE)
 stopifnot(inherits(provenance,"try-error"),grepl("provenance mismatch",as.character(provenance)))
+# P4 records both actual fitted bytes and their Git LF equivalents.
+lf <- file.path(cache,"p4-lf.csv")
+crlf <- file.path(cache,"p4-crlf.csv")
+writeBin(charToRaw("id,label\n1,Example\n"),lf)
+writeBin(charToRaw("id,label\r\n1,Example\r\n"),crlf)
+lf_md5 <- unname(tools::md5sum(lf))
+crlf_md5 <- unname(tools::md5sum(crlf))
+stopifnot(e$p5_csv_matches(lf,crlf_md5,lf_md5),
+          e$p5_csv_matches(crlf,crlf_md5,lf_md5),
+          e$p5_csv_matches(crlf,git_lf_md5=lf_md5),
+          !e$p5_csv_matches(lf,crlf_md5))
+writeBin(charToRaw("id,label\r\n1,Example"),crlf)
+stopifnot(!e$p5_csv_matches(crlf,crlf_md5,lf_md5))
+cat("PASS: P5 CSV provenance accepts recorded line endings and rejects a missing final newline\n")
 cat("PASS: absolute lookup, caller cwd, cache precedence, committed/legacy historical paths, partial-fit rejection, 6416 IDs, restored provenance and missing-final-newline rejection\n")
 unlink(cache,recursive=TRUE)
 unlink(flat,recursive=TRUE)
