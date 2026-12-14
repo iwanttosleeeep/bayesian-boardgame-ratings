@@ -11,7 +11,8 @@ N <- length(y)
 posts <- list(Poisson = readRDS("outputs/P3/M2_Poisson_posterior.rds"),
               NB = readRDS("outputs/P3/M2_NB_posterior.rds"))
 
-select_draws <- function(post, n_each = 1000) {
+select_draws <- function(post, n_each = NULL) {
+  if (is.null(n_each)) n_each <- nrow(post$draws) %/% 4L
   unlist(lapply(1:4, function(chain) {
     index <- which(post$chain == chain)
     index[unique(round(seq(1, length(index), length.out = n_each)))]
@@ -66,21 +67,30 @@ get_loglik_split <- function(post, index) {
   }
   blocks <- split(index, ceiling(seq_along(index) / 100L))
 
-  result <- vector("list", length(blocks))
+  ll <- matrix(NA_real_, nrow = length(index), ncol = N)
+  offset <- 0L
   for (block in seq_along(blocks)) {
     message(post$label, " log likelihood block ", block, "/", length(blocks))
-    result[[block]] <- get_loglik(post, blocks[[block]])
+    rows <- offset + seq_along(blocks[[block]])
+    ll[rows, ] <- get_loglik(post, blocks[[block]])
+    offset <- offset + length(rows)
     gc()
   }
-  ll <- do.call(rbind, result)
+  stopifnot(all(is.finite(ll)))
   if (nrow(ll) == nrow(post$draws)) saveRDS(ll, cache, compress = "xz")
   ll
 }
 
 elpd_waic_pointwise <- function(ll) {
-  center <- apply(ll, 2, max)
-  lppd <- center + log(colMeans(exp(sweep(ll, 2, center, "-"))))
-  lppd - apply(ll, 2, var)
+  answer <- numeric(ncol(ll))
+  blocks <- split(seq_len(ncol(ll)), ceiling(seq_len(ncol(ll)) / 1000L))
+  for (columns in blocks) {
+    current <- ll[, columns, drop = FALSE]
+    center <- apply(current, 2, max)
+    lppd <- center + log(colMeans(exp(sweep(current, 2, center, "-"))))
+    answer[columns] <- lppd - apply(current, 2, var)
+  }
+  answer
 }
 
 waic_one <- function(ll) {

@@ -1,6 +1,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 root <- if (length(args)) normalizePath(args[1], winslash = "/") else getwd()
 setwd(root)
+source("code/P3/posterior_diagnostics.R")
 dir.create("report/sections", recursive = TRUE, showWarnings = FALSE)
 dir.create("slides/P3", recursive = TRUE, showWarnings = FALSE)
 
@@ -33,14 +34,19 @@ get_sensitivity <- function(parameter, column) {
 engine <- vapply(posts, function(p) {
   if (!is.null(p$run$implementation)) p$run$implementation else p$run$engine
 }, character(1))
-engine_text <- if (all(engine == "MCMC")) "custom preconditioned MALA" else paste(engine, collapse = " and ")
+engine_text <- if (length(unique(engine)) == 1L) unname(engine[1]) else paste(engine, collapse = " and ")
 max_rhat <- max(vapply(convergence, function(z) max(z$rhat, na.rm = TRUE), numeric(1)))
-min_ess <- min(vapply(convergence, function(z) min(z$ess, na.rm = TRUE), numeric(1)))
+min_ess <- min(vapply(convergence, function(z) min(z$bulk_ess, na.rm = TRUE), numeric(1)))
+min_tail_ess <- min(vapply(convergence, function(z) min(z$tail_ess, na.rm = TRUE), numeric(1)))
+max_mcse <- max(vapply(convergence, function(z) max(z$mcse_mean, na.rm = TRUE), numeric(1)))
 waic_p <- waic[waic$model == "Poisson", ]
 waic_nb <- waic[waic$model == "NB", ]
 dic_p <- dic[dic$model == "Poisson", ]
 dic_nb <- dic[dic$model == "NB", ]
-draws_used <- waic_nb$posterior_draws
+draw_counts <- vapply(posts, function(p) nrow(p$draws), integer(1))
+draw_text <- paste0(f(draw_counts[["Poisson"]]), " for Poisson and ",
+                    f(draw_counts[["NB"]]), " for the negative-binomial model")
+wide_draws <- nrow(wide$draws)
 age <- get_effect("z_game_age")
 play <- get_effect("z_log_play")
 designer <- get_effect("multi_designer")
@@ -68,8 +74,12 @@ paste0("We used P1's cleaned `data_clean.csv`. The modelling sample contained ",
 "",
 "The predictors were log playing time, minimum and maximum players, minimum recommended age, 20 category indicators, 20 mechanic indicators, a multiple-designer indicator and log game age. Continuous predictors were standardized. Coefficient priors were Normal(0, 1), the intercept was Normal(log(median y), 2^2), and the negative-binomial dispersion parameter had a Gamma(2, 0.1) prior.",
 "",
-paste0("Four MCMC chains were run for each model, with 4,000 retained draws per model. The largest R-hat was ",
-       f(max_rhat, 3), " and the smallest effective sample size was ", f(min_ess),
+paste0("Four MCMC chains were run for each model, with ", draw_text,
+       " retained draws. Rank-normalized split R-hat, bulk/tail ESS and MCSE were calculated using ",
+       diagnostic_method, ". The largest R-hat was ",
+       f(max_rhat, 3), ", the smallest bulk ESS was ", f(min_ess),
+       ", the smallest tail ESS was ", f(min_tail_ess),
+       ", and the largest mean MCSE was ", f(max_mcse, 4),
        ". The saved results were generated with ", engine_text,
        ". The included JAGS script fits the same model as an independent implementation; it does not claim to reproduce the same random draws."),
 "",
@@ -81,14 +91,14 @@ paste0("| Poisson | ", f(dic_p$dic), " | ", f(waic_p$waic), " | ", f(waic_p$delt
 paste0("| Negative binomial | ", f(dic_nb$dic), " | ", f(waic_nb$waic), " | 0 | ", f(waic_nb$p_waic), " |"),
 "",
 paste0("DIC followed the lecture formula `pD = Dbar - D(theta_bar)` and `DIC = Dbar + pD`. Both DIC and WAIC preferred the negative-binomial model, supporting substantial overdispersion. However, the NB estimate of pD was ",
-       f(dic_nb$p_dic, 1), ", so its DIC penalty was not well behaved. We therefore used WAIC as the main comparison and treated DIC as a supplementary result. The very large Poisson WAIC and pWAIC also indicate severe model misfit, so the size of the WAIC difference should not be interpreted as an effect size. WAIC and DIC used all ",
-       f(draws_used), " saved posterior draws, equally distributed across the four chains."),
+       f(dic_nb$p_dic, 1), ", so its DIC penalty was not well behaved. We therefore used WAIC as the main comparison and treated DIC as a supplementary result. The very large Poisson WAIC and pWAIC also indicate severe model misfit, so the size of the WAIC difference should not be interpreted as an effect size. WAIC and DIC used all saved posterior draws (",
+       draw_text, "), equally distributed across the four chains."),
 "",
 "## Feature associations",
 "",
-"Rate ratios were obtained by exponentiating the coefficients. For continuous variables, they describe a one-standard-deviation increase. For binary variables, they compare games with and without the feature, holding the other variables constant. The six main features are the primary results; the additional category and mechanic associations are exploratory.",
+"Rate ratios were obtained by exponentiating the coefficients. They describe ratios of the pre-truncation mean parameter `mu`, not ratios of expected observed counts after left truncation. For continuous variables, they describe a one-standard-deviation increase. For binary variables, they compare games with and without the feature, holding the other variables constant. The six main features are the primary results; the additional category and mechanic associations are exploratory.",
 "",
-"| Feature | Rate ratio | 95% credible interval |",
+"| Feature | Pre-truncation mean ratio | 95% credible interval |",
 "|---|---:|---:|",
 effect_line("z_log_play", "Log playing time"),
 effect_line("z_minplayers", "Minimum players"),
@@ -107,9 +117,11 @@ effect_line("mech_Card.Drafting", "Card drafting mechanic"),
 "",
 "## Prior sensitivity",
 "",
-paste0("We also fitted the NB model with Normal(0, 2^2) priors for the regression coefficients and an alternative Gamma(1, 0.1) prior for `r`. The data, likelihood and truncation were unchanged. Both prior components were changed together, so this comparison assesses their joint effect rather than isolating either one. The four chains had maximum R-hat ",
-       f(max(wide_convergence$rhat, na.rm = TRUE), 3), " and minimum ESS ",
-       f(min(wide_convergence$ess, na.rm = TRUE)), "."),
+paste0("We also fitted the NB model with Normal(0, 2^2) priors for the regression coefficients and an alternative Gamma(1, 0.1) prior for `r`. The data, likelihood and truncation were unchanged. Both prior components were changed together, so this comparison assesses their joint effect rather than isolating either one. The four chains retained ",
+       f(wide_draws), " draws and had maximum rank-normalized split R-hat ",
+       f(max(wide_convergence$rhat, na.rm = TRUE), 3), ", minimum bulk ESS ",
+       f(min(wide_convergence$bulk_ess, na.rm = TRUE)), ", and minimum tail ESS ",
+       f(min(wide_convergence$tail_ess, na.rm = TRUE)), "."),
 "",
 paste0("The median rate ratios for the six main features were almost unchanged. For example, the estimates for log game age were ",
        f(age$rr_median, 3), " and ", f(age_wide, 3), " under the original and alternative priors, respectively. The corresponding estimates were ",
@@ -153,21 +165,23 @@ slides <- c(
 paste0("- Data: P1's `data_clean.csv`; ", f(audit$value[audit$item == "Complete M2 rows"]), " complete cases used by both models."),
 "- Outcome: `users_rated`, with Poisson and negative-binomial distributions truncated at 30.",
 "- Predictors: game characteristics, category/mechanic indicators, multiple designers and game age.",
-paste0("- Four MCMC chains; 4,000 saved draws per model. Maximum R-hat ", f(max_rhat, 3), "; minimum ESS ", f(min_ess), "."),
+paste0("- Four MCMC chains; retained draws: ", draw_text,
+       ". Maximum R-hat ", f(max_rhat, 3), "; minimum bulk ESS ", f(min_ess),
+       "; minimum tail ESS ", f(min_tail_ess), "."),
 paste0("- WAIC: Poisson ", f(waic_p$waic), "; negative binomial ", f(waic_nb$waic), "."),
 paste0("- DIC: Poisson ", f(dic_p$dic), "; negative binomial ", f(dic_nb$dic), ". WAIC is the main criterion because NB has a negative pD."),
 "- The negative-binomial model is preferred because rating counts are strongly overdispersed.",
 "",
-"Speaker note: Both models use exactly the same observations. DIC follows the lecture formula, while WAIC is the main comparison. These are full-sample, within-M2 comparisons, not holdout results. Exponentiating a coefficient gives a rate ratio, not a causal effect.",
+"Speaker note: Both models use exactly the same observations. DIC follows the lecture formula, while WAIC is the main comparison. These are full-sample, within-M2 comparisons, not holdout results. Exponentiating a coefficient gives a ratio of the pre-truncation mean parameter, not a ratio of expected observed counts or a causal effect.",
 "",
 "# P3 Slide 2 — Main findings",
 "",
-paste0("- Log game age: RR ", f(age$rr_median, 2), ", 95% CrI ", interval(age$rr_q025, age$rr_q975), "."),
-paste0("- Log playing time: RR ", f(play$rr_median, 2), ", 95% CrI ", interval(play$rr_q025, play$rr_q975), "."),
-paste0("- Multiple designers: RR ", f(designer$rr_median, 2), ", 95% CrI ", interval(designer$rr_q025, designer$rr_q975), "."),
-paste0("- Wargame category: RR ", f(get_effect("cat_Wargame")$rr_median, 2), ", 95% CrI ", interval(get_effect("cat_Wargame")$rr_q025, get_effect("cat_Wargame")$rr_q975), "."),
-paste0("- Solo/Solitaire mechanic: RR ", f(get_effect("mech_Solo...Solitaire.Game")$rr_median, 2), ", 95% CrI ", interval(get_effect("mech_Solo...Solitaire.Game")$rr_q025, get_effect("mech_Solo...Solitaire.Game")$rr_q975), "."),
-paste0("- Economic category: RR ", f(get_effect("cat_Economic")$rr_median, 2), ", 95% CrI ", interval(get_effect("cat_Economic")$rr_q025, get_effect("cat_Economic")$rr_q975), "."),
+paste0("- Log game age: pre-truncation mean ratio ", f(age$rr_median, 2), ", 95% CrI ", interval(age$rr_q025, age$rr_q975), "."),
+paste0("- Log playing time: pre-truncation mean ratio ", f(play$rr_median, 2), ", 95% CrI ", interval(play$rr_q025, play$rr_q975), "."),
+paste0("- Multiple designers: pre-truncation mean ratio ", f(designer$rr_median, 2), ", 95% CrI ", interval(designer$rr_q025, designer$rr_q975), "."),
+paste0("- Wargame category: pre-truncation mean ratio ", f(get_effect("cat_Wargame")$rr_median, 2), ", 95% CrI ", interval(get_effect("cat_Wargame")$rr_q025, get_effect("cat_Wargame")$rr_q975), "."),
+paste0("- Solo/Solitaire mechanic: pre-truncation mean ratio ", f(get_effect("mech_Solo...Solitaire.Game")$rr_median, 2), ", 95% CrI ", interval(get_effect("mech_Solo...Solitaire.Game")$rr_q025, get_effect("mech_Solo...Solitaire.Game")$rr_q975), "."),
+paste0("- Economic category: pre-truncation mean ratio ", f(get_effect("cat_Economic")$rr_median, 2), ", 95% CrI ", interval(get_effect("cat_Economic")$rr_q025, get_effect("cat_Economic")$rr_q975), "."),
 "",
 paste0("The negative-binomial model predicts the proportion with at least 10,000 ratings reasonably well: observed ",
        f(get_ppc("at_least_10000", "observed"), 4), ", predictive mean ",

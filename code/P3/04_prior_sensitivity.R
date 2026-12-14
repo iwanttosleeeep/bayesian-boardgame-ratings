@@ -17,7 +17,7 @@ proposal_cov <- cov(base_draws)
 proposal_cov <- proposal_cov + diag(1e-8 * mean(diag(proposal_cov)), P)
 proposal_chol <- chol(proposal_cov)
 warmup <- 2000L
-n_samples <- 24000L
+n_samples <- 48000L
 thin <- 24L
 n_saved <- n_samples %/% thin
 

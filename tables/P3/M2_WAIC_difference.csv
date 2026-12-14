@@ -1,2 +1,2 @@
-comparison,delta_elpd_waic,delta_waic,se_delta_waic
-NB minus Poisson,25259284.250919305,-50518568.50183861,2335033.668035846
+"comparison","delta_elpd_waic","delta_waic","se_delta_waic"
+"NB minus Poisson",25268117.9961381,-50536235.9922761,2336819.22760878
