@@ -20,7 +20,7 @@ if (mode == "jags") {
 }
 if (mode == "source") {
   run("02b_fit_M2_source.R", c("poisson", 2000, 6000, 6, 4))
-  run("02b_fit_M2_source.R", c("negbin", 2000, 6000, 6, 4))
+  run("02b_fit_M2_source.R", c("negbin", 2000, 12000, 6, 4))
 }
 if (mode == "sensitivity") run("04_prior_sensitivity.R")
 run("03_analyze_M2.R")
